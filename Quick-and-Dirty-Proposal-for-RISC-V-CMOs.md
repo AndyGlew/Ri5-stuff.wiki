@@ -70,6 +70,7 @@ Instruction flavors:
 
 Instruction operands:
 * rs1=addr contains a virtual or physical address within the fixed size block to which the operation will be performed.
+   * TBD: many uses want a [[full memory addressing mode rs1+imm12 for prefetches and CMOs]], but we will specify the minimum requirement
 
 The memory block requested to be affected is defined to be the power of 2 naturally aligned block whose size is specified.  TBD: encoding - e.g. if there are 2 orthogonal bits 00-64B, 01-512B, 10-4KB, 11-reserved.
 
