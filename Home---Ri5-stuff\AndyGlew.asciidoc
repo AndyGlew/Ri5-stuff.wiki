@@ -1,10 +1,5 @@
 Welcome to AndyGlew's Ri5-stuff wiki!
 
-* a
-* b
-* c
-
-
 = About this
 
 One place where I, Andy Glew, may do work related to RISC-V on GitHub.
