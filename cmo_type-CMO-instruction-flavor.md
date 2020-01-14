@@ -50,11 +50,29 @@ WARNING: terminology confusion: Intel and IBM define "flush" oppositely.  In Int
 Even the list above expands to 2*4*2 + 4*2 = 24 possibilities. Probably more that we want to spend opcode space on.
 
 Enumerating by priority
-  1. Writeout dirty, leave clean behind, to [[Point of Unification]]
-  1. Writeout dirty, invalidate all, to [[Point of Unification]]
+  1. D, writeout dirty, leave clean behind, to [[Point of Unification]]
+     * use: performance
+  1. D, writeout dirty, invalidate all, to [[Point of Unification]]
+     * use: SW coherence
+  1. D, writeout dirty, leave clean behind, to [[Point of Long Term Persistence]] (NVRAM)
+     * use: persistence
+  1. D, writeout dirty, leave clean behind, to [[Point of Short Term Persistence]] (e.g. battery backed up DRAM in a phone)
+      * use: power management
 
-  * Writeout dirty, leave clean behind, to [[Point of Unification]]
-  * Writeout dirty, invalidate all, to [[Point of Unification]]
+  1. Prefetch D to read, LRU
+  1. Prefetch D to write, LRU
+  1. Prefetch D to read, MRU 
+  1. Prefetch I, LRU
+
+==> 8 encodings.
+
+Actually, I would prefer to have 1 or 2 less than a power of two in-instruction encodings.
+
+In general, for all of the <cmo_type> that cannot pe represented in that small set, I propose to reserve encodings and/or instruction formats for [[<extended_cmo_types>|Extended CMO types]]
+
+
+   
+
 
 TBD: compare to a [[Survey of CMOs in Modern Computer Architectures]]
 
