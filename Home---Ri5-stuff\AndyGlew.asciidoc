@@ -15,4 +15,17 @@ but if I do it will likely be in one of those places
 
 = Ri5 Topics
 
+OK, how do I create a wiki style link 
+to a page that has not yet been created, 
+which will be created when I click on it,
+colored differently before/after being created?
+
+= Bitching
+
+Dragon speech recognition does not work in these GitHub text editing boxes.
+
+Yet. ...
+
+
+
 
