@@ -22,6 +22,7 @@ which will be created when I click on it,
 colored differently before/after being created?
 
 [link to new page not yet created]
+[some page](Some Page)
 
 = Bitching
 
