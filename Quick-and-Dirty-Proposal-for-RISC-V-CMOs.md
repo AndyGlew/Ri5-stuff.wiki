@@ -38,11 +38,11 @@ Instruction flavors:
 Instruction operands:
 * rd = nbytes
   * at start of instruction, rd contains nbytes, the number of bytes to be transferred
-  * when the instruction terminates, or is interrupted, e.g. by a page fault, rd is updated to contain the number of bytes left to be performed
+  * when the instruction terminates, or is interrupted, e.g. by a page fault, rd is updated to contain the number of bytes to which the operation has not yet been applied
 * rs1 = hi_address
   * rs1 contains the highest address requested to be affected
 
-
+Note: there is no rs2 operand, but rd is both a source and destination operand, nbytes.  
 
 I.e. the variable address range is  [rs1-rd+1,rs1], i.e. [high_address-nbytes+1,high_address].
 Yes, it may seem strange to define address range.  
