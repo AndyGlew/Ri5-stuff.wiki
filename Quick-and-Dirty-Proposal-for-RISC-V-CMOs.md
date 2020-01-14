@@ -53,7 +53,7 @@ the problem such as non-resumability exceptions or virtualization holes. Or they
 
 GLEW NOTE: I expect to be overruled. Nevertheless right, and I'm going to present what is in my opinion the best solution first, and I will keep the IMHO unsatisfactory alternatives in [[CMO variable address range alternatives]] along with rationale, until I am forced to revive them.
  
-This choice should not impede discussion of other aspects of the proposal, like the actual cache flush types and levels, and the privilege model. (Except insofar a stransparency/interruptability/resumability affects the privilege model.)
+This choice should not impede discussion of other aspects of the proposal, like the actual cache flush types and levels, and the privilege model. (Except insofar as transparency/interruptability/resumability affects the privilege model.)
 
 
 ## Fixed Size CMOs
@@ -77,3 +77,6 @@ The memory block requested to be affected is defined to be the power of 2 natura
 
 The fixed address range instructions are defined to "work" on a small number of memory regions, which are power of two sized and aligned, denominated in bytes. The exact number of such sizes is TBD, but is probably something like 64B, 512B, 4KB - i.e. typical cache line and virtual memory page sizes.  "Work" is placed within sardonic quotes, because implementations are allowed to ignore the CMO if the size requested is inconvenient. Because this permission to ignore or treat as a hint would not be good for security, security is not recommended to use these operations, unless it can otherwise determine which sizes are actually implemented.
 
+## [[CMOs based on cache microarchitecture]]
+
+Unclear if need can be proven.  See [[CMOs based on cache microarchitecture]] for discussion.
