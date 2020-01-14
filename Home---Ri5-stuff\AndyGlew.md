@@ -30,8 +30,12 @@ Adding links
 You can create links in wikis using the standard markup supported by your page, or using MediaWiki syntax. For example:
 
 If your pages are rendered with Markdown, the link syntax is [Link Text](full-URL-of-wiki-page).
+
 With MediaWiki syntax, the link syntax is [[Link Text|nameofwikipage]].
 
+Is there a way to just make the link text into the name of page?
+
+* [[Link Text]] - MediaWiki syntax without the | 
 
 OK, how do I create a wiki style link 
 to a page that has not yet been created, 
