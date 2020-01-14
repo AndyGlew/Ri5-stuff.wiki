@@ -21,6 +21,8 @@ to a page that has not yet been created,
 which will be created when I click on it,
 colored differently before/after being created?
 
+[link to new page not yet created]
+
 = Bitching
 
 ... I thought that speech recognition wasn't working, but it seems that something in the speech recognition system had stopped.
