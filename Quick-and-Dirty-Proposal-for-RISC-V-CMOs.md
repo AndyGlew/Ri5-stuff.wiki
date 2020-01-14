@@ -1,3 +1,5 @@
+[[CMO goals]]
+
 In general, CMO operations have the following parameters:
 * what the operation is - flush dirty data, invalidate
 * what caches are affected - flush L1 data to L2, to point of unification, flush all to NVRAM
@@ -11,7 +13,6 @@ The instructions proposed here differ mostly in how these parameters are provide
 
 And also according to how instruction restart/resumeability is supported.
 
-[[CMO goals]]
 
 Now, on to the instructions:
 
@@ -19,6 +20,8 @@ Now, on to the instructions:
 This proposal does not have "single cache line" instructions. Certain RISC-V architects wish to not expose the cache line size of any implementation in the instruction set.
 
 This proposal has fixed size and variable address range CMO instructions.
+
+It is TBD whether the need can be proven for [[CMOs based on cache microarchitecture]] - whole cache flush/invalidations, invalidations of individual lines by set and way, entire sets or entire ways. Such CMOs can greatly reduce the performance impact, but it is hard to abstract away their dependence on cache microarchitecture.
 
 
 ## Variable Range CMOs
@@ -31,6 +34,11 @@ CMO.VR.<cmo_inst_type>.<virtual/physical> rd, rs1
   * when the instruction terminates, or is interrupted, e.g. by a page fault, rd is updated to contain the number of bytes left to be performed
 * rs1 = hi_address
   * rs1 contains the highest address requested to be affected
+
+Instruction flavors:
+* [[<virtual/physical>]] - addresses virtual or physical
+* <cmo_inst_type> - type of CMO, e.g. flush/invalidate, cache levels involved
+
 
 I.e. the variable address range is  [rs1-rd+1,rs1], i.e. [high_address-nbytes+1,high_address].
 Yes, it may seem strange to define address range.  
