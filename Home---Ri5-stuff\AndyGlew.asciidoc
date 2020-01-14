@@ -23,10 +23,7 @@ colored differently before/after being created?
 
 = Bitching
 
-Dragon speech recognition does not work in these GitHub text editing boxes.
-
-Yet. ...
-
+... I thought that speech recognition wasn't working, but it seems that something in the speech recognition system had stopped.
 
 
 
