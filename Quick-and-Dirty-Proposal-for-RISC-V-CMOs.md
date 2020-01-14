@@ -29,15 +29,19 @@ It is TBD whether the need can be proven for [[CMOs based on cache microarchitec
 The generic variable range CMO instruction definition is
 
 CMO.VR.<cmo_inst_type>.<virtual/physical> rd, rs1
+
+Instruction flavors:
+* [[<virtual/physical>|abc]] - addresses virtual or physical
+* [[<cmo_inst_type>|xyz]] - type of CMO, e.g. flush/invalidate, cache levels involved
+
+
+Instruction operands:
 * rd = nbytes
   * at start of instruction, rd contains nbytes, the number of bytes to be transferred
   * when the instruction terminates, or is interrupted, e.g. by a page fault, rd is updated to contain the number of bytes left to be performed
 * rs1 = hi_address
   * rs1 contains the highest address requested to be affected
 
-Instruction flavors:
-* [[<virtual/physical>]] - addresses virtual or physical
-* <cmo_inst_type> - type of CMO, e.g. flush/invalidate, cache levels involved
 
 
 I.e. the variable address range is  [rs1-rd+1,rs1], i.e. [high_address-nbytes+1,high_address].
