@@ -31,8 +31,8 @@ The generic variable range CMO instruction definition is
 CMO.VR.<cmo_inst_type>.<virtual/physical> rd, rs1
 
 Instruction flavors:
-* [[<virtual/physical>|abc]] - addresses virtual or physical
-* [[<cmo_inst_type>|xyz]] - type of CMO, e.g. flush/invalidate, cache levels involved
+* [[<virtual/physical>|Virtual or Physical CMO instruction flavor]] - addresses virtual (0) or physical (1)
+* [[<cmo_type>|cmo_type CMO instruction flavor]] - type of CMO, e.g. flush/invalidate, cache levels involved
 
 
 Instruction operands:
@@ -60,22 +60,20 @@ This choice should not impede discussion of other aspects of the proposal, like 
 
 The generic fixed size CMO instruction definition is
 
-CMO.FSZ.<fixed_size>.<cmo_inst_type>.<virtual/physical> rs1
+CMO.FSZ.<fixed_size>.<cmo_type>.<virtual/physical> rs1
 
-where rs1 contains a virtual or physical address within the fixed size block to which the operatyion will be performed.
+Instruction flavors:
+* [[<virtual/physical>|Virtual or Physical CMO instruction flavor]] - addresses virtual (0) or physical (1)
+* [[<cmo_type>|cmo_type CMO instruction flavor]] - type of CMO, e.g. flush/invalidate, cache levels involved
+* <fixed_size> - {64B,512B,4KB} - see below
+
+
+Instruction operands:
+* rs1=addr contains a virtual or physical address within the fixed size block to which the operation will be performed.
+
+The memory block requested to be affected is defined to be the power of 2 naturally aligned block whose size is specified.  TBD: encoding - e.g. if there are 2 orthogonal bits 00-64B, 01-512B, 10-4KB, 11-reserved.
 
 <fixed_size> 
 
 The fixed address range instructions are defined to "work" on a small number of memory regions, which are power of two sized and aligned, denominated in bytes. The exact number of such sizes is TBD, but is probably something like 64B, 512B, 4KB - i.e. typical cache line and virtual memory page sizes.  "Work" is placed within sardonic quotes, because implementations are allowed to ignore the CMO if the size requested is inconvenient. Because this permission to ignore or treat as a hint would not be good for security, security is not recommended to use these operations, unless it can otherwise determine which sizes are actually implemented.
-
-<cmo_inst_type>
-
-There are more possible types of CMO than can be represented by a small number of instructions.
-
-Therefore I be directly
-
-* 
-
-
-
 
