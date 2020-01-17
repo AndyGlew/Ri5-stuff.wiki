@@ -2,6 +2,12 @@ AndyGlew's Ri5-stuff wiki.
 
 See 
 
-= Ri5 Topics
+# RISC-V Topics actively working on or actually proposed
 
-[[CMOs (Cache Management Operations)]]
+WIP: Jan 2020: [[CMOs (Cache Management Operations)]]
+
+Side: multipart LUT4 instruction in RV32 for the crypto extension
+
+# Possible future topics for RISC-V
+
+* [[Quantization / dequantization instructions]] for DL and math 
