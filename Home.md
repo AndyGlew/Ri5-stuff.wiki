@@ -10,4 +10,4 @@ Side: multipart LUT4 instruction in RV32 for the crypto extension
 
 # Possible future topics for RISC-V
 
-* [[Quantization / dequantization instructions]] for DL and math 
+* [[Quantization, dequantization, and interpolation instructions]] for DL, etc. for DL and math 
