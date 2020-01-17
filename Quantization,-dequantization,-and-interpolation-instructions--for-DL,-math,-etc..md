@@ -1,3 +1,5 @@
+STATUS: TBD: not proposed yet for RISC-V, but I expect to do so when the time comes
+
 It is often advantageous in deep learning to *quantize* the data.  E.g. to represent 16 or 32 bit data in memory using only two or four bits.  
 * E.g. dequantizing (expanding or unpacking) the two bit numbers into 16-bit data to perform computations, and then quantizing (compressing or packing) the 16-bit data into two bits to restore back in memory. Thereby saving memory bandwidth but not compute bandwidth.
 * Some systems can actually do computations in the narrower widths - which essentially amounts to having the dequantization and quantization logic in the pipeline to the arithmetic units. Thereby saving both memory bandwidth and computational unit bandwidth.
