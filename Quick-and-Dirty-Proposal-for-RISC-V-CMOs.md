@@ -85,5 +85,5 @@ CMOs based on virtual or physical addresses, whether fixed size or variable rang
 
 IMHO the need is obvious. The problem is satisfying this need in a reasonably portable manner.
 
-2020-01-22 Wednesday January 22: I believe that I have a good proposal on how to do these [[CMOs based on cache microarchitecture]] in a portable and secure manner.  It also solutions together [[CMOs proportional to cache size rather than address range]] and [[Instantaneous Flushes of Predictor and Cache State]] into the same instruction. Please follow the link: [[Efficient and Abstract CMOs Not Based on Memory Address]].
+2020-01-22 Wednesday January 22: I believe that I have a good proposal on how to do these [[CMOs based on cache microarchitecture]] in a portable and secure manner.  It also solutions together [[CMOs proportional to cache size rather than address range]] and [[Instantaneous Flushes of Predictor and Cache State]] into the same instruction. Please follow the link: [[CMOs Not Based on Memory Address]].
 
