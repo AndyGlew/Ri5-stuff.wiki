@@ -9,7 +9,9 @@ I want to use relative links between the workspaces that ordinarily correspond t
 
 Bottom line: relative links
 * to wiki from main: <a href="../wiki">href="../wiki"</a>
-* to main from wiki: <a href="../blob/master/">href="../blob/master"</a>
+* to main from wiki: <a href="../blob/master/README.md">href="../blob/master/README.md"</a>
+* to project "root" from wiki: <a href="..">href=".."</a>
+* to project "root" from main: <a href="../..">href="../.."</a>
   
 Markdown syntax relative links fail: 
 * [[..]] - \[[..]]
