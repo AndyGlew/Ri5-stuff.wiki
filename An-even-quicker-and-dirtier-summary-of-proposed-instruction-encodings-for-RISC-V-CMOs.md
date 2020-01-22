@@ -1,5 +1,7 @@
 This is pretty much gelled, pretty much what I think Ri5 should do, pending getting agreement from all of the people involved (me, Krste, Andrew, Google folks, Gernot Heiser, various RISC-V foundation working groups...)
 
+Note that this does NOT describe the semantics. TBD elswhere.  This is only the instruction encodings requirements.  
+
 # ---+ Small Summary
 
 Conventional, immediate need:
