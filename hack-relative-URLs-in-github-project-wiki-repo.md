@@ -7,16 +7,6 @@ I want to use relative links between the workspaces that ordinarily correspond t
 * e.g. so that I can clone both together and be consistent
   * TBD: exact (automated) procedure to clone both repos and stay relatively consistent
 
-Bottom line: relative links
-* from wiki
-  * to project "root" from wiki: <a href="..">href=".."</a>
-  * to main from wiki: <a href="../blob/master/README.md">href="../blob/master/README.md"</a>
-  * to user "root" from wiki: <a href="../..">href="../.."</a>
-* from main
-  * to wiki from main: <a href="../wiki">href="../wiki"</a>
-  * to project "root" from main: <a href="../..">href="../.."</a>
-  * to user "root" from main: <a href="../../..">href="../../.."</a>
-  
 Markdown syntax relative links fail: 
 * [[..]] - \[[..]]
 * [[../../wiki]] - \[[../../wiki]] 
@@ -39,3 +29,12 @@ Recording this in two places:
 * main: https://github.com/AndyGlew/Ri5-stuff/blob/master/hack-relative-URLs-in-github-project-main-repo.md
 * wiki: https://github.com/AndyGlew/Ri5-stuff/wiki/hack-relative-URLs-in-github-project-wiki-repo
 
+Bottom line: relative links
+* from wiki
+  * to project "root" from wiki: <a href="..">href=".."</a>
+  * to main from wiki: <a href="../blob/master/README.md">href="../blob/master/README.md"</a>
+  * to user "root" from wiki: <a href="../..">href="../.."</a>
+* from main
+  * to project "root" from main: <a href="../..">href="../.."</a>
+  * to user "root" from main: <a href="../../..">href="../../.."</a>
+  * to wiki from main: <a href="../../wiki">href="../../wiki"</a>
