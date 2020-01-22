@@ -24,12 +24,8 @@ Trying HTML relative links:
   * https:../blob/master/hack-relative-URLs-in-github-project-main-repo.md
 
 
-  * <a href="../../wiki">href="../../wiki" relative</a> YIPPEE! can link from main to wiki
-  * <a href="../../..">href="../../.." relative</a> https://github.com/AndyGlew/, 
-  * <a href="../../../..">href="../../../.." relative</a> https://github.com, 
-
 I am so used to websites not allowing ascending relative components in URLs that I wonder if there is a security hole here... Should not be as long as cannot actually escape an areas mapped to the logged in user or guest.
 
 Recording this in two places:
-* main
+* main: https://github.com/AndyGlew/Ri5-stuff/blob/master/hack-relative-URLs-in-github-project-main-repo.md
 * wiki
