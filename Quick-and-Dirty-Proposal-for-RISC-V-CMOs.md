@@ -11,7 +11,7 @@ The instructions proposed here differ mostly in how these parameters are provide
 * implied by the instruction coding, e.g. via the opcode or field within the instruction
 * implied by register operands (scalar X registers, possibly one or a few CSRs)
 
-And also according to how instruction restart/resumeability is supported.
+And also according to how instruction restart/resumeability is supported. Observation: [[Transparent Resumeability Prefers SrcDst Register Operands]].
 
 
 Now, on to the instructions:
@@ -79,8 +79,11 @@ The memory block requested to be affected is defined to be the power of 2 natura
 
 The fixed address range instructions are defined to "work" on a small number of memory regions, which are power of two sized and aligned, denominated in bytes. The exact number of such sizes is TBD, but is probably something like 64B, 512B, 4KB - i.e. typical cache line and virtual memory page sizes.  "Work" is placed within sardonic quotes, because implementations are allowed to ignore the CMO if the size requested is inconvenient. Because this permission to ignore or treat as a hint would not be good for security, security is not recommended to use these operations, unless it can otherwise determine which sizes are actually implemented.
 
-## [[CMOs proportional to cache size rather than address range]] <== [[CMOs based on cache microarchitecture]]
+## [[CMOs based on cache microarchitecture]]
 
 CMOs based on virtual or physical addresses, whether fixed size or variable ranges, are easy to express in a portable manner. The big problem with memory address range based CMOs is that they are often significantly less efficient than [[CMOs based on cache microarchitecture]]. For example, it is horribly wasteful to have to scan and address range of size 4 GB when you know that the largest cache of concern is only 4 MB in size. However, it is TBD whether we can architect a reasonably portable solution [[CMOs based on cache microarchitecture]], which I might call [[CMOs proportional to cache size rather than address range]]. See that last page for a tentative proposal.
 
 IMHO the need is obvious. The problem is satisfying this need in a reasonably portable manner.
+
+2020-01-22 Wednesday January 22: I believe that I have a good proposal on how to do these [[CMOs based on cache microarchitecture]] in a portable and secure manner.  It also solutions together [[CMOs proportional to cache size rather than address range]] and [[Instantaneous Flushes of Predictor and Cache State]] into the same instruction. Please follow the link: [[Efficient CMOs not based on memory address]].
+
