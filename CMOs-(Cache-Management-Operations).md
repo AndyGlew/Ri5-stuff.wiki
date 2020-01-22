@@ -3,3 +3,5 @@
 [[Overview of CMO operations]] - why needed, goals, etc.
 
 [[Quick and Dirty Proposal for RISC-V CMOs]]
+
+* [[An even quicker and dirtier summary of proposed instruction encodings for RISC-V CMOs]]
