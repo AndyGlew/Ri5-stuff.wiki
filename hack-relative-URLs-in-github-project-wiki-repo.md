@@ -6,6 +6,10 @@ I want to use relative links between the workspaces that ordinarily correspond t
 * both on the github website and when I have cloned elsewhere
 * e.g. so that I can clone both together and be consistent
   * TBD: exact (automated) procedure to clone both repos and stay relatively consistent
+
+Bottom line: relative links
+* to wiki from main: <a href="../wiki">href="../wiki"</a>
+* to main from wiki: <a href="../blob/master/">href="../blob/master"</a>
   
 Markdown syntax relative links fail: 
 * [[..]] - \[[..]]
@@ -19,7 +23,6 @@ Trying HTML relative links:
   * <a href=".">href="." relative</a> underneath that.
   * <a href="..">href=".."</a>
   * <a href="../..">href="../.." relative</a> 
-
   * <a href="../blob/master/hack-relative-URLs-in-github-project-main-repo.md">href="../blob/master/hack-relative-URLs-in-github-project-main-repo.md"</a>
   * https:../blob/master/hack-relative-URLs-in-github-project-main-repo.md
 
@@ -28,4 +31,5 @@ I am so used to websites not allowing ascending relative components in URLs that
 
 Recording this in two places:
 * main: https://github.com/AndyGlew/Ri5-stuff/blob/master/hack-relative-URLs-in-github-project-main-repo.md
-* wiki
+* wiki: https://github.com/AndyGlew/Ri5-stuff/wiki/hack-relative-URLs-in-github-project-wiki-repo
+
