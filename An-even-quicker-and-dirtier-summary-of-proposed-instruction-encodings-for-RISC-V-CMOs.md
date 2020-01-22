@@ -1,4 +1,4 @@
-This is pretty much gelled, pretty much what I think Ri5 should do, pending getting agreement from all of the people involved (me, Krste, Andrew, Derek Williams, Google, Gernot Heiser, various RISC-V foundation working groups...)
+This is pretty much gelled, pretty much what I think Ri5 should do, pending getting agreement from all of the people involved (me, Krste, Andrew, Google folks, Gernot Heiser, various RISC-V foundation working groups...)
 
 # ---+ Small Summary
 
@@ -180,27 +180,27 @@ There is definitely at least one 3 register form, R-type.
 * Q: no problem using an R-type for memory, right?
 
 Disagreement about exactly what for each register.
-* Derek Williams (IBM) and I are arguing over exactly what values are associated with which register
+* Another RISC-V WG member and I are arguing over exactly what values are associated with which register
   * I (Ag) want:
     * rd = nbytes_to_be_copied, srcdst, value changed on each pass or if interrupted
     * rs1 = start_address
     * rs2 = cache_flush_type
-  * DW wants 
+  * He wants 
     * rd=nbytes_left, 
     * rs1=nbytes_to_be_copied
     * rs2=start_address
 
-Derek and I pretty much agree on the tradeoffs; we disagree on the relative importance we ascribe to them:
+He and I pretty much agree on the tradeoffs; we disagree on the relative importance we ascribe to them:
 * My version (ternary, srcdst rd) 
-  * exactly same behavior on interrupts as normal, or when done a cache line at a time as Derek wants
+  * exactly same behavior on interrupts as normal, or when done a cache line at a time
   * only needs one R-type encoding (although can use more)
-* DW's version 
+* His version 
   * needs multiple I-type encodings, since no register freee e.g. at least for prefetch/pushout types above
   * complicates exceptions - either HW changes RS1 and RS2 on an exception, or SW must decode instruction
   * ==> from ISA/SW point of view, SW must assume that RS1 and RS2 are destroyed
     * even though main HW only writes RD, xceptions must write RS1 and RS2
   * virtualization leak
-DW's version may save an adder, although I think the AGU adder is available.
+His version may save an adder, although I think the AGU adder is available.
 -------------
 Bottom line: CMO.VR
 * At least 1 R-type encoding, ternary srcdst
