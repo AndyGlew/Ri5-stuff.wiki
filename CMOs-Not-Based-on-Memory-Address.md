@@ -23,7 +23,7 @@ O(N) scans that are not interruptible or a problem.
 
 The traditional way of doing efficient, interruptible, non-address range cache invalidates is to do something like
 
-   Read the cache parameters, number of sets, number of ways, from something like CPUID
+   Read the particular cache parameters, number of sets, number of ways, from something like CPUID
    FOR s FROM 0 TO number of sets
       FOR w FROM 0 TO number of ways
          flush or invalidate (set,way)
@@ -46,7 +46,7 @@ Obviously this has many issues:
      OS is assumed to have investigated the CPUID cache configuration
      (especially if it were in some format like XML the way I would prefer to be in order to be extensible)
 
-  Early in program
+  Early in program, or near boot time
      cmo_handle <-- syscall by user to OS saying "this is what I want to invalidate"
               user may have inspected cache configuration from CPUID
               or OS may have done so, and have heuristics that give user more abstraction
@@ -54,9 +54,83 @@ Obviously this has many issues:
 
   At point where the CMO is needed
      ...
+     t0 
      regCmoIndex := maximum positive signed integer, E.g. 0x7FFF.FFFF on RV32
      LOOP
-         
+         CMO.USI( src regH:=cmo_handle, src_dst regIndex ) 
+         BAD: rd: regIndex_end  <--- CMO.USI( rs1 src regH:=cmo_handle, src rs2 regIndex_start ) 
+     UNTIL regIndex <= 0
+
+     GH: FENCE here until all done
+
+     WAIT until t0+delta
+
+
+Expect: e.g. if invalidated a cache with 256 entries
+
+CMO.USI called with regIndex = 0x7F...
+    => map to 255
+    => then decrement
+
+GH: I asked Gernot about exposing the index space
+
+
+
+Multiple Caches / predictors ...
+
+
+Index space
+
+0-255 L1$ I cache
+
+256-512 
+
+
+1G-1G+256M  => outermost 
+
+
+
+GH: initiate WB 
+
+
+
+
+
+
+
+
+
+
+
+
+GH: flush D-ccahe concurrently with any others.
+
+
+
+
+
+
+
+
+
+
+
+GH: I asked if final regIndex < 0 ==> errors  is a piotebtial hole
+GH: doesn't want user
+GH: 
+      
+
+
+
+cmo_handle
+    bit 0 = 0  => abstract as above
+          =1 hardwired parameter
+                   bitmap of which caches and predictors
+                   
+
+defaults?
+    r0 => a reasonable default
+
 
 
 
