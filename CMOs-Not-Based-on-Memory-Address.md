@@ -23,6 +23,7 @@ O(N) scans that are not interruptible or a problem.
 
 The traditional way of doing efficient, interruptible, non-address range cache invalidates is to do something like
 
+LOOP over caches and predictors
    Read the particular cache parameters, number of sets, number of ways, from something like CPUID
    FOR s FROM 0 TO number of sets
       FOR w FROM 0 TO number of ways
@@ -54,7 +55,7 @@ Obviously this has many issues:
 
   At point where the CMO is needed
      ...
-     t0 
+     t0 <-- read _time
      regCmoIndex := maximum positive signed integer, E.g. 0x7FFF.FFFF on RV32
      LOOP
          CMO.USI( src regH:=cmo_handle, src_dst regIndex ) 
@@ -64,6 +65,24 @@ Obviously this has many issues:
      GH: FENCE here until all done
 
      WAIT until t0+delta
+
+
+
+CMO.USI( src regH:=cmo_handle, rd:start_addr rs1:end_addr ) 
+
+CMO.USI.<cmo_types>( src regH:=cmo_handle, rd:start_addr rs1:end_addr ) 
+
+* 1 flush/clean
+* 1 mandatory/advisory
+* bitmask
+  * I1, I0, D1, BP, BTB, RSI
+  * on chui predictors
+  * exteernal 
+
+O(1)     
+
+
+
 
 
 Expect: e.g. if invalidated a cache with 256 entries
@@ -83,8 +102,7 @@ Index space
 
 0-255 L1$ I cache
 
-256-512 
-
+256-512 D$
 
 1G-1G+256M  => outermost 
 
