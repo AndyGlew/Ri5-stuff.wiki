@@ -56,6 +56,26 @@ GLEW NOTE: I expect to be overruled. Nevertheless right, and I'm going to presen
  
 This choice should not impede discussion of other aspects of the proposal, like the actual cache flush types and levels, and the privilege model. (Except insofar as transparency/interruptability/resumability affects the privilege model.)
 
+rd:nbytes_done <--- CMO.VR( rs1:start_addr, rs2:nbytes )
+* SW exception decode move rd-->rs2
+   * AW: new exception cause, SW cost
+   * Ag: virtualization
+* HW - no exception just write rd
+   * exception clobber  
+
+rd:nbytes_left <--- CMO.VR( rs1:start_addr, rd:nbytes )
+* exceptions work simply
+
+CMO.VR( rs1:start_addr, in/out rd:nbytes )
+
+CMO.VR( rd/rs1:lo_addr, rs2:hi_addr )
+
+
+CMO.VR( rd:lo_addr, rs:hi_addr, rs2:cmo_type )
+
+
+
+
 
 ## Fixed Size CMOs
 
