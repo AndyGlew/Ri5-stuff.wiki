@@ -8,6 +8,7 @@ Conventional, immediate need:
 * Fixed Block Size Prefetches: 4 load-like rs1+imm encodings (I-format, no rd)
 * Fixed Block Size Pushouts: 8 store-like rs1+imm encodings (S-format, no rs2)
 * good enough for performance, special case SW coherence/persistence, but not good enough for security or general case SW coherence/persistence
+* AW: 
 
 Variable Range CMOs
 * at least 1 R-type encoding, 3 regs, srcdst ternary
@@ -66,8 +67,12 @@ POSSIBLE IMPLEMENTATIONS:
 # ---+ DETAIL
 
 Prefetches Base Requirement, fixed block size PREFETCH.FSZ.<typeX4>(rs1,imm12), I-fornat
-* 	Prefetch-R 64B
-* 	Prefetch-W 64B
+* 	Prefetch-R 64B  <-- doable   <-- AW: ORI
+* 	Prefetch-W 64B  <-- doable   <-- AW: ANDI
+
+ AW: wants to only implement one block size, 
+ AW: not uarch dependent 
+ AW: not very many I-formats
 * 	Prefetch-R 256B
 * 	Prefetch-W 256B
 
@@ -75,19 +80,27 @@ Then there is a long tail - other block sizes, "non-temporal hints", etc., fetch
 
 ==> MINIMUM: Base: 4 load-like I-format prefetch instructions, fixed block size.
 
-Push-outs Base requirements, fixed block size CMO.FSZ.<typeX8>(rs1,imm12'), S-format
+ AW: ? only use fewer imm bits
+     
+
+
+ Push-outs Base requirements, fixed block size CMO.FSZ.<typeX8>(rs1,imm12'), S-format
+Push-outs Base requirements, fixed block size CMO.FSZ.<typeX8>(rs1), S-format
 * D1-to-L2
+    * D1-Clean-to-L2 64B  <-- write dirty back, keep clean copy AND R-form, RS2 must be zero
+    * D1-Flush-to-L2 64B  <-- write dirty back, leave invalid for all lines, both originally dirty and clean OR R-form, 
+
   * where I say "D1" to emphasize that this cleans/flushes the data L1$.  No effect on I$.
     * D1-Clean-to-L2 64B
     * D1-Flush-to-L2 64B
-    * D1-Clean-to-L2 256B
-    * D1-Flush-to-L2 256B
+    * D1-Clean-to-L2 256B  <-- no
+    * D1-Flush-to-L2 256B  <-- no
 * from-L2 forms
   * ideally, from all caches to memory, but CPU doesn't control that
   * ideally, from both D1 and L2 = from-L2 if inclusive, but not if non-inclusive
     * Clean-from-L2 64B
     * Flush-from-L2 64B
-    * Clean-from-L2 256B
+    * Clean-from-L2 256B <-- no
     * Flush-from-L2 256B
 
 ===> MINIMUM: Base requirements:  8 store-like S-format pushouts/post-stores/block flushes
