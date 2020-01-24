@@ -2,7 +2,12 @@ This is pretty much gelled, pretty much what I think Ri5 should do, pending get
 
 Note that this does NOT describe the semantics. TBD elswhere.  This is only the instruction encodings requirements.  
 
+See
+* [[Fixed Block Size Prefetches and CMOs]] - using encodings noted below, for a much more limited set.
+
 # ---+ Small Summary
+
+OBSOLETE: [[Fixed Block Size Prefetches and CMOs]] uses a much more limited set
 
 Conventional, immediate need:
 * Fixed Block Size Prefetches: 4 load-like rs1+imm encodings (I-format, no rd)
@@ -28,6 +33,9 @@ Nothing special, very similar to prior work dating back to 1980s:
 * MINIMUM: Base: 4 load-like I-format prefetch instructions, fixed block size.
 * MINIMUM: Base requirements:  8 store-like S-format pushouts/post-stores/block flushes
 * OPTIONAL: more types always possible.  But they 12 above are a good start.
+
+OBSOLETE: [[Fixed Block Size Prefetches and CMOs]] uses a much more limited set
+
 
 USE CASES: Performance, special case SW coherence+persistence.
 
