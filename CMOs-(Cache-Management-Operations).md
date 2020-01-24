@@ -1,5 +1,39 @@
 2020-01-14 Tuesday January 14:  very quick and dirty entry of a very small part of my proposal and notes into this wiki, transferring it from other formats. Immediate motivation is to have something to show people for discussion.
 
+## Converging on Proposals
+
+It is eventually necessary to converge on a single proposal. While this proposal may not be final, and different parts may be at different stages of maturity, the links here are to what I believe are the latest and greatest.
+
+* [[Fix Block Size Prefetches and CMOs]]
+  * STATUS: [[almost done?]] 
+    * AW OK, most reviewers so far okay
+    * Instruction encodings chosen
+    * [[Instruction Name Choice]] - my suggestions, but I expect to be overruled
+  * SUMMARY:
+    * 64 byte fixed size block
+    * PREFETCH.64B.R and PREFETCH.64B.W: Memory[reg+imm12], i.e. I–format with RD=0
+    * CMO.64B.CLEAN, CMO.64B.FLUSH: Memory[reg], e.g. R–format, but only need one register
+  
+* [[Variable Address Range CMOs]]
+  * STATUS: converging, expect arguments
+    * 01-23-2020: reviewers have accepted explanation of register definitions suitable for interruptability, but still think the 2 acceptable definitions are "strange". I am trying to guess which one will be most acceptable.
+  * ISSUE: [[CMO-types issue]]: abstraction, efficiency, extensibility
+
+* [[Non-Address Based CMOs for Abstraction and Efficiency]]
+  * STATUS:
+    * Recent
+      * 01-16-2020: reviewers rejected overloading address range CMOs for efficiency :-(
+      * 01-20-2020: new proposal [[Non-Address Based CMOs for Abstraction and Efficiency]]
+      * 01-22-2020: first SW/OS reviewer okay on concept, hardware reviewer interested but questioning
+  * ISSUE: [[CMO-types issue]]: abstraction, efficiency, extensibility
+  
+
+## Stuff along the way
+
+Some of this stuff along the way will be rejected alternatives, nevertheless preserved, e.g. in case they need to be revived.  Other of this stuff along the way constitutes rationales and explanations, which may be used, rewritten, or reorganized in support of the converged proposal.
+
+TBD: eliminate obviously dated and obsolete stuff, which can always be obtained from the get history, or at least tag it as dated and obsolete with references to the up-to-date stuff. TBD: separate final or near final from historical stuff.
+
 [[Overview of CMO operations]] - why needed, goals, etc.
 
 [[Quick and Dirty Proposal for RISC-V CMOs]]
