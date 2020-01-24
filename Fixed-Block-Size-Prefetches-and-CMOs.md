@@ -71,11 +71,30 @@ The fixed minimum block size is an indication that the user does not need to pla
 
 
 
-
 * Debug exceptions, e.g. data address breakpoints: YES taken.
+
+Note that page table protections are sometimes used as part of a debugging strategy. Therefore, ignoring page table faults is inconsistent with permitting debug exceptions
+
+
 * ECC and other machine check exceptions: taken?
   * In the interest of finding bugs earlier.
   * Although this is somewhat incompatible with allowing these prefetches and CMOs to become NOPs
+ 
+## Options, Options, All around!"
+
+Above we have mentioned three arbitrary decisions:
+* take/don't take page faults
+* take/don't take debug exceptions
+* take/don't take ECC or other machine check error exceptions
+
+While the policies we suggest seem reasonable, cases can be made for taking each of the other alternatives.
+
+We do NOT suggest making global CSR bits for these policies.  However, it might be reasonable providing the ability to specify any of these policies in the [[Extended CMO Type]]. And the extended CMO type might apply to the fixed block size prefetches and CMOs if they are understood not to have hardwired CMO types, but CMO types obtained from CSRs.
+
+I.e., not global CSR bits for these policies that apply to all prefetches and CMOs. But policies that apply to particular prefetches and CMOs.
+
+
+
 
 ====
 
