@@ -4,13 +4,15 @@ Not really: [[STATUS: almost done?]]  This refers to the technical concepts, but
 
 ## Fixed Block Size Prefetches
 
-Proposed name: PREFETCH.64B.R [^mnemonics]
+Proposed name: PREFETCH.64B.R 
 * encoding: ORI with RD=R0, i.e. M[rs1+offset12]
 * affects cache line containing virtual address M[rs1+offset12]
+* see [[Mnemonics and Names]] for a discussion of proposed mnemonics and names
 
 Proposed name: PREFETCH.64B.W [^mnemonics]
 * encoding: ANDI with RD=R0, i.e. M[rs1+offset12]
 * affects cache line containing virtual address M[rs1+offset12]
+* see [[Mnemonics and Names]] for a discussion of proposed mnemonics and names
 
 ## Fixed Block Size Clean and Flush CMOs
 
@@ -21,6 +23,7 @@ Proposed name: CMO.64B.CLEAN.toL2
 * "clean" 
   * write dirty back, 
   * keep clean copy of all lines in cache, both originally dirty and clean 
+* see [[Mnemonics and Names]] for a discussion of proposed mnemonics and names
 
 Proposed name: CMO.64B.FLUSH.toL2
 * more descriptive name: D1-Flush-to-L2 64B
@@ -29,8 +32,11 @@ Proposed name: CMO.64B.FLUSH.toL2
 * "flush" 
   * write dirty back, 
   * invalidate all lines in cache, both originally dirty and clean
+* see [[Mnemonics and Names]] for a discussion of proposed mnemonics and names
 
-The more descriptive names "D1-Clean-to-L2" and "D1-Flush-to-L2" are more descriptive of the implementation & intent on a typical system at the time this is being written. The proposed names such as CMO.64B.FLUSH.toL2 are more generic, and may apply when the cache hierarchy is different. (Obviously "toL2" is microarchitecture specific, and should be replaced by something like "SHARED-LEVEL".)
+
+The more descriptive names "D1-Clean-to-L2" and "D1-Flush-to-L2" are more descriptive of the implementation & intent on a typical system at the time this is being written. The proposed names such as CMO.64B.FLUSH.toL2 are more generic, and may apply when the cache hierarchy is different. (Obviously "toL2" is microarchitecture specific, and should be replaced by something like "SHARED-LEVEL".) See [[Mnemonics and Names]] for a discussion of proposed mnemonics and names.
+
 
 The intent is that dirty data be flushed to some cache level common or shared between all or most processors of interest. E.g. if all processors share the L2, flush their L1s to the L2. If all processors share and L3, then flush their L1s and L2s to the L3. And so on. Obviously, exactly what level flushes done to depends on the cache hierarchy and platform. 
 
