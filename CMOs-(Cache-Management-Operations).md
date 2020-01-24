@@ -1,3 +1,4 @@
+## Recent
 Thursday, January 23, 2020: the "Converging on Proposals" section below. Almost done with [[Fixed Block Size Prefetches and CMOs]], interruptability definition accepted(?) [[Variable Address Range CMOs]], [[Non-Address Based CMOs for Abstraction and Efficiency]] [[Consensus Work in Progress]].
 
 2020-01-14 Tuesday January 14:  very quick and dirty entry of a very small part of my proposal and notes into this wiki, transferring it from other formats. Immediate motivation is to have something to show people for discussion.
