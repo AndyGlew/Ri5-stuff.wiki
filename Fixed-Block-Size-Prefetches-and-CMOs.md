@@ -4,11 +4,11 @@ Not really: [[STATUS: almost done?]]  This refers to the technical concepts, but
 
 ## Fixed Block Size Prefetches
 
-Proposed name: PREFETCH.64B.R 
+Proposed name: PREFETCH.64B.R [^mnemonics]
 * encoding: ORI with RD=R0, i.e. M[rs1+offset12]
 * affects cache line containing virtual address M[rs1+offset12]
 
-Proposed name: PREFETCH.64B.W 
+Proposed name: PREFETCH.64B.W [^mnemonics]
 * encoding: ANDI with RD=R0, i.e. M[rs1+offset12]
 * affects cache line containing virtual address M[rs1+offset12]
 
