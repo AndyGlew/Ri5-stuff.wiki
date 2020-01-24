@@ -18,3 +18,4 @@ Side: multipart LUT4 instruction in RV32 for the crypto extension
 
 ## Wiki Administrivia
 * [[hack-relative-URLs-in-github-project-wiki-repo]]
+* [[Sharing Drawings and Diagrams]]
