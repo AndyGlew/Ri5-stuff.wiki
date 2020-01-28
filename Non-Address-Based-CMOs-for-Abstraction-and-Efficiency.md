@@ -95,20 +95,20 @@ For example:
 | ------------- | ------------ |
 | 1<<(XLEN-1)-1 | maximum positive integer, RD input value at start of CMO loop construct |
 | ... | unused - CMO.UR skips over |
-| *** | 16-way 64M L2 D$ / 64B lines => 2^20 = 1M entries 
+| ** L2$ ** | 16-way 64M L2 D$ / 64B lines => 2^20 = 1M entries 
 | 1FFFFF | L2$ entry #1M-1, i.e. set #16K-1, way #15
-| ... | ... |
+| ... | ... other L2$ entries ... |
 | 1.0000 | L2$ entry #0, i.e. set #0, way #0
 |  | unused - CMO.UR skips over |
-| *** | 8-way 32K L1 D$ / 64B lines => 2^9 = 512 entries 
+| ** L1 D$ ** | 8-way 32K L1 D$ / 64B lines => 2^9 = 512 entries 
 | 21FF | D$ entry #511, i.e. set #63, way #7
-| ... | ... |
+| ... | ... other D$ entries ... |
 | 2001 | D$ entry #1, i.e. set #0, way #1
 | 2000 | D$ entry #0, i.e. set #0, way #0
 |  | unused - CMO.UR skips over |
-| *** | 4-way 16K L1 I$ / 64B lines => 2^8 = 256 entries 1000H 
+| ** L1 I$ ** | 4-way 16K L1 I$ / 64B lines => 2^8 = 256 entries 1000H 
 | 10FF | I$ entry #255, i.e. set #63, way #3
-| ... | ... |
+| ... | ... other I$ entries ... |
 | 1001 | I$ entry #1, i.e. set #0, way #1
 | 1000 | I$ entry #0, i.e. set #0, way #0
 |  | unused - CMO.UR skips over |
