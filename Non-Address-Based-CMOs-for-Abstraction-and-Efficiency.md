@@ -32,10 +32,10 @@ There are two ways of encoding CMO.UR such that register operand RD is both a so
 
 CMO.UR is expected to be used in a loop that looks like
 
+~~~~~
    reg_for_cmo_descriptor := ... see [[CMO descriptor]] ...
-
-   reg_for_cmo_index := 
-
+   ...
+   reg_for_cmo_index := 1<<(XLEN-1)-1
    LOOP
       CMO.UR RD:reg_for_cmo_index, RS1:reg_for_cmo_handle
    UNTIL reg_for_cmo_index <= 0
@@ -44,6 +44,7 @@ CMO.UR is expected to be used in a loop that looks like
        ... completed successfully...
    ELSE
        ... reserved for possible future error indications...
+~~~~~
 
 ## [[CMO descriptor]] - what is affected
 
