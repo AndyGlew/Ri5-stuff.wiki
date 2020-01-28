@@ -3,6 +3,11 @@ Thursday, January 23, 2020: the "Converging on Proposals" section below. Almost 
 
 2020-01-14 Tuesday January 14:  very quick and dirty entry of a very small part of my proposal and notes into this wiki, transferring it from other formats. Immediate motivation is to have something to show people for discussion.
 
+## Terminology
+
+Briefly: this document, at this time, uses the term "CMO" (Cache Management Operation) generically for operations that have mandatory semantics (like cache flushes for purposes of software managed consistency or security timing channel mitigation) but also operations that have optional semantics (such as prefetch instructions as well as hints that a cache line is no longer needed).  See [[Terminology for instructions that manage microarchitecture state such as caches, prefetchers and predictors]].
+
+
 ## Converging on Proposals
 
 It is eventually necessary to converge on a single proposal. While this proposal may not be final, and different parts may be at different stages of maturity, the links here are to what I believe are the latest and greatest.
