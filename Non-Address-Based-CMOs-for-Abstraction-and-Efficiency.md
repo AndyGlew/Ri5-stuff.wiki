@@ -157,29 +157,11 @@ If the software executing the [[CMO loop construct]] performs its own skipping o
 
 Note: the loop construct can be interrupted and restarted from scratch. There is no requirement that the loop construct be completed.
 
-A thread might migrate from one CPU to another while the CMO loop construct is in progress. If this is done it is the responsibility of the system performing the migration to ensure that the desired semantics are obtained. For example, the code that is being migrated might be restricted to only apply to cache levels common to all processors migrated across. Or similarly the runtime performing the migration might be required to ensure that all necessary caches are consistent. [[ISSUE: process migration argues for whole cache invalidation operations and against the partial progress loop construct|(see issue)]]. 
-
-
-
-
+A thread might migrate from one CPU to another while the CMO loop construct is in progress. If this is done it is the responsibility of the system performing the migration to ensure that the desired semantics are obtained. For example, the code that is being migrated might be restricted to only apply to cache levels common to all processors migrated across. Or similarly the runtime performing the migration might be required to ensure that all necessary caches are consistent. [[(see issue)|ISSUE: process migration argues for whole cache invalidation operations and against the partial progress loop construct]]. 
 
 ISSUE: should it be legal for software to save the indexes from a first traversal of this loop and replay them later?
 * Certainly not if the operation as specified by the [[CMO descriptor]] is different from that for which the indexes were obtained.
 * I would like to make it illegal overall, but I can't CNP practical way to do this. 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 ## Errors during CMO.UR
