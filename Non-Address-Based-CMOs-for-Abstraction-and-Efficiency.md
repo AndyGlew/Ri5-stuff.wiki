@@ -57,9 +57,11 @@ Suffice it to say that a single CMO.UR instruction is able to perform invalidati
 
 Many computer architectures can invalidate a cache in time proportional to the number of entries within the cache using a code construct that looks like the following:
 
+~~~~~~
    FOR S OVER ALL sets in cache C
       FOR W OVER ALL ways in cache C
            INVALIDATE (cache C, set S, way W)
+~~~~~~
 
 Note that not all microarchitecture data structures have the associative (set,way) structure. We might generalize the above as
 
