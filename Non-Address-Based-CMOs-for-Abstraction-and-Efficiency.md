@@ -65,14 +65,18 @@ Many computer architectures can invalidate a cache in time proportional to the n
 
 Note that not all microarchitecture data structures have the associative (set,way) structure. We might generalize the above as
 
+~~~~~~
  FOR E OVER ALL entries in hardware data structure HDS
      INVALIDATE (hardware data structure HDS, entry E)
+~~~~~~
 
 If multiple hardware data structures need to be flushed or invalidated one might do something like the following
 
+~~~~~~
   FOR H OVER ALL hardware data structures that we wish to invalidate
     FOR E OVER ALL entries in hardware data structure HDS
        INVALIDATE (hardware data structure H, entry E)
+~~~~~~
 
 Without loss of generality we will assume that if a hardware data structure has an O(1) bulk invalidate, that it is handle as above, e.g. that the "entry" for the purposes of invalidation will be the entire hardware data structure.  Similarly, some hardware data structures might invalidate for entries, e.g. all of the lines in a cache set, at once.
 
@@ -84,19 +88,21 @@ CMO.UR and the [[CMO UR index]] abstract such microarchitecture dependencies as 
 
 There is no need to loop over various caches and other hardware data structures.  The [[CMO.UR loop construct]] loops over all hardware data structures and all entries in those hardware data structures as needed.
 
+~~~~~~
    reg_for_cmo_index := 1<<(XLEN-1) - 1   // maximum positive signed integer
    LOOP
       CMO.UR RD:reg_for_cmo_index, RS1:reg_for_cmo_handle
    UNTIL reg_for_cmo_index <= 0
+~~~~~~
 
 For any particular CMO (as specified by a [[CMO descriptor]]) all of the various hardware data structures, caches are combined into the same [[CMO UR index]] space, which is a subset of the positive integers of length XLEN.  
 
 For example:
      
-| CMO UR index  | Derscription |
+| CMO UR index  | Description |
 | ------------- | ------------ |
 | 1<<(XLEN-1)-1 | maximum positive integer, RD input value at start of CMO loop construct |
-| ... | unused - CMO.UR skips over |
+| | unused - CMO.UR skips over |
 | ** L2$ ** | 16-way 64M L2 D$ / 64B lines => 2^20 = 1M entries 
 | 1FFFFF | L2$ entry #1M-1, i.e. set #16K-1, way #15
 | ... | ... other L2$ entries ... |
@@ -117,15 +123,61 @@ For example:
 | 0 | final value if CMO.UR completes successfully |
 | <0 | reserved for error reporting |
 
-  
+I.e. each hardware data structure is allocated a range of indexes in the [[CMO UR index]] space. The [[CMO.UR loop construct]] loops over the indexes from largest possible to smallest. Therefore, the order of the flushes or invalidations is implied by the index range allocation.
+
+~~~~~~
+   reg_for_cmo_index := 1<<(XLEN-1) - 1   // maximum positive signed integer
+   LOOP
+      CMO.UR RD:reg_for_cmo_index, RS1:reg_for_cmo_handle
+   UNTIL reg_for_cmo_index <= 0
+~~~~~~
+
+The mapping of hardware data structures and their entries into the [[CMO UR index]] space is microarchitecture and implementation specific. Portable software should not rely on any such mapping.
+
+The invalidation or flushes desired by any particular cache management operation, as specified by its [[CMO descriptor]], will probably not involve touching all possible [[CMO UR index]].  Therefore, the [[CMO UR index]] traversal for any particular [[CMO descriptor]] may skip - e.g. in the above example, if one desires only to invalidate the instruction cache, one would skip the ranges for the L2 in the L1 data cache. An alternate implementation would be to create a different mappings of CMO UR indexes to hardware data structure entries for different CMOs.
+
+At the very least, CMO.UR will skip from the starting value 1<<(XLEN-1)-1 to the largest [[CMO UR index]] value defined for the requested operation. It is also expected to skip CMO UR index values when the hardware data structures are not allocated contiguously within the CMO UR index space.
+
+## CMO UR indexes should not be created out of thin air
+
+Software invoking CMO.UR should not create arbitrary CMO UR indexes "out of thin air".  
+
+The index values should only be as obtained from the [[CMO.UR loop construct]]
+
+   reg_for_cmo_index := 1<<(XLEN-1) - 1   // maximum positive signed integer
+   LOOP
+      CMO.UR RD:reg_for_cmo_index, RS1:reg_for_cmo_handle
+   UNTIL reg_for_cmo_index <= 0
+
+Invoking CMO.UR with input register (RD) index values that were not as obtained from the sequence above is undefined.
+* Obviously, if invoked from user code there must be no security flaw. Similarly, if executed by a guest OS on top of a hypervisor.
+* It is permissible for an implementation to ignore CMO UR index values that are incompatible with the [[CMO descriptor]]
+
+If the software executing the [[CMO loop construct]] performs its own skipping of CMO UR indexes, the effect is undefined (although obviously required to remain secure).  In particular, it cannot be guaranteed that any or all of the work required to be done by the [[CMO.UR loop construct]] will have been completed.
+
+Note: the loop construct can be interrupted and restarted from scratch. There is no requirement that the loop construct be completed.
+
+A thread might migrate from one CPU to another while the CMO loop construct is in progress. If this is done it is the responsibility of the system performing the migration to ensure that the desired semantics are obtained. For example, the code that is being migrated might be restricted to only apply to cache levels common to all processors migrated across. Or similarly the runtime performing the migration might be required to ensure that all necessary caches are consistent. [[ISSUE: process migration argues for whole cache invalidation operations and against the partial progress loop construct|(see issue)]]. 
+
+
+
+
+
+ISSUE: should it be legal for software to save the indexes from a first traversal of this loop and replay them later?
+* Certainly not if the operation as specified by the [[CMO descriptor]] is different from that for which the indexes were obtained.
+* I would like to make it illegal overall, but I can't CNP practical way to do this. 
 
 
 
 
 
 
- FOR E OVER ALL entries in hardware data structure HDS
-     INVALIDATE (hardware data structure HDS, entry E)
+
+
+
+
+
+
 
 
 
