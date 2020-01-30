@@ -1,5 +1,7 @@
 # CMO instructions are a superset of PREFETCH and CPH instructions
-[[At the time of writing pages in this document (wiki)]] related to [[CMOs (Cache Management Operations)]] use the term "CMO" (Cache Management Operation) generically for operations that have mandatory semantics  and also for operations that have optional semantics (such as prefetch instructions as well as hints that a cache line is no longer needed). 
+[[At the time of writing pages in this document (wiki)]] related to [[CMOs (Cache Management Operations)]] use the term "CMO" (Cache Management Operation) generically for cache operations that have mandatory semantics  and also for operations that have optional semantics. 
+
+The term "CMO" is also currently also used for invalidations of other [[Performance Related Hardware Data Structures]] such as predictors and prefetchers and their associated histories. 
 
 According to this usage CMOs are a superset of PREFETCH CPH instructions and operations.
 
@@ -16,8 +18,6 @@ CMOs with mandatory behavior include invalidations/flushes for purposes such as
 * Power management, e.g. flush to batter backed DRAM.
 * Persistence, e.g. flush to non-volatile storage like NVRAM
 
-The term "CMO" is also currently also used for invalidations of other [[Performance Related Hardware Data Structures]] such as predictors and prefetchers and their associated histories. 
-
 CMO operations are performed by CMO instructions (CMO.VR and CMO.UR), but also by PREFETCH instructions with distinct mnemonics, encodings, instruction formats, and operands. CPH instructions may also have distinct mnemonics, encodings. However, some CPH operations and some prefetch operations may be performed by the CMO.* instructions.  
 * Specific CMO.* instructions
    * Some class of instructions have mnemonics of the form CMO.*:
@@ -31,7 +31,6 @@ CMO operations are performed by CMO instructions (CMO.VR and CMO.UR), but also b
    * Other _CPH (Cache Prefetch Hint) _operations_ do not have separate instructions with their own mnemonics,  but are be performed by passing certain arguments to the CMO.* instructions in GPR or CSR.
 
 
- 
 
 # The term "CMO (Cache Management Operation)" is unsatisfactory for predictors and prefetchers
 
