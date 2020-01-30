@@ -1,5 +1,5 @@
 # CMO instructions are a superset of PREFETCH and CPH instructions
-[[At the time of writing pages in this document (wiki)]] related to [[CMOs-(Cache-Management-Operations)]] use the term "CMO" (Cache Management Operation) generically for operations that have mandatory semantics  and also for operations that have optional semantics (such as prefetch instructions as well as hints that a cache line is no longer needed). 
+[[At the time of writing pages in this document (wiki)]] related to [[CMOs (Cache Management Operations)]] use the term "CMO" (Cache Management Operation) generically for operations that have mandatory semantics  and also for operations that have optional semantics (such as prefetch instructions as well as hints that a cache line is no longer needed). 
 
 According to this usage CMOs are a superset of PREFETCH CPH instructions and operations.
 
