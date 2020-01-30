@@ -1,4 +1,4 @@
-# CMO instructions are a superset of PREFETCH and CPH instructions
+# CMOs are a superset of PREFETCH and CPH instructions
 [[At the time of writing pages in this document (wiki)]] related to [[CMOs (Cache Management Operations)]] use the term "CMO" (Cache Management Operation) generically for cache operations that have mandatory semantics  and also for operations that have optional semantics. 
 
 The term "CMO" is also currently also used for invalidations of other [[Performance Related Hardware Data Structures]] such as predictors and prefetchers and their associated histories. 
