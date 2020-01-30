@@ -54,6 +54,8 @@ Other candidate generic terms include
  
 ## Mandatory versus Advisory: CMO vs prefetch versus CPH
 
+See also [[Mandatory versus Optional CMOs, PREFETCHES, and CPHs]]
+
 [[At the time of writing pages in this document (wiki)]] related to [[CMOs-(Cache-Management-Operations)]] use the term "CMO" (Cache Management Operation) generically for operations that have 
 * mandatory semantics (like cache flushes for purposes of software managed consistency or security timing channel mitigation) 
 but also for operations that have 
