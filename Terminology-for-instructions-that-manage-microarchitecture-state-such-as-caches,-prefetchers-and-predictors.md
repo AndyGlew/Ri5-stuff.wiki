@@ -3,7 +3,8 @@
 
 According to this usage CMOs are a superset of PREFETCH CPH instructions and operations.
 
-(Note: other documents may insist that CMOs, PREFETCHes, and CPHs are non-overlapping. [[Mandatory versus Optional CMOs]].)
+(Note: other documents may insist that CMOs, PREFETCHes, and CPHs are non-overlapping.
+See [[Mandatory versus Optional CMOs, PREFETCHES, and CPHs]], which explains that this distinction is fuzzy.)
 
 CMOs with optional or ignorable behavior include
 * [[PREFETCH instructions]]
@@ -17,6 +18,7 @@ CMOs with mandatory behavior include invalidations/flushes for purposes such as
 
 The term "CMO" is also currently also used for invalidations of other [[Performance Related Hardware Data Structures]] such as predictors and prefetchers and their associated histories. 
 
+CMO operations are performed by CMO instructions (CMO.VR and CMO.UR), but also by PREFETCH instructions with distinct mnemonics, encodings, instruction formats, and operands. CPH instructions may also have distinct mnemonics, encodings. However, some CPH operations and some prefetch operations may be performed by the CMO.* instructions.  
 * Specific CMO.* instructions
    * Some class of instructions have mnemonics of the form CMO.*:
    * E.g. CMO.VR (variable address range CMOs),
