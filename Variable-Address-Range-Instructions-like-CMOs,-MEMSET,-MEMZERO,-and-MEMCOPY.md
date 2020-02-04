@@ -1,3 +1,39 @@
+# BRIEF
+
+IMHO the best way to design instructions that operate on variable address ranges is
+* single address range like MEMZERO or various cache flush is
+   * SINGLE_ADDRESS_RANGE( src/dest RD, src RS1, ... )
+      * RS1 contains the highest address of the range
+      * RD contains the number of bytes in the range
+         * RD is a source/dest register, both input and output
+      * i.e. the range is [RS1-RD,RS1)
+         * yes, this seem strange
+* double address range like MEMCOPY
+   * DOUBLE_ADDRESS_RANGE( src/dest RD, src RS1, src RS2 ... )
+      * RS1 contains the highest address of the first range
+      * RS2 contains the highest address of the second range
+      * RD contains the number of bytes in both ranges, which is assumed to be equal
+         * RD is a source/dest register, both input and output
+      * i.e. the two ranges are [RS1-RD,RS1), [RS2-RD,RS2)
+
+Yes, it seems strange that the ranges are defined [hi-size,hi), rather than [lo,lo+size) or [lo,hi).
+But AFAIK this is the only way to obtain
+* [[exception transparency]] for a state machine implementation of a two address range instruction
+* while allowing the memory range to be processed from low address the high address
+   * [lo,lo+size) would require processing from high address to low address, which is often not desirable
+* and requiring only a single register to be written by such an instruction
+   * Albeit a source/dest register, which is unavoidable for a state machine implementation with exception transparency.
+
+If you are willing to tolerate inconsistency between single address and double address forms,
+then a slightly more pol laughable version is possible, but only for single address forms
+   * SINGLE_ADDRESS_RANGE( src/dest RD, src RS1, ... )
+      * RS1 contains the highest address of the range
+      * RD contains the low address of the range
+         * RD is a source/dest register, both input and output
+      * i.e. the range is [RD,RS1)
+
+Me, I like consistency, and I hope to see a to address MEMCOPY instruction eventually defined for RISC-V.
+
 # Why consider variable address range instructions for RISC-V? Aren't they CISCy?
 
 Classic  RISC instruction sets are load/store. They do not have  instructions that scan over or copy memory regions. CISCs, on the other hand, have such instructions, like Intel REP STOS and REP MOVS, IBM mainframe MVC (Move Characters).
@@ -147,3 +183,19 @@ Therefore I cannot really in good faith recommend "COMPROMISE" #2.
 
 
 Furthermore, although perhaps not unfortunately, in “COMPROMISE” #2 RS2 is not available for other inputs. So if there are more types of CMO than you want to assign specific opcodes or instruction fields to, you need an implicit operand like a CSR. Since I think it is better to have the CMO type in one or a few CSR fields than to have the CMO type in a general-purpose register, this may not be a bad thing. And I recommend having such a CSR (or a few fields) in any case.
+
+
+# Should address ranges be ~closed~ or *half open*?
+
+Above we have discussed defining ranges as various half open above intervals.
+* [lo,hi)
+* [lo,lo+size)
+* [hi-size,hi)
+
+These formulations are pleasant because they allow definition of empty intervals/ranges, and avoid gratuitous -1s.
+
+However, various minor tweaks make these intervals inclusive of both endpoints, i.e. closed.
+
+Without loss of generality we will assume the half open forms.
+
+
