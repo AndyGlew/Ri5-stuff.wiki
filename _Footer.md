@@ -1,0 +1,1 @@
+Ri-5-stuff relative [[wiki|..]] [[repo|../..]] - absolute [[wiki|https://github.com/AndyGlew/Ri5-stuff/wiki]] [[repo|https://github.com/AndyGlew/Ri5-stuff/wiki]]
