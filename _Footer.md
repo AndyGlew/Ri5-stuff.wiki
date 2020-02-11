@@ -1,10 +1,8 @@
 
 
-| Ri5-stuff       | relative           | absolute  |
-| ------------- |:-------------:| -----:|
-| wiki      | wiki | wiki |
-| TOC      | TOC      |  TOC |
-| repo | repo      |  repo |
+| Ri5-stuff       | wiki           | TOC  | repo | 
+| ------------- |-------------| -----|---|
+| absolute      | wiki | TOC | repo |
 
 | Ri5-stuff | [[wiki|Home]] | [[TOC|TOC---Table-of-Contents]] | [[repo|../..]] |
 |-----------|---------------|---------------------------------|----------------|
