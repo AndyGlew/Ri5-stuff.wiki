@@ -6,7 +6,18 @@ This just a baby first step: links extracted.
 
 * TBD: hand edit to logical structure.
 * TBD: delete non-TOC links
-* TBD: collect non-lionked / non-TOC'ed pages
+* TBD: collect non-linked / non-TOC'ed pages
+
+===
+
+Issues
+
+
+
+Dang, no easy crosslinking between Github wiki and issues.
+
+* https://github.com/AndyGlew/Ri5-stuff/issues/2
+  * Verify that the recommended [[partial instruction completion loop constructs]] for CMOs operate correctly if optional prefetches or hints are treated as NOPs. #2
 
 ===
 
