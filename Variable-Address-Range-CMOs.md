@@ -14,7 +14,7 @@ nice if they used similar design principles.
 
 ## Variable Address Range CMOs
 
-Proposed name: CMO.VAR.<cmo-specifier>
+Proposed name: CMO.VAR.\<cmo-specifier>
 
 Encoding: R-format
    * 3 registers: RD, RS1, RS2
@@ -29,19 +29,19 @@ Operands:
        * RS1 (RD/RS1) contains `lwb`, the lower bound, the address at which the CMO will start
        * RS2 contains `upb`, the upper bound of the range
      * type of operation
-       * .[[<cmo-specifier>]]: i.e. specified by the encoding of the particular CMO.VAR instruction
+       * .[[\<cmo-specifier>]]: i.e. specified by the encoding of the particular CMO.VAR instruction
   * Output
      * RD (RSD/RS1) contains `stop_address`, the memory address at which the CMO operation stopped
-        * if RD >= `hi_address`, the operation was completed
+        * if RD >= `upb`, the operation was completed
 	* if RD = `lwb`, the operation stopped immediately, e.g. an exception such as a page fault or a data address breakpoint at lwb
-	* if `lwb` < RD < `hi_address`, the operation has been partially completed
+	* if `lwb` < RD < `upb`, the operation has been partially completed
 	    * e.g. at an exception such as
 
 The range to which the CMO is applied is conceptually [RS1,RS2),
 but is not allowed to be empty so is pedantically [ RS1:`lwb`, `upb`:max(RS1+1,RS2) ),
 rounded below and above to whatever memory block size ( e.g. cache line size) is appropriate for the CMO.
 
-The name "CMO.VAR.<cmo-specifier> is just a placeholder. See [[Mnemonics and Names]] for a discussion of proposed mnemonics and names, including possibilities such as "COP (Cache Op)".
+The name "CMO.VAR.\<cmo-specifier> is just a placeholder. See [[Mnemonics and Names]] for a discussion of proposed mnemonics and names, including possibilities such as "COP (Cache Op)".
 
 This instruction family is [[restartable after partial completion]]. E.g. on an exception such as a page fault or debug address breakpoint the output register RD is set to the data address of the exception,
 and since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.VAR instruction will pick up execution where it left off.
@@ -215,7 +215,7 @@ Although obviously implementations will try to avoid is for performance reasons.
 
 ### Exceptions
 
-* Illegal Instruction Exceptions: taken, if the CMO.VAR.<cmo-specifier> is not supported.
+* Illegal Instruction Exceptions: taken, if the CMO.VAR.\<cmo-specifier> is not supported.
 
 * Permission Exception: for CMO not permitted
    * Certain CMO (Cache Management Operayions) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege lebels such as S-mode or U-mode.
@@ -246,7 +246,7 @@ Such machine check behavior is implementation dependent.
 
 #### Memory address based permissions for CMOs
 
-The CMO.VAR.<cmo-specifier> instructions affect one or more memory addresses,
+The CMO.VAR.\<cmo-specifier> instructions affect one or more memory addresses,
 and therefore are subject to memory access permissions.
 
 Most CMO (Cache Management Ops) require only read permission:
@@ -284,5 +284,5 @@ may be "modulated" by privileged software.
 #### [[Permissions by CMO type]]
 
 See section [[Permissions by CMO type]]
-which applies to both address range CMO.VAR.<cmo-specifier> and microarchitecture entry range CMO.UR.<cmo-specifier>
+which applies to both address range CMO.VAR.\<cmo-specifier> and microarchitecture entry range CMO.UR.\<cmo-specifier>
 CMOs, as well as to [[Fixed Block Size CMOs]].
