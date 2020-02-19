@@ -60,7 +60,7 @@ Software using this instruction is required to wrap it in a loop to process the 
 The .\<cmo-specifier> derived from the instruction encoding (not a general-purpose register operand) specifies operations such as
 * CLEAN (write back dirty data, leaving clean data in cache)
 * FLUSH (writeback dirty data, leaving invalid data in cache)
-and other operations. See [[CMO (Cache Management Operation) Types]].
+and other operations, as well as the caches involved. See [[CMO (Cache Management Operation) Types]].
 (TBD: I expect that one or more of the .\<cmo-specifier> will be something like a number identifying a group of CSRs loaded with an extended CMO type specification.)
 
 In assembly code certain CMO specifiers will be hardlined, and others may be indicated by the group number:
