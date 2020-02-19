@@ -57,6 +57,17 @@ and since the instruction is [[source/dest]], with the register numbers in RD an
 Similarly, implementations may only process part of the range specified by [RS1,RS2), e.g. only the 1st cache line, setting RD/RS1 to an address _within_ the next cache line.
 Software using this instruction is required to wrap it in a loop to process the entire range.
 
+The .\<cmo-specifier> derived from the instruction encoding (not a general-purpose register operand) specifies operations such as
+* CLEAN (write back dirty data, leaving clean data in cache)
+* FLUSH (writeback dirty data, leaving invalid data in cache)
+and other operations. See [[CMO (Cache Management Operation) Types]].
+(TBD: I expect that one or more of the .\<cmo-specifier> will be something like a number identifying a group of CSRs loaded with an extended CMO type specification.)
+
+In assembly code certain CMO specifiers will be hardlined, and others may be indicated by the group number:
+* CMO.VAR.CLEAN
+* CMO.VAR.FLUSH
+* CMO.VAR.0
+* CMO.VAR.1
 
 ## In Detail
 
