@@ -112,7 +112,7 @@ RATIONALE:
 
 The ranges defined using RS1:`lwb` and RS2:`upb`
 rather than RS1:`lwb`,RS2:`nbytes`, `upb=lwb+nbytes`
-because the latter wwould require both RS1 and RS2 to be [[source/dest]] operands
+because the latter would require both RS1 and RS2 to be [[source/dest]] operands
 if addresses are scanned in ascending order.
 
 Exclusive upper bound [RS1:`lwb`,RS2:`upb`)
@@ -151,6 +151,8 @@ may be subject to address related exceptions such as page-faults and debug break
 
 This instruction family is [[restartable after partial completion]]. E.g. on an exception such as a page fault or debug address breakpoint the output register RD is set to the data address of the exception,
 and since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.VAR instruction will pick up execution where it left off.
+
+
 
 
 #### Loops to support cacheline at a time implementations
