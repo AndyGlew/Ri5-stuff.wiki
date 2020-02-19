@@ -23,6 +23,13 @@ Encoding: R-format
 	   (unless such encodings have been reused for other instructions in the future).
          * The term RD/RS1 will refer to this register number
 
+Assembly Syntax:
+* CMO.VAR.\<cmo-specifier> rd,rs1,rs2
+but, since register numbers in RD and RS1 are required to be the same, assemblers may choose to provide the to register operand version
+* CMO.VAR.\<cmo-specifier> rd_and_rs1,rs2
+
+
+
 Operands:
   * Input:
      * memory address range:
