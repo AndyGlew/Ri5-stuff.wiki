@@ -25,7 +25,8 @@ Encoding: R-format
 
 Assembly Syntax:
 * CMO.VAR.\<cmo-specifier> rd,rs1,rs2
-but, since register numbers in RD and RS1 are required to be the same, assemblers may choose to provide the to register operand version
+
+But, since register numbers in RD and RS1 are required to be the same, assemblers may choose to provide the to register operand version
 * CMO.VAR.\<cmo-specifier> rd_and_rs1,rs2
 
 
@@ -55,12 +56,6 @@ and since the instruction is [[source/dest]], with the register numbers in RD an
 
 Similarly, implementations may only process part of the range specified by [RS1,RS2), e.g. only the 1st cache line, setting RD/RS1 to an address _within_ the next cache line.
 Software using this instruction is required to wrap it in a loop to process the entire range.
-
-
-
-
-
-
 
 
 ## In Detail
@@ -127,11 +122,6 @@ Unsigned address comparisons are familiar to most people, but require forbidding
 Signed address comparisons forbid only the maximum positive to minimum negative crossing, which usually is not populated by DRAM or devices.
 
 See more [[Issues with Range Specification]]
-
-
-
-
-
 
 
 ### Possible implementations ranging from cache line at a time to full address range
