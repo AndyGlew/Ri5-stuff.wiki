@@ -1,3 +1,7 @@
+[[OBSOLETE]]: this page is largely obsolete, no longer the current proposal, which is referenced elsewhere in pages marked as POR.  
+* I am not changing the name of this page yet because the GitHub/Gollum wiki does not handle page renaming nicely. (TBD: do the renaming via a global edit in a clone, not online).    
+* but I want to keep this information around, because some of the stuff in this page and pages it references has not yet been moved into the POR.
+
 [[CMO goals]]
 
 In general, CMO operations have the following parameters:
