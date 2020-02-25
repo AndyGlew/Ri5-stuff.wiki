@@ -9,7 +9,7 @@ People involved
 * ... ?? Nvidia ?? ...
 * ... ?? Russian group that built TBI and MTE on RISC-V FPGA ??...
 
-More accurately, RISC-V is considering <A href="../../../comp-arch.net/wiki/pre-Virtual-Address Transformations">pre Virtual Address Transformations</A>
+More accurately, RISC-V is considering <A href="../../comp-arch.net/wiki/pre-Virtual-Address Transformations">pre Virtual Address Transformations</A>
 since Lee Campbell has proposed a transformation 
 
 ~~~
