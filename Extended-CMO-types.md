@@ -86,6 +86,14 @@ Bits in an XLEN register value
 * 8-bits: value to be placed on a bus transaction to flush external caches outside the CPU.
 
 
+* pou = I & D
+* poc 
+* pop = point of persistence (battery backed uop DRAM)
+* pop = point of persistence (NVRAM)
+
+
+
+
 It can be seen that this can quickly exceed 32-bits. And I am not trying very hard.
 
 Nevertheless, this format is NOT part of the architecture.  Just a suggestion.
