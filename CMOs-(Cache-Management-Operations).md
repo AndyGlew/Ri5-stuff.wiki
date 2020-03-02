@@ -1,5 +1,5 @@
 ## Recent
-Thursday, March, 2020: the "Converging on Proposals" section below. Pre-Working Group reviews [[Fixed Block Size Prefetches and CMOs]], interruptability definition accepted(?) [[Variable Address Range CMOs]], [[Microarchitecture Range CMOs]].
+Thursday, March, 2020: the "Converging on Proposals" section below. Pre-Working Group reviews [[Fixed Block Size Prefetches and CMOs]], interruptability definition accepted(?) [[Variable Address Range CMOs]], [[Microarchitecture Structure Range CMOs]].
 
 Soon: RISC-V Foundation Working Group TBD
 
@@ -29,7 +29,7 @@ It is eventually necessary to converge on a single proposal. While this proposal
     * 01-23-2020: reviewers have accepted explanation of register definitions suitable for interruptability, but still think the 2 acceptable definitions are "strange". I am trying to guess which one will be most acceptable.
   * ISSUE: [[CMO-types issue]]: abstraction, efficiency, extensibility
 
-* [[Microarchitecture Range CMOs]]
+* [[Microarchitecture Structure Range CMOs]]
   * STATUS:
     * Recent
       * 03-02-2020: changes after AW discussion
