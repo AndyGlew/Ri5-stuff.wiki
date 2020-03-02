@@ -6,61 +6,46 @@ This is my, Andy Glew's, preferred proposal as of Monday, January 27, 2020-01-27
 
 Some use cases require or prefer CMOs that apply to a set of memory addresses, typically a contiguous range.
 
-CMOs are just one type of instruction that might wish to apply to a
-set of memory addresses. See the generic discussion in [[Variable
-Address Range Instructions like CMOs, MEMSET, MEMZERO, and
-MEMCOPY]]. If there are variable address range CMOs as well as other
-variable address range instructions like MEMZERO, then it would be
-nice if they used similar design principles.
+# Microarchitecture Structure Range CMOs
 
-[[POR]]
-[[STATUS: almost done?]] - well, as much as can be done before we actually have a RISC-V working group
-
-# SUMMARY: Fixed Block Size Prefetches and CMOs
-
-## Variable Address Range CMOs
-
-Proposed name: CMO.VAR.\<cmo-specifier>
+Proposed name: CMO.UR.\<cmo-specifier>
 
 Encoding: R-format
-   * 3 registers: RD, RS1, RS2
+   * 2 registers: RD, RS1
+      * R format actually has three registers: unused register RS2 is required to be zero 
       * Register numbers in RD and RS1 are required to be the same
+         * Why?: restartability
          * If the register numbers in RD and RS1 are not the same an illegal instruction exception is raised
 	   (unless such encodings have been reused for other instructions in the future).
          * The term RD/RS1 will refer to this register number
 
 Assembly Syntax:
-* CMO.VAR.\<cmo-specifier> rd,rs1,rs2
+* CMO.UR.\<cmo-specifier> rd,rs1,x0
 
-But, since register numbers in RD and RS1 are required to be the same, assemblers may choose to provide the to register operand version
-* CMO.VAR.\<cmo-specifier> rd_and_rs1,rs2
-
+But, since register numbers in RD and RS1 are required to be the same, and RS2 is required X0, assemblers are encouraged to provide the single register operand version
+* CMO.VAR.\<cmo-specifier> rd_and_rs1
 
 
 Operands:
   * Input:
      * memory address range:
-       * RS1 (RD/RS1) contains `lwb`, the lower bound, the address at which the CMO will start
-       * RS2 contains `upb`, the upper bound of the range
+       * RS1 (RD/RS1) contains `start_entry`, the [[microarchitecture entry number]] for the specified cache at which the CMO will start
+          * RS1 = zero is the first entry
      * type of operation
-       * .[[\<cmo-specifier>]]: i.e. specified by the encoding of the particular CMO.VAR instruction
+       * .[[\<cmo-specifier>]]: i.e. specified by the encoding of the particular CMO.UR instruction
   * Output
-     * RD (RSD/RS1) contains `stop_address`, the memory address at which the CMO operation stopped
-        * if RD >= `upb`, the operation was completed
-	* if RD = `lwb`, the operation stopped immediately, e.g. an exception such as a page fault or a data address breakpoint at lwb
-	* if `lwb` < RD < `upb`, the operation has been partially completed
-	    * e.g. at an exception such as
+     * RD (RSD/RS1) contains `stop_entry`, the microarchitecture entry number at which the CMO operation stopped
+        * if RD is negative the operation has completed
+           * IF RD=-1 (all 1s unsigned, ~0) the operation completed successfully
+           * Other negative values of RD are reserved
 
-The range to which the CMO is applied is conceptually [RS1,RS2),
-but is not allowed to be empty so is pedantically [ RS1:`lwb`, `upb`:max(RS1+1,RS2) ),
-rounded below and above to whatever memory block size ( e.g. cache line size) is appropriate for the CMO.
+The name "CMO.UR.\<cmo-specifier> is just a placeholder. See [[Mnemonics and Names]] for a discussion of proposed mnemonics and names, including possibilities such as "COP (Cache Op)".
 
-The name "CMO.VAR.\<cmo-specifier> is just a placeholder. See [[Mnemonics and Names]] for a discussion of proposed mnemonics and names, including possibilities such as "COP (Cache Op)".
+This instruction family is [[restartable after partial completion]]. E.g. on and exception such as a [[machine check error]] or a debug address breakpoint the output register RD is to the microarchitecture entry number where the exception was incurred.
+Since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.VAR instruction will pick up execution where it left off.
 
-This instruction family is [[restartable after partial completion]]. E.g. on an exception such as a page fault or debug address breakpoint the output register RD is set to the data address of the exception,
-and since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.VAR instruction will pick up execution where it left off.
-
-Similarly, implementations may only process part of the range specified by [RS1,RS2), e.g. only the 1st cache line, setting RD/RS1 to an address _within_ the next cache line.
+Similarly, implementations may only process part of the range specified by microarchitecture entry numbers [0,num_entries), 
+e.g. only the 1st cache line, setting RD/RS1 to an address _within_ the next cache line.
 Software using this instruction is required to wrap it in a loop to process the entire range.
 
 The .\<cmo-specifier> derived from the instruction encoding (not a general-purpose register operand) specifies operations such as
@@ -75,35 +60,67 @@ In assembly code certain CMO specifiers will be hardlined, and others may be ind
 * CMO.VAR.0
 * CMO.VAR.1
 
+#### Loops to support cacheline at a time implementations
+
+The CMO.VAR instruction is intended to be used in a software loop such as that below
+
+In pseudocode:
+~~~
+// Possibly set up CMO type in CSR(s) specified by CMO.UR.<> instruction
+x11 := x0
+LOOP
+   CMO.UR.<> x11,x11
+UNTIL X11 < 0
+~~~
+In assembly code:
+~~~
+    MOV x11,x0
+L:  CMO.UR.<> x11,x11
+    BGEZ x11,L
+~~~
+
+
 ## In Detail
 
-### Range Definition [RS1:`lwb`,RS2:`upb`)
-The CMO is applied to the range [RS1,RS2), i.e. to all memory addresses A such that RS1 <= A < RS2.
-In other words, the range [`lwb`,`upb`), i.e. to all memory addresses A such that `lwb` <= A < `upb`.
-[[Address comparisons are assumed to be unsigned]].
-CMO.VAR is defined to always apply to at least one memory address, i.e. the range cannot be empty.
-Therefore, the range may be specified more precisely as [ RS1:`lwb`, `upb`:max(RS1+1,RS2) ).
+### Microarchitecture Entry Range 
 
-Pedantically, RS1 contains `lwb`, but RS2 only contains `upb?`, a candidate upperbound. The actual upper bound `upb`=max(RS1+1,RS2)=max(`lwb`+1,`upb?`).
-I.e. strictly speaking we should write RS2:`upb?` rather than RS2:`upb`, but we will not always make this distinction.
+When used in a loop such as `X11:=0; LOOP CMO.UR X1; UNTIL X11 < 0`
+the cache management operation is applied to a range of microarchitecture entry numbers
+for the cache specified by the .<cmo-type> field of the CMO.UR instruction.
 
-CMOs (Cache Maintenance Operations) operate on [[NAPOT]] memory blocks such as cache lines, e.g. 64B, that are  implementation specific, and which may be different for different caches in the system.
+Such microarchitecture entry ranges are defined to start at entry zero
+and extended to some maximum entry number. 
+The maximum entry number is not needed by this instruction, although it may be possible to obtain from some [[system description]] mechanism such as [[CPUID]].
 
-CMO.VAR is defined to always apply to at least such memory block, even if RS1 >= RS2.
+Typical cache entries have have (set,way) coordinates.  
+The microarchitecture entry number may be a simple transformation such as
+`e = set*nways+way` 
+or `e = way*nsets+set`,
+and the iteration may simply increment by one for every cache line affected until the maximum number of entries  is reached.
 
-The range's upper and lower bounds, RS1:`lwb` and `upb` are _not_ required to be aligned to the relevant block size.
-Therefore RS1:`lwb` is an address _within_ the first memory block to which the operation will apply.
-Similarly, `upb`, the highest address in the range specified by the user, may lie within such a memory block, so the operation may include and apply beyond `upb` to the next block boundary.
+When the maximum number of entries is reached the CMO.UR instruction sets RD=-1 (all 1s unsigned).
+i.e. the instruction is required to skip from the maximum microarchitecture entry number to -1.
+
+(Other negative final values of RD are reserved for possible error indications. However, at this moment all errors are expected to cause traps.)
+
+An implementation may simply increment by want every cache line affected until the maximum number of entries is reached, and then terminate with -1.
+However, implementations perform different arbitrary mappings, and may perform nonmonotonic iterations of the microarchitecture entry number, so long as the sequence `i1=successor(0), i2=successor(i1), ...`
+eventually enumerates all valid entry numbers in the specified cache, 
+and is strictly positive, i.e. nonzero.
+This sequence is not guaranteed monotonic. (Such a "twisted" sequence might be used to hide microarchitecture details and mitigate information leaks.)
+This sequence may contain numbers that do not map to actual cache lines, so long as those invalid mappings do not cause exceptions. (E.g. [[Way Locking and CMO.UR]] or [[Multiple Caches and CMO.UR]].) Such implementations should not, however, "waste too much time" on invalid entries.
+
+TBD: Titan specification to discourage "out of thin air"
+
+### [[Advisory vs Mandatory CMOs]]
 
 As described in [[Advisory vs Mandatory CMOs]]:
 * Some CMOs are optional or advisory: they may or may not be performed,
-  * Such advisory CMOs may be performed beyond the range [`lwb`,`upb`)
+  * Such advisory CMOs may be performed beyond the range of microarchitecture entry numbers specified
 * However, some CMOs are mandatory, and may affect the values observed by [[timing independent code]].
-  * if `upb` lies in a memory block that does not overlap any of the blocks in [`lwb`,`upb`)
-    then the implementation must guarantee that the mandatory or destructive CML has not been applied to the memory block starting at address `upb`.
+  * Such architectural CMOs are guaranteed not to be performed beyond the range of microarchitecture entry numbers specified (?? TBD: is this possible, if cache line size is very ??)
 
 Security timing channel related CMOs are mandatory but do not affect the values observed by [[timing independent code]].
-TBD: are such CMOs required not to apply beyond the [[address range rounded to block granularity]]?
 POR: it is permitted for any non-value changing operations to apply beyond the range.
 
 NOTE: there is much disagreement with respect to terminology, whether
@@ -113,37 +130,10 @@ specified by the CMO instructions such as CMO.VAR. For the purposes of
 this discussion we will assume that they could be specified by these
 instructions.
 
-#### Issues with Range Specification
 
-The range is defined as [RS1:`lwb`,RS2:`upb`)
-using unsigned comparisons,
-and an exclusive upper bound.
+### Possible implementations ranging from cache line at a time to cache
 
-Consequently, there is no way to define a range that includes the maximum possible unsigned number, ~0 or -1 or all 1s, 11..111.
-Although that address will nearly always be within the same cache line as 11..110, -2.
-
-Similarly, one cannot define a range that crosses the -1 to 0 boundary,
-even though RISC-V permits DRAM to be placed at both sides.
-
-RATIONALE:
-
-The ranges defined using RS1:`lwb` and RS2:`upb`
-rather than RS1:`lwb`,RS2:`nbytes`, `upb=lwb+nbytes`
-because the latter would require both RS1 and RS2 to be [[source/dest]] operands
-if addresses are scanned in ascending order.
-
-Exclusive upper bound [RS1:`lwb`,RS2:`upb`)
-is motivated mainly to permit `upb = lwb + nbytes` in code setting up the instruction.
-
-Unsigned address comparisons are familiar to most people, but require forbidding the -1 to 0 crossing.
-Signed address comparisons forbid only the maximum positive to minimum negative crossing, which usually is not populated by DRAM or devices.
-
-See more [[Issues with Range Specification]]
-
-
-### Possible implementations ranging from cache line at a time to full address range
-
-The CMO.VAR instruction family permits implementations that include
+The CMO.UR instruction family permits implementations that include
 1. operating a cache line at a time
 2. trapping and emulating (e.g. in M-mode)
 3 HW state machines that can operate on the full range
@@ -173,78 +163,39 @@ RATIONALE: This proposal has chosen to implement [[source/dest]] by requiring se
 
 TBD: see [[who cares about RD=RS1 source/dest?]]
 
+### CMO specification
 
-#### Loops to support cacheline at a time implementations
-
-The CMO.VAR instruction is intended to be used in a software loop such as that below
-
-In pseudocode:
-~~~
-x11 := lwb
-x12 := upb
-LOOP
-   CMO.VAX.<> x11,x11,x12
-UNTIL x1 >= x12
-~~~
-In assembly code:
-~~~
-    x11 := lwb
-    x12 := upb
-L:  CMO.VAX.<> x11,x11,x12
-    bltu x11,x12,L
-~~~
-Note that the closing comparison BLTU is unsigned, which is required to match the semantics of the instruction itself.
+TBDL: link to page
 
 #### Discussion
 
 The software loop around the CMO range instructions is required only to support cache line at a time implementations.
 If this proposal only wanted to support hardware state machines or trap and emulate, the software loop would not be needed.
 
-Similarly, the upper bound operand RS2:`upb?`, is only required to support address range aware implementations,
-such as trap and emulate or hardware state machines.
-Cache line at a time implementations may ignore the RS2 operand.
-Therefore, the operation is always applied to at least one memory address.
-
-To guarantee that the loop wrapped around the CMO range instructions makes forward progress
-in the absence of an exception the value output to RD must always be greater than the value input from RS1,
-recalling that register numbers RD and RS1 are required to be the same.
-(On an exception output RD may be unchanged from input RS1.)
-
 Although some CMOs may be optional or advisory, that refers to their effect upon memory or cache.
 The range oriented CMOs like CMO.VAR cannot simply be made into NOPs, because the loops above would never terminate.
 The cache management operation may be dropped or ignored,
-but RD must always be returned greater than RS1.
-(TBD: is it acceptable to always return all 1s, the largest possible unsigned number?
-See [[Issues With Range Specification]].)
-
-Cache line at a time implementations may find it convenient to set RD to the starting address of the next cache line,
-but this is not required and cannot be relied on by software.
-It would also be acceptable to increment RS1 by the cache line size,
-to return only an random address within the next cache line that is not guaranteed to be the beginning of the next cache line.
-I.e. software should *not* use this instruction to determine the cache line or any other memory block size.
-
-Implementations are NOT required to output an address in RD that is in the next memory block.
-They are only required to return an address in RD that is monotonically increasing.
-For example: system may have multiple cache line sizes, e.g. 64B and 128B, and may always increment by the smaller block size.
-Therefore, cache lines may be flushed multiple times.
-Although obviously implementations will try to avoid is for performance reasons.
-
-
+But RD must be set in such a way that the sequence beginning with zeros will eventually touch all cache lines necessary and terminate with -1. (TBD: link the text above.)
 
 ### Exceptions
 
 * Illegal Instruction Exceptions: taken, if the CMO.VAR.\<cmo-specifier> is not supported.
 
 * Permission Exception: for CMO not permitted
-   * Certain CMO (Cache Management Operayions) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege lebels such as S-mode or U-mode.
+   * Certain CMO (Cache Management Operations) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege lebels such as S-mode or U-mode.
    * TBD: exactly how this is reported. Probably like a read/write permission exception. Possibly requiring a new exception because identifier
 
-* Page Faults: taken
+* Page Faults: 
+   * most cache hierarchies cannot receive page-faults on CMO.UR instructions, since the virtual the physical address translation has been performed before the data has been placed in the cache
+   * however, there do exist microarchitectures (not necessarily RISC-V microarchitectures as of the time of writing)
+     whose caches use virtual addresses, and which perform the virtual the physical address translation on eviction from the cache
+      * such implementations _might_ receive page-faults, e.g. evicting dirty data for which there is no longer a valid virtual to physical translation in TLB or page table
+      * although we recommend that system SW on such systems arrange so that dirty data is flushed before translations are invalidated
 * Other memory permissions exceptions (e.g. PMP violations): taken
 * Debug exceptions, e.g. data address breakpoints: taken.
 
-* ECC and other machine checks: taken?
-   * see below
+* ECC and other machine checks: taken
+
 
 ### ECC and other machine check exceptions during CMOs
 
@@ -263,41 +214,37 @@ Such machine check behavior is implementation dependent.
 ### Permissions for CMOs
 
 #### Memory address based permissions for CMOs
+In normal CMO.UR.<> operations do not normally use address based permissions.
 
-The CMO.VAR.\<cmo-specifier> instructions affect one or more memory addresses,
-and therefore are subject to memory access permissions.
+CMO.UR for the most part are controlled by [[Permissions by CMO type]].
 
-Most CMO (Cache Management Ops) require only read permission:
-* CLEAN (write out dirty data, leaving clean data in cache)
-* FLUSH (Write out dirty data, invalidate all lines)
+Special cases for memory address based permissions for CMO.UR include:
 
-Even though "clean" and "flush" may seem to be like write operations, and the dirty data can only have occurred as result of write operations,
-the dirty cache lines may have been written by a previous mode that shares memory with the current mode that has only read access.
+E.g. virtual address translation permissions 
+* do not apply to most implementations 
+* might apply to implementations that perform page table lookup when evicting dirty data from the cache.
+   * are not required to invalidate cache lines in such implementations
 
-The overall principal is, if software could have accomplished the same operation e.g. flushing dirty data or evicting lines, using ordinary loads and stores, then only read permissions are required.
+E.g. PMP based permissions
+* TBD: what should be done if CMO.UR is evicting a dirty line a memory region whose PMP indicates not writable in the current mode?
+   * this may be implementation specific
+   * most implementations will allow this
+      * assuming that privileged SW will have flushed the cache 
+        before entering the less privilege mode 
+        in order to prevent any problems that might arise 
+        (e.g. physical DRAM bank switching)
 
-If the operation is performed read permissions are required to all bytes in the range.
+* might apply to implementations that perform page table lookup when evicting dirty data from the cache.
+   * are not required to invalidate cache lines in such implementations
 
-(If an optional or advisory operation is not performed, no read permissions checks or exceptions are required.)
 
+===========
 
-Some CMOs affect values, and therefore require at least write permission:
-* ZALLOC (Allocate Zero Filled Cache Line without RFO)
-   * e.g. IBM POWER DCBZ
+TBD: edit in progress, transforming CMO.VAR text into CMO.UR  text
 
-Some CMOs not only affect value, but might also affect the cache protocol and/or expose data from other privileged domains.
-If implemented, these require privileges beyond those specified for memory addresses.
-Such operations include:
-* CLALLOC (Allocate Cache Line with neither RFO nor zero fill)
-   * e.g. IBM POWER DCBA
-* DISCARD cache line
-   * discard dirty data without writing back
+==========
 
-Similarly, while it might be possible for an ordinary user to arrange to flush a line out of a particular level of the cache hierarchy,
-doing so with ordinary loads and stores might be a very slow process,
-whereas doing so with a CMO instruction would be much more efficient, possibly leading to DOS (Denial of Service) attacks.
-Therefore, even CMOs that might otherwise require only read permission
-may be "modulated" by privileged software.
+ 
 
 #### [[Permissions by CMO type]]
 
