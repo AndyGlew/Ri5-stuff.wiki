@@ -27,9 +27,10 @@ It is eventually necessary to converge on a single proposal. While this proposal
     * 01-23-2020: reviewers have accepted explanation of register definitions suitable for interruptability, but still think the 2 acceptable definitions are "strange". I am trying to guess which one will be most acceptable.
   * ISSUE: [[CMO-types issue]]: abstraction, efficiency, extensibility
 
-* [[Non-Address Based CMOs for Abstraction and Efficiency]]
+* [[Microarchitecture Range CMOs]]
   * STATUS:
     * Recent
+      * 03-02-2020: changes after AW discussion
       * 01-16-2020: reviewers rejected overloading address range CMOs for efficiency :-(
       * 01-20-2020: new proposal [[Non-Address Based CMOs for Abstraction and Efficiency]]
       * 01-22-2020: first SW/OS reviewer okay on concept, hardware reviewer interested but questioning
