@@ -14,6 +14,9 @@ Briefly: this document, at this time, uses the term "CMO" (Cache Management Oper
 
 It is eventually necessary to converge on a single proposal. While this proposal may not be final, and different parts may be at different stages of maturity, the links here are to what I believe are the latest and greatest.
 
+
+## CMO Instruction Formats
+
 * [[Fixed Block Size Prefetches and CMOs]]
   * [[STATUS: almost done?]] 
     * AW OK, most reviewers so far okay
@@ -37,7 +40,15 @@ It is eventually necessary to converge on a single proposal. While this proposal
       * 01-20-2020: new proposal [[Non-Address Based CMOs for Abstraction and Efficiency]]
       * 01-22-2020: first SW/OS reviewer okay on concept, hardware reviewer interested but questioning
   * ISSUE: [[CMO-types issue]]: abstraction, efficiency, extensibility
-  
+
+## [[Actual Operations (CMOs)]]  
+
+The section and linked pages above discusses the CMO instruction formats
+
+The page [[Actual Operations (CMOs)]] discusses the actual cache management operations such as:
+* CLEAN: write back dirty data, but leave clean data behind in structure
+* FLUSH: writeback dirty data, and invalidate all data in structure
+* Invalidate Branch Predictors and Prefetchers: e.g. for timing channel mitigation
 
 ## Stuff along the way
 
