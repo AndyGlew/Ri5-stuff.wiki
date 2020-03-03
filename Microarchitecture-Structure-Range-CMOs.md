@@ -110,7 +110,7 @@ and is strictly positive, i.e. nonzero.
 This sequence is not guaranteed monotonic. (Such a "twisted" sequence might be used to hide microarchitecture details and mitigate information leaks.)
 This sequence may contain numbers that do not map to actual cache lines, so long as those invalid mappings do not cause exceptions. (E.g. [[Way Locking and CMO.UR]] or [[Multiple Caches and CMO.UR]].) Such implementations should not, however, "waste too much time" on invalid entries.
 
-TBD: Titan specification to discourage "out of thin air"
+TBD: tighten specification to discourage "out of thin air"
 
 ### [[Advisory vs Mandatory CMOs]]
 
@@ -145,13 +145,14 @@ Second: On some implementations the actual cache management interface is
 non-standard, e.g. containing sequences of CSRs or MMIO accesses to control
 external caches. Such implementations may trap the CMO instruction,
 and emulate it using the idiosyncratic mechanisms.
-Such trap and emulation would have a high-performance cost if performed a cache line at a time.
+Such trap and emulation would have high performance cost if performed a cache line at a time.
 Hence, the address range semantics.
 
 Third: While hardware state machines have some advantages, it is not
 acceptable to block interrupts for a long time while cache flushes are
 applied to every cache line in address range. Furthermore, address range CMOs
 may be subject to address related exceptions such as page-faults and debug breakpoints.
+The definition of this instruction permits range implementations that are [[restartable after partial completion]].
 
 
 #### [[Source/dest]] to support [[exception transparency]]
@@ -163,9 +164,7 @@ RATIONALE: This proposal has chosen to implement [[source/dest]] by requiring se
 
 TBD: see [[who cares about RD=RS1 source/dest?]]
 
-### CMO specification
-
-TBDL: link to page
+###[[Actual CMO Operations]]
 
 #### Discussion
 
@@ -214,8 +213,7 @@ Such machine check behavior is implementation dependent.
 ### Permissions for CMOs
 
 #### Memory address based permissions for CMOs
-In normal CMO.UR.<> operations do not normally use address based permissions.
-
+Most CMO.UR.<> implementations do not need to use address based permissions.
 CMO.UR for the most part are controlled by [[Permissions by CMO type]].
 
 Special cases for memory address based permissions for CMO.UR include:
@@ -234,15 +232,6 @@ E.g. PMP based permissions
         in order to prevent any problems that might arise 
         (e.g. physical DRAM bank switching)
 
-* might apply to implementations that perform page table lookup when evicting dirty data from the cache.
-   * are not required to invalidate cache lines in such implementations
-
-
-===========
-
-TBD: edit in progress, transforming CMO.VAR text into CMO.UR  text
-
-==========
 
  
 
@@ -252,50 +241,13 @@ See section [[Permissions by CMO type]]
 which applies to both address range CMO.VAR.\<cmo-specifier> and microarchitecture entry range CMO.UR.\<cmo-specifier>
 CMOs, as well as to [[Fixed Block Size CMOs]].
 
+### Multiple Caches and CMO.UR
+
+Cache management operations may affect multiple caches in a system. E.g. flushing data from a shared L2 may invalidate data in multiple processors' L1 I and D-caches, in addition to writing back dirty data from the L2, while traversing and invalidating an L3 before eventually being sent to memory. However, often the invalidation of multiple peer caches, the L1 I and D caches, is accomplished by cache inclusion mechanisms such as backwards and validate.
+
+However, sometimes it is necessary to flush multiple caches without relying on hardware coherence cache inclusion. This could be achieved by mapping several different caches's (set,way) or other physical location into the same microarchitecture entry number space. However, this is by no means required
 
 
-
-Proposed name: CMO.UR rd, rs1
-* register inputs:
-   * RS1: a c indicating what CMO is to be performed
-   * RD: the [[CMO UR index]] at which to start or resume the CMO
-* register output:
-   * RD: the [[CMO UR index]] indicating how complete the CMO is
-
-
-## Interruptable and Partial Progress Supported
-
-[[Instructions that Support Partial Progress]]
-
-Note that the RD register in CMO.UR is both a source and destination register. This permits the CMO.UR instruction to be interrupted, e.g. by an interrupt of priority higher than that of the code running the CMO.UR instruction, and resumed simply returning from the interrupt to the CMO.UR instruction.
-
-## How to encode source/destination for CMO.UR
-
-There are two ways of encoding CMO.UR such that register operand RD is both a source and destination.
-
-1. Single instruction field RD
-   * the instruction format contains valid RD and RS1 fields, but no RS2
-      * equivalently, RS2 must be register number R0, else [[trap or use for other instructions]]
-2. Instruction field RS2 present, required to be the same register number as RD
-   * if the register numbers in RD and RS2 do not match, [[trap or use for other instructions]]
- 
-## CMO.UR loop construct
-
-CMO.UR is expected to be used in a loop that looks like
-
-~~~~~
-   reg_for_cmo_descriptor := ... see [[CMO descriptor]] ...
-   ...
-   reg_for_cmo_index := 1<<(XLEN-1)-1
-   LOOP
-      CMO.UR RD:reg_for_cmo_index, RS1:reg_for_cmo_handle
-   UNTIL reg_for_cmo_index <= 0
-   
-   IF reg_for_cmo_index = 0 THEN
-       ... completed successfully...
-   ELSE
-       ... reserved for possible future error indications...
-~~~~~
 
 ## [[CMO descriptor]] - what is affected
 
@@ -341,13 +293,16 @@ CMO.UR and the [[CMO UR index]] abstract such microarchitecture dependencies as 
 There is no need to loop over various caches and other hardware data structures.  The [[CMO.UR loop construct]] loops over all hardware data structures and all entries in those hardware data structures as needed.
 
 ~~~~~~
-   reg_for_cmo_index := 1<<(XLEN-1) - 1   // maximum positive signed integer
+   reg_for_cmo_index := 0   // maximum positive signed integer
    LOOP
       CMO.UR RD:reg_for_cmo_index, RS1:reg_for_cmo_handle
-   UNTIL reg_for_cmo_index <= 0
+   UNTIL reg_for_cmo_index < 0
 ~~~~~~
 
 For any particular CMO (as specified by a [[CMO descriptor]]) all of the various hardware data structures, caches are combined into the same [[CMO UR index]] space, which is a subset of the positive integers of length XLEN.  
+
+TBD: move this example into a separate page.
+
 
 For example:
      
@@ -378,10 +333,10 @@ For example:
 I.e. each hardware data structure is allocated a range of indexes in the [[CMO UR index]] space. The [[CMO.UR loop construct]] loops over the indexes from largest possible to smallest. Therefore, the order of the flushes or invalidations is implied by the index range allocation.
 
 ~~~~~~
-   reg_for_cmo_index := 1<<(XLEN-1) - 1   // maximum positive signed integer
+   reg_for_cmo_index := 0
    LOOP
       CMO.UR RD:reg_for_cmo_index, RS1:reg_for_cmo_handle
-   UNTIL reg_for_cmo_index <= 0
+   UNTIL reg_for_cmo_index < 0
 ~~~~~~
 
 The mapping of hardware data structures and their entries into the [[CMO UR index]] space is microarchitecture and implementation specific. Portable software should not rely on any such mapping.
