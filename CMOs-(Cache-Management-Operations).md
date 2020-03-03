@@ -41,11 +41,11 @@ It is eventually necessary to converge on a single proposal. While this proposal
       * 01-22-2020: first SW/OS reviewer okay on concept, hardware reviewer interested but questioning
   * ISSUE: [[CMO-types issue]]: abstraction, efficiency, extensibility
 
-## [[Actual Operations (CMOs)]]  
+## [[Actual CMO Operations]]  
 
 The section and linked pages above discusses the CMO instruction formats
 
-The page [[Actual Operations (CMOs)]] discusses the actual cache management operations such as:
+The page [[Actual CMO Operations]] discusses the actual cache management operations such as:
 * CLEAN: write back dirty data, but leave clean data behind in structure
 * FLUSH: writeback dirty data, and invalidate all data in structure
 * Invalidate Branch Predictors and Prefetchers: e.g. for timing channel mitigation
