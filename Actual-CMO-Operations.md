@@ -1,17 +1,20 @@
-<table style="width:100%">
+<table>
   <tr>
-    <th>Firstname</th>
-    <th>Lastname</th>
-    <th>Age</th>
+    <th> CMO type</th>
   </tr>
   <tr>
-    <td>Jill</td>
-    <td>Smith</td>
-    <td>50</td>
+    <td>CLEAN</td>
+    <td>write back all dirty data<br/> Leave clean data behind</td>
+    <td></td>
   </tr>
   <tr>
-    <td>Eve</td>
-    <td>Jackson</td>
-    <td>94</td>
+    <td>FLUSH</td>
+    <td>write back all dirty data<br/> leave invalid data behind</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>DISCARD</td>
+    <td>throw out all dirty data<br/> Invalidate all lines</td>
+    <td></td>
   </tr>
 </table>
