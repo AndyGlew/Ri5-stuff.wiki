@@ -1,6 +1,7 @@
 <table>
   <tr>
     <th> CMO type</th>
+    <th> Description</th>
   </tr>
   <tr>
     <td>CLEAN</td>
