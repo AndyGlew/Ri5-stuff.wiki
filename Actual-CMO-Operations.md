@@ -1,3 +1,10 @@
+---
+key: value
+---
+# above is https://github.com/gollum/gollum/wiki/5.0-release-notes#metadata-yaml-frontmatter
+
+# Rest of the document here
+
 <table>
   <tr>
     <th> CMO type</th>
