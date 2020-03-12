@@ -1,7 +1,7 @@
 ---
 key: value
 title: see Custom titles
-display_metadata: set to false in order to stop the front matter from being rendered when viewing your page (see Rendering front matter.
+display_metadata: false
 header_enum: see Header counting
 ---
 # above is https://github.com/gollum/gollum/wiki/5.0-release-notes#metadata-yaml-frontmatter
