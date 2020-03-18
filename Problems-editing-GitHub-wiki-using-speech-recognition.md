@@ -9,4 +9,14 @@ Not only is this long list something I want to be able to automatically extract 
 
 But I'm also just plain having trouble composing this text using Dragon speech recognition, which I use because of my computeritis.
 
+oh, shit: I think the problem was that I was using the wrong web browser.  
+
+The Dragon extension for chrome is working in my personal chrome profile
+
+It is not working in Microsoft Edge. Ironically, I am/was using Microsoft Edge because supposedly Microsoft Edge has better speech support. it is possible that I have just not installed the Dragon add-on for edge.
+
+Similarly, speech control is not working in Firefox. Which I was also trying to switch to.
+
+
+
 
