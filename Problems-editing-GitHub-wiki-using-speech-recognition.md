@@ -11,11 +11,13 @@ But I'm also just plain having trouble composing this text using Dragon speech r
 
 oh, shit: I think the problem was that I was using the wrong web browser.  
 
-The Dragon extension for chrome is working in my personal chrome profile
-
-It is not working in Microsoft Edge. Ironically, I am/was using Microsoft Edge because supposedly Microsoft Edge has better speech support. it is possible that I have just not installed the Dragon add-on for edge.
+Dragon speech control in the GitHub wiki webpage was not working in Microsoft Edge. Ironically, I am/was using Microsoft Edge because supposedly Microsoft Edge has better speech support. it is possible that I have just not installed the Dragon add-on for edge.
 
 Similarly, speech control is not working in Firefox. Which I was also trying to switch to.
+
+The Dragon extension for chrome is working in my personal chrome profile.
+
+It was not working in my Si5 chrome profile. I suppose it is a good thing that the different profiles have different sets of extensions, but it tripped me out. It's working now that the extension is installed.
 
 
 
