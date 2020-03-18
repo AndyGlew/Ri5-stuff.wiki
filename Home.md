@@ -7,6 +7,9 @@ See [[TOC - Table of Contents]]
 
 WIP: Jan 2020: [[CMOs (Cache Management Operations)]]
 
+Aside: [[Problems editing GitHub wiki using speech recognition]]
+
+
 Side: multipart LUT4 instruction in RV32 for the crypto extension
   * looks like this is now part of the crypto proposal
 
