@@ -15,6 +15,8 @@ I.e. the cache contents after this operation should be all have been written bac
 Examples:
 * flush to point of persistence (NVRAM)
 * flush two point of persistence
+
+
 * flush two point of persistence (battery backed up DRAM)
 * flush two point of coherence (SW managed cache consistency
 * flush to shared cache level
