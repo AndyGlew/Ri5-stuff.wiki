@@ -19,8 +19,9 @@ But... The Dragon extension for chrome is working in my personal chrome profile.
 
 It was not working in my Si5 chrome profile. I suppose it is a good thing that the different profiles have different sets of extensions, but it tripped me out. It's working now that the extension is installed.
 
+Yes, now I can...
 
-
+Shit, I was pulling out my hair over this for several days !! :-)   I would have investigated it earlier, but there was always email that I could quickly reply to.
 
 
 
