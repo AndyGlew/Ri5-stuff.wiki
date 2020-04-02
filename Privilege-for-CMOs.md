@@ -1,3 +1,5 @@
+Aside: I apologize for [[voice typos editing this wiki]]
+
 # PROPOSAL:
 
 Each CMO.VR.* and CMO.UR.* is mapped to a number 0..Ncmo-1, where Ncmo is the Number of CMO instruction  encodings. 
