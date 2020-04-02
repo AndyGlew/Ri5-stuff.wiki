@@ -4,7 +4,8 @@ Soon: RISC-V Foundation Working Group TBD
 
 Thursday, April 2, 2020-04-02: 
 * [[Privilege for CMOs]]
-* [[I am frustrated that we are going around in circles]]
+    * [[I am frustrated that we are going around in circles  with respect to  modulation of CMOs]] - I hope the new subproposal [[Privilege for CMOs]]  breaks us out of this nonproductivee spin loop
+    * [[interception and modulation of CMOs]]
 
 
 
@@ -52,6 +53,26 @@ The page [[Actual CMO Operations]] discusses the actual cache management operati
 * CLEAN: write back dirty data, but leave clean data behind in structure
 * FLUSH: writeback dirty data, and invalidate all data in structure
 * Invalidate Branch Predictors and Prefetchers: e.g. for timing channel mitigation
+
+## [[Privilege for CMOs]]
+
+Actual proposal:  [[Privilege for CMOs]]
+
+Further discussion and/or rationale
+    * [[I am frustrated that we are going around in circles  with respect to  modulation of CMOs]] - I hope the new subproposal [[Privilege for CMOs]]  breaks us out of this nonproductivee spin loop
+    * [[interception and modulation of CMOs]]
+
+## [[Semi-formal Abstract Model for CMOs]]
+
+TBD:  transcribed to wiki from the OneNote notebook and email where this was written up.
+
+Overview:
+*  most abstract: the operations a user wishes to perform
+*  implementation dependent:  the operations that HW provides.  including, e.g.,  arbitrary numbers and levels of caches
+*  intermediate level of abstraction between the above: abstract HW CMO operations
+   * restricting  levels of the memory hierarchy
+   ...
+
 
 ## Stuff along the way
 
