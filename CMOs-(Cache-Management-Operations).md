@@ -1,7 +1,10 @@
 ## Recent
-Thursday, March, 2020: the "Converging on Proposals" section below. Pre-Working Group reviews [[Fixed Block Size Prefetches and CMOs]], interruptability definition accepted(?) [[Variable Address Range CMOs]], [[Microarchitecture Structure Range CMOs]].
 
 Soon: RISC-V Foundation Working Group TBD
+
+Thursday, April 2, 2020-04-02: 
+* [[Privilege for CMOs]]
+* [[I am frustrated that we are going around in circles]]
 
 
 
