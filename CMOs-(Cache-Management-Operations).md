@@ -7,6 +7,13 @@ Thursday, April 2, 2020-04-02:
     * [[I am frustrated that we are going around in circles  with respect to  modulation of CMOs]] - I hope the new subproposal [[Privilege for CMOs]]  breaks us out of this nonproductivee spin loop
     * [[interception and modulation of CMOs]]
 
+Remaining stuff to finish:
+* [[Privilege for CMOs]]
+* finish the [[Actual CMO operations] list
+* finish the [[Semi-formal Abstract Model for CMOs]]
+   * TBD:  transcribe to wiki from the OneNote notebook and email where this was written up.
+   * needs: How don cache flushes on non-inclusibe caches wArm
+* lots of rationale and explanation
 
 
 ## Terminology
