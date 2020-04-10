@@ -1,5 +1,5 @@
 
-#Excel spreadsheet "CMOS.xlsx"
+# Excel spreadsheet "CMOS.xlsx"
 Thursday, April 9, 2020-04-09:
    * in GitHub repo at https://github.com/AndyGlew/Ri5-stuff/blob/master/CMOs.xlsx
    * (probably has more recent copies elsewhere, e.g. personal machine or cloud Drive)
