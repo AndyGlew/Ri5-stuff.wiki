@@ -21,11 +21,13 @@ Issue:
 * sec: do we need the sec bit for address range CMO.VAR, or only for "whole cache"?
     * this saves one bit for the most expensive CMO.VAR instruction format
 
-Bottom line: we can fit into 7 bits by making compromises, 8 bits fairly easily
+Bottom line: we can fit into 7 bits by making compromises, 8 bits fairly easily, although 9 bits is all rows abocve, and I would prefer 10 bits.
+
+Not orthogonal: a very few operations require write permission, but not enough to warrant an orthogonal bit.
 
 ## Scope  encodings
 
-we get away with "only" eight encodings, three bits, by overloading -  using the same encoding to indicate slightly different things for outbound operations (pulls/flushes) and inbound operations.
+We get away with "only" eight encodings, three bits, by overloading -  using the same encoding to indicate slightly different things for outbound operations (pulls/flushes) and inbound operations.
 
 | for push CMOs | for pull CMOs (prefetchesd) |
 | --| -- |
@@ -49,7 +51,16 @@ we can of course argue about details,  to try to reduce the count
 
 But at the very least,  I am sure that most people agree that we need  at least four scopes,  and probably more. => 3 bits.   My biggest concern is that  we should probably provide four bits rather than three.
 
-
+NOT HANDLED:
+* Prefetch operations might want to "skip" certain cache levels
+   * e.g. fetch into L1 but no other levels
+   * e.g. fetch into L1 and L3 but not L2
+* Prefetch operations that want to stop - may want only to prefetch from into L1 from L2 or L3, 
+  but not from DRAM if missing L3 (to avoid saturating DRAM bus)
+* CMOs that specify remote caches
+   * e.g. P1 executes a CMO to prefetch/flush into some other processor P2's cache
+      * like ARM stashing
+   
 
 ## [[CMO operation list for encodings]]
 
