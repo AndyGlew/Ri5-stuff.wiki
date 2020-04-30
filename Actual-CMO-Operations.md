@@ -8,14 +8,30 @@ These counts suggest the regular format In the next [section](#Regular-format)
 
 # Regular format
 
-Markdown | Less | Pretty
---- | --- | ---
-*Still* | `renders` | **nicely**
-1 | 2 | 3
+| bits | name | description |
+| --- | --- | --- |
+| 1 | LG | 0=>local, 1=> global |
+| 4 | scope | e.g. cache level to flush to <br/> although sometimes not strictly a level |
 
 
-| bits | description |
-| LG | 0=local, 1= global |
+<table style="width:100%">
+  <tr>
+    <th>Firstname</th>
+    <th>Lastname</th>
+    <th>Age</th>
+  </tr>
+  <tr>
+    <td>Jill</td>
+    <td>Smith</td>
+    <td>50</td>
+  </tr>
+  <tr>
+    <td>Eve</td>
+    <td>Jackson</td>
+    <td>94</td>
+  </tr>
+</table>
+
 
 # Excel spreadsheet "CMOS.xlsx"
 Thursday, April 9, 2020-04-09:
