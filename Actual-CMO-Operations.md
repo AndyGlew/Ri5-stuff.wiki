@@ -46,6 +46,7 @@ But at the very least,  I am sure that most people agree that we need  at least 
 ## CMO operation encodings
 | rw | name | detail |
 | -- | -- | -- |
+| |
 | r   |  FLUSH DIRTY --> CLEAN |
 | r   |  FLUSH DIRTY + CLEAN --> INVALID |
 | w   |  INVALIDATE |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
@@ -61,6 +62,10 @@ But at the very least,  I am sure that most people agree that we need  at least 
 | r | FETCH-R + LOCK |  like creating  local copy of  shared ROM
 | r | FETCH-E + LOCK |  like creating  private ROM
 | r | FETCH-EW + LOCK |  like creating  private RAM
+| |
+| w | ZALLOC + LOCK  |  like creating local RAM <br/> TBD:   private / shared 
+| |
+| r | way locking |  beyond scope,  way mask separate 
 
 
 
