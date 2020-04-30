@@ -15,8 +15,8 @@ The list below ... + I Have annotated according to priority.
 | |
 | +xLRU| r | Set LRU |
 | | 
-| B | | r |  PREFETCH-R | PREFETCH-X has I$ target |
-| B | | r |  PREFETCH-W |  prefetch to write, may be clean or dirty <
+| B | r |  PREFETCH-R | PREFETCH-X has I$ target |
+| B | r |  PREFETCH-W |  prefetch to write, may be clean or dirty <
 | +xP| r |  ? PREFETCH-E |  prefetch as if to write, but must be clean <br/>  may need to update
 |  |
 | +xL | r | FETCH-W + LOCK |  like creating local  writable copy of shared RAM
