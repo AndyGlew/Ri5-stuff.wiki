@@ -7,6 +7,7 @@ The list below ... + annotated according to priority / possible extensions (tryi
 
 | priority | rw  | name | detail |
 | ---      | --- | ---  | ---    |
+| |
 | | 
 | B | r   |  FLUSH DIRTY --> CLEAN |
 | B | r   |  FLUSH DIRTY + CLEAN --> INVALID |
