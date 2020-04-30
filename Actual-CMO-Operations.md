@@ -1,3 +1,14 @@
+# 
+
+The spreadsheet [CMOs.xlsx](list desirable https://github.com/AndyGlew/Ri5-stuff/commits/master/CMOs.xlsx)
+is a list of some of the desired CMO operation. It is by no means a complete list.
+
+The version uploaded as of 2020-04-30_08.04.31 (TBD: provide link to GitHub version) counts these.
+
+# Regular format
+
+| bits | description |
+| LG | 0=local, 1= global |
 
 # Excel spreadsheet "CMOS.xlsx"
 Thursday, April 9, 2020-04-09:
