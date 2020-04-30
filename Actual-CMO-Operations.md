@@ -1,6 +1,6 @@
 # 
 
-The spreadsheet [CMOs.xlsx](list desirable https://github.com/AndyGlew/Ri5-stuff/commits/master/CMOs.xlsx)
+The spreadsheet [CMOs.xlsx](https://github.com/AndyGlew/Ri5-stuff/commits/master/CMOs.xlsx)
 is a list of some of the desired CMO operation. It is by no means a complete list.
 
 The version uploaded as of 2020-04-30_08.04.31 (TBD: provide link to GitHub version) counts these.
