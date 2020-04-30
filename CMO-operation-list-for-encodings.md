@@ -10,7 +10,7 @@ The list below ... + I Have annotated according to priority.
 | | 
 | B | r   |  FLUSH DIRTY --> CLEAN |
 | B | r   |  FLUSH DIRTY + CLEAN --> INVALID |
-| B | w   |  INVALIDATE |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
+| B | w   |  INVALIDATE<br/>aka DISCARD |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
 | +xIO | r   |  INVALIDATE CLEAN | clean --> invalid <br/>  dirty --> unaffected <br/>  secure version suitable for NC I/O 
 | |
 | +xLRU| r | Set LRU |
