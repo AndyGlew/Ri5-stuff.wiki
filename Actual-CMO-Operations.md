@@ -50,7 +50,7 @@ But at the very least,  I am sure that most people agree that we need  at least 
 | r   |  FLUSH DIRTY + CLEAN --> INVALID |
 | w   |  INVALIDATE |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
 | r   |  INVALIDATE CLEAN | clean --> invalid <br/>  dirty --> unaffected <br/>  secure version suitable for NC I/O 
-|---
+| -- | --| -- |
 | r | Set LRU |
 |---
 | r |  PREFETCH-R | PREFETCH-X has I$ target |
