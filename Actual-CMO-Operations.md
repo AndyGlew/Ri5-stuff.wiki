@@ -50,12 +50,13 @@ But at the very least,  I am sure that most people agree that we need  at least 
 | r   |  FLUSH DIRTY + CLEAN --> INVALID |
 | w   |  INVALIDATE |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
 | r   |  INVALIDATE CLEAN | clean --> invalid <br/>  dirty --> unaffected <br/>  secure version suitable for NC I/O 
-| -- | --| -- |
+| |
 | r | Set LRU |
-|---
+| | 
 | r |  PREFETCH-R | PREFETCH-X has I$ target |
 | r |  PREFETCH-W |  prefetch to write, may be clean or dirty <
 | r |  ? PREFETCH-E |  prefetch as if to write, but must be clean <br/>  may need to update
+|  |
 | r | FETCH-W + LOCK |  like creating local  writable copy of shared RAM
 | r | FETCH-R + LOCK |  like creating  local copy of  shared ROM
 | r | FETCH-E + LOCK |  like creating  private ROM
