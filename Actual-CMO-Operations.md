@@ -25,7 +25,7 @@ Bottom line: we can fit into 7 bits by making compromises, 8 bits fairly easily
 
 ## Scope  encodings
 
-we get away with "only" eight encodings, three bits, by overloading -  using the same encoding to indicate slightly different things for outboound operations (pulls/flushes) and inbound operations.
+we get away with "only" eight encodings, three bits, by overloading -  using the same encoding to indicate slightly different things for outbound operations (pulls/flushes) and inbound operations.
 
 | for push CMOs | for pull CMOs (prefetchesd) |
 | --| -- |
@@ -58,9 +58,9 @@ The list below ... + I Have annotated according to priority.
 * +x?? - possible extensions
 
 | priority | rw | name | detail |
-| -- | --- | -- | -- | -- |
-| |
-| B | r   |  FLUSH DIRTY --> CLEAN |
+| --- | --- | -- | -- | -- |
+| B | r   |  FLUSH DIRTY --> CLEAN 
+
 | B | r   |  FLUSH DIRTY + CLEAN --> INVALID |
 | B | w   |  INVALIDATE |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
 | +xIO | r   |  INVALIDATE CLEAN | clean --> invalid <br/>  dirty --> unaffected <br/>  secure version suitable for NC I/O 
