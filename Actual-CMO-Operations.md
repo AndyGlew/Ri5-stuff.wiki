@@ -11,26 +11,58 @@ These counts suggest the regular format In the next [section](#Regular-format)
 | bits | name | description |
 | --- | --- | --- |
 | 1 | LG | 0=>local, 1=> global |
-| 4 | scope | e.g. cache level to flush to <br/> although sometimes not strictly a level |
+| 3 | scope | e.g. cache level to flush to <br/> although sometimes not strictly a level<br/> (8 encodings used) |
+| 4 | cmop | operation type<br/>13 encodings used |
+| 1 | sec | security related, 0=no, 1=> flush predictors and  prefetchers |
+
+## Scope  encodings
+
+ we get away with "only" eight encodings, three bits, by overloading -  using the same encoding to indicate slightly different things for outboound operations (pulls/flushes) and inbound operations.
+
+| for push CMOs | for pull CMOs (prefetchesd) |
+| -- | --| -- |
+| to pou(I$,D$) | to I$ |
+| to pou  coherent processor caches | to L1 D$
+| to pou non-coherent processor caches | to L2$ pou(I,D )
+| to pou non-coherent I/O | to L3$
+| to ordinary DRAM | from NVRAM to DRAM 
+|  to battery backed up DRAM
+|  to NVRAM ( first point of persistence)
+| to all NVRAM (full persistence) |
+
+we can of course argue about details,  to try to reduce the count
+*  do we need to have  two points of NVRAM persistence, first and all?
+   * e.g. Keith Packard
+   * e.g. HP "Machine" (TBD: ref)
+*  do we need to distinguish DRAM from battery backed DRAM
+   *  there are existence proofs, but we don't necessarily need to order them
+*  do we need to distinguish processor coherence from I/O coherence?
+*  could I/O coherence be just DRAM
+
+But at the very least,  I am sure that most people agree that we need  at least four scopes,  and probably more. => 3 bits.   My biggest concern is that  we should probably provide four bits rather than three.
 
 
-<table style="width:100%">
-  <tr>
-    <th>Firstname</th>
-    <th>Lastname</th>
-    <th>Age</th>
-  </tr>
-  <tr>
-    <td>Jill</td>
-    <td>Smith</td>
-    <td>50</td>
-  </tr>
-  <tr>
-    <td>Eve</td>
-    <td>Jackson</td>
-    <td>94</td>
-  </tr>
-</table>
+
+## CMO operation encodings
+| rw | name | detail |
+| r   |  FLUSH DIRTY --> CLEAN |
+| r   |  FLUSH DIRTY + CLEAN --> INVALID |
+| w   |  INVALIDATE |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
+| r   |  INVALIDATE CLEAN | clean --> invalid <br/>  dirty --> unaffected <br/>  secure version suitable for NC I/O 
+|---
+| r | Set LRU |
+|---
+| r |  PREFETCH-R | PREFETCH-X has I$ target |
+| r |  PREFETCH-W |  prefetch to write, may be clean or dirty <
+| r |  ? PREFETCH-E |  prefetch as if to write, but must be clean <br/>  may need to update
+| r | FETCH-W + LOCK |  like creating local  writable copy of shared RAM
+| r | FETCH-R + LOCK |  like creating  local copy of  shared ROM
+| r | FETCH-E + LOCK |  like creating  private ROM
+| r | FETCH-EW + LOCK |  like creating  private RAM
+
+
+
+
 
 
 # Excel spreadsheet "CMOS.xlsx"
