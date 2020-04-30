@@ -20,7 +20,7 @@ These counts suggest the regular format In the next [section](#Regular-format)
  we get away with "only" eight encodings, three bits, by overloading -  using the same encoding to indicate slightly different things for outboound operations (pulls/flushes) and inbound operations.
 
 | for push CMOs | for pull CMOs (prefetchesd) |
-| -- | --| -- |
+| --| -- |
 | to pou(I$,D$) | to I$ |
 | to pou  coherent processor caches | to L1 D$
 | to pou non-coherent processor caches | to L2$ pou(I,D )
