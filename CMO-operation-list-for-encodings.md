@@ -1,10 +1,9 @@
 
-
-encodings
-
 The list below ... + I Have annotated according to priority.
 * B = base - surely must have
 * +x?? - possible extensions
+
+
 
 | priority | rw | name | detail |
 | --- | --- | -- | -- | -- |
