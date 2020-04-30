@@ -45,6 +45,7 @@ But at the very least,  I am sure that most people agree that we need  at least 
 
 ## CMO operation encodings
 | rw | name | detail |
+| -- | -- | -- |
 | r   |  FLUSH DIRTY --> CLEAN |
 | r   |  FLUSH DIRTY + CLEAN --> INVALID |
 | w   |  INVALIDATE |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
