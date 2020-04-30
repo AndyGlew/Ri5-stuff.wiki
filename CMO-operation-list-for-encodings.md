@@ -4,17 +4,11 @@ The list below ... + I Have annotated according to priority.
 * +x?? - possible extensions
 
 
-| por | bits | name | description |
-| --- | --- | --- | --- |
-| n   | 1 | LG | 0=>local, 1=> global |
-
-
 
 | priority | rw  | name | detail |
 | ---      | --- | ---  | ---    |
+| | 
 | B | r   |  FLUSH DIRTY --> CLEAN |
-
-
 | B | r   |  FLUSH DIRTY + CLEAN --> INVALID |
 | B | w   |  INVALIDATE |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
 | +xIO | r   |  INVALIDATE CLEAN | clean --> invalid <br/>  dirty --> unaffected <br/>  secure version suitable for NC I/O 
