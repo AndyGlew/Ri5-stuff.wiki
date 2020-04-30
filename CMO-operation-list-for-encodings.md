@@ -4,6 +4,11 @@ The list below ... + I Have annotated according to priority.
 * +x?? - possible extensions
 
 
+| por | bits | name | description |
+| --- | --- | --- | --- |
+| n   | 1 | LG | 0=>local, 1=> global |
+
+
 
 | priority | rw | name | detail |
 | --- | --- | -- | -- | -- |
