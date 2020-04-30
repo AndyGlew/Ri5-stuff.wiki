@@ -14,7 +14,7 @@ The list below ... + annotated according to priority / possible extensions (tryi
 | ---      | --- | ---  | ---    |
 | |
 | B | r   |  WRITEBACK<br/>FLUSH DIRTY to CLEAN<br/>IBM: CLEAN | dirty --wb--> clean,<br/>clean-->unaffected
-| B | r   |  WRITEBACK INVALIDATE<br/>FLUSH DIRTY + CLEAN to INVALID<br/>IBM:FLUSH | dirty --wb--> clean,<br/> clean-->unaffected
+| B | r   |  WB-INVALIDATE<br/>FLUSH DIRTY + CLEAN to INVALID<br/>IBM:FLUSH | dirty --wb--> clean,<br/> clean-->unaffected
 | +xIO | r   |  INVALIDATE CLEAN | clean --> invalid <br/>  dirty --> unaffected <br/>  secure version suitable for NC I/O 
 | B | w   |  INVALIDATE<br/>IBM: DISCARD |   clean --> invalid, <br/>  dirty -- no wb -->  invalid <br/> e.g. n on-coherent I/O, reset
 | +xD+ | w   |  safer discards |   see elsewhere 
