@@ -5,7 +5,7 @@ Soon: RISC-V Foundation Working Group TBD
 Thursday, April 2, 2020-04-02: 
 * [[Privilege for CMOs]]
     * [[I am frustrated that we are going around in circles  with respect to  modulation of CMOs]] - I hope the new subproposal [[Privilege for CMOs]]  breaks us out of this nonproductivee spin loop
-    * [[interception and modulation of CMOs]]
+    * [[interception, modulation, and mapping of CMOs]]
 
 Remaining stuff to finish:
 * [[Privilege for CMOs]]
