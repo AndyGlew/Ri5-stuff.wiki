@@ -17,11 +17,11 @@ The list below ... + I Have annotated according to priority.
 | | 
 | B | r |  PREFETCH-R | PREFETCH-X has I$ target |
 | B | r |  PREFETCH-W |  prefetch to write, may be clean or dirty <
-| +xP| r |  ? PREFETCH-E |  prefetch as if to write, but must be clean <br/>  may need to update
+| +xPE| r |  ? PREFETCH-E |  prefetch as if to write, but must be clean <br/>  may need to update
 |  |
 | +xL | r | FETCH-W + LOCK |  like creating local  writable copy of shared RAM
 | +xL | r | FETCH-R + LOCK |  like creating  local copy of  shared ROM
-| +xXLP | r | FETCH-E + LOCK |  like creating  private ROM
+| +xxLP | r | FETCH-E + LOCK |  like creating  private ROM
 | +xxLP | r | FETCH-EW + LOCK |  like creating  private RAM
 | |
 | .xZ | w | ZALLOC + LOCK  |  like creating local RAM <br/> TBD:   private / shared 
