@@ -16,7 +16,7 @@ These counts suggest the regular format In the next [section](#Regular-format)
 | n   | 1 | sec | security related, 0=no, 1=> flush predictors and  prefetchers |
 
 Issue:
-* LF: should we just assume that all CMOs must be "shoot down", applicabe to all of a coherence domain?  
+* LG: should we just assume that all CMOs must be "shoot down", applicabe to all of a coherence domain?  
     * saves one bit, at the cost of performance for some "advanced" cases (like some supercomputers)
 * sec: do we need the sec bit for address range CMO.VAR, or only for "whole cache"?
     * this saves one bit for the most expensive CMO.VAR instruction format
@@ -86,11 +86,9 @@ The table uses B+x? syntax to indicate priority classes
 
 Bottom line: 5 base CMO types => 3 bits.
 
-14 with all of the above => 4 bits
+17 with all of the above => 5 bits (i.e. more than 4)
 
 B+xZ+xL+xLRU gets us to 9 encodings => highly likely that we will need more than 3 bits.
-
-I have not even mentioned the "safe" versions of discard
 
 # Excel spreadsheet "CMOS.xlsx"
 Thursday, April 9, 2020-04-09:
