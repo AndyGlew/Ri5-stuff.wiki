@@ -75,11 +75,13 @@ The table uses B+x? syntax to indicate priority classes
 | --- | --- |
 | 5 | Base 
 | 1 | +xIO | invalidate clean <br> better / more secure way for noncoherent I/O
+| 2 | + xD+ | safer discards - easier to secure <br/> safest discard is ZALLOC/DCBZ without a cache target and bus support
 | 1 | +xLRU | 
 | 1 | +xPE | PREFETCH-E
 | 2 | +xL | fetch and lock
 | 2 | +xxLP | private RAM/ROM versions of fetch and lock
-| 1 | +xZ | ZALLOC | zero allocate, e.g. DCBZ
+| 1 | +xA | no-fill ALLOC, like DCBA (security hole, but some still want speed)
+| 2 | +xZ | ZALLOC<br/>... + LOCK  | zero allocate, e.g. DCBZ
 | 1 | +xW | way locking ...
 
 Bottom line: 5 base CMO types => 3 bits.
