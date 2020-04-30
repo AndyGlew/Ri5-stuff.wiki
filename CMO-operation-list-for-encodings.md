@@ -8,8 +8,6 @@ The list below ... + annotated according to priority / possible extensions (tryi
 | priority | rw  | name | detail |
 | ---      | --- | ---  | ---    |
 | |
-| | 
-| |
 | B | r   |  FLUSH DIRTY --> CLEAN |
 | B | r   |  FLUSH DIRTY + CLEAN --> INVALID |
 | B | w   |  INVALIDATE<br/>aka DISCARD |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
