@@ -10,8 +10,8 @@ The list below ... + I Have annotated according to priority.
 
 
 
-| priority | rw | name | detail |
-| --- | --- | -- | -- | -- |
+| priority | rw  | name | detail |
+| ---      | --- | ---  | ---    |
 | B | r   |  FLUSH DIRTY --> CLEAN |
 
 
