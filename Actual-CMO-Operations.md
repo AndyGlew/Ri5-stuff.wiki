@@ -58,10 +58,26 @@ Placing this into a separate wiki page to make the table easier to edit.
 * would use section editing, except that GitHub wiki does not have that
 * would use transclusion, except GitHub wiki does not have that
 
+The table uses B+x? syntax to indicate priority classes
 
+| Count | Priority / Extension
+| --- | --- |
+| 5 | Base 
+| 1 | +xIO | invalidate clean <br> better / more secure way for noncoherent I/O
+| 1 | +xLRU | 
+| 1 | +xPE | PREFETCH-E
+| 2 | +xL | fetch and lock
+| 2 | +xxLP | private RAM/ROM versions of fetch and lock
+| 1 | +xZ | ZALLOC | zero allocate, e.g. DCBZ
+| 1 | +xW | way locking ...
 
+Bottom line: 5 base CMO types => 3 bits.
 
+14 with all of the above => 4 bits
 
+B+xZ+xL+xLRU gets us to 9 encodings => highly likely that we will need more than 3 bits.
+
+I have not even mentioned the "safe" versions of discard
 
 # Excel spreadsheet "CMOS.xlsx"
 Thursday, April 9, 2020-04-09:
