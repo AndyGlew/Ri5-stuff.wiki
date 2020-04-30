@@ -8,6 +8,12 @@ These counts suggest the regular format In the next [section](#Regular-format)
 
 # Regular format
 
+Markdown | Less | Pretty
+--- | --- | ---
+*Still* | `renders` | **nicely**
+1 | 2 | 3
+
+
 | bits | description |
 | LG | 0=local, 1= global |
 
