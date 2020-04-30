@@ -8,16 +8,24 @@ These counts suggest the regular format In the next [section](#Regular-format)
 
 # Regular format
 
-| bits | name | description |
-| --- | --- | --- |
-| 1 | LG | 0=>local, 1=> global |
-| 3 | scope | e.g. cache level to flush to <br/> although sometimes not strictly a level<br/> (8 encodings used) |
-| 4 | cmop | operation type<br/>13 encodings used |
-| 1 | sec | security related, 0=no, 1=> flush predictors and  prefetchers |
+| por | bits | name | description |
+| --- | --- | --- | --- |
+| n   | 1 | LG | 0=>local, 1=> global |
+| y   | 3 | scope | e.g. cache level to flush to <br/> although sometimes not strictly a level<br/> (8 encodings used) |
+| y   | 4 | cmop | operation type<br/>?? encodings used |
+| n   | 1 | sec | security related, 0=no, 1=> flush predictors and  prefetchers |
+
+Issue:
+* LF: should we just assume that all CMOs must be "shoot down", applicabe to all of a coherence domain?  
+    * saves one bit, at the cost of performance for some "advanced" cases (like some supercomputers)
+* sec: do we need the sec bit for address range CMO.VAR, or only for "whole cache"?
+    * this saves one bit for the most expensive CMO.VAR instruction format
+
+Bottom line: we can fit into 7 bits by making compromises, 8 bits fairly easily
 
 ## Scope  encodings
 
- we get away with "only" eight encodings, three bits, by overloading -  using the same encoding to indicate slightly different things for outboound operations (pulls/flushes) and inbound operations.
+we get away with "only" eight encodings, three bits, by overloading -  using the same encoding to indicate slightly different things for outboound operations (pulls/flushes) and inbound operations.
 
 | for push CMOs | for pull CMOs (prefetchesd) |
 | --| -- |
@@ -44,28 +52,33 @@ But at the very least,  I am sure that most people agree that we need  at least 
 
 
 ## CMO operation encodings
-| rw | name | detail |
-| -- | -- | -- |
+
+The list below ... + I Have annotated according to priority.
+* B = base - surely must have
+* +x?? - possible extensions
+
+| priority | rw | name | detail |
+| -- | | -- | -- | -- |
 | |
-| r   |  FLUSH DIRTY --> CLEAN |
-| r   |  FLUSH DIRTY + CLEAN --> INVALID |
-| w   |  INVALIDATE |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
-| r   |  INVALIDATE CLEAN | clean --> invalid <br/>  dirty --> unaffected <br/>  secure version suitable for NC I/O 
+| B | r   |  FLUSH DIRTY --> CLEAN |
+| B | r   |  FLUSH DIRTY + CLEAN --> INVALID |
+| B | w   |  INVALIDATE |   clean --> invalid <br/>  dirty -- no wb -->  invalid 
+| +xIO | r   |  INVALIDATE CLEAN | clean --> invalid <br/>  dirty --> unaffected <br/>  secure version suitable for NC I/O 
 | |
-| r | Set LRU |
+| +xLRU| r | Set LRU |
 | | 
-| r |  PREFETCH-R | PREFETCH-X has I$ target |
-| r |  PREFETCH-W |  prefetch to write, may be clean or dirty <
-| r |  ? PREFETCH-E |  prefetch as if to write, but must be clean <br/>  may need to update
+| B | | r |  PREFETCH-R | PREFETCH-X has I$ target |
+| B | | r |  PREFETCH-W |  prefetch to write, may be clean or dirty <
+| +xP| r |  ? PREFETCH-E |  prefetch as if to write, but must be clean <br/>  may need to update
 |  |
-| r | FETCH-W + LOCK |  like creating local  writable copy of shared RAM
-| r | FETCH-R + LOCK |  like creating  local copy of  shared ROM
-| r | FETCH-E + LOCK |  like creating  private ROM
-| r | FETCH-EW + LOCK |  like creating  private RAM
+| +xL | r | FETCH-W + LOCK |  like creating local  writable copy of shared RAM
+| +xL | r | FETCH-R + LOCK |  like creating  local copy of  shared ROM
+| +xXLP | r | FETCH-E + LOCK |  like creating  private ROM
+| +xxLP | r | FETCH-EW + LOCK |  like creating  private RAM
 | |
-| w | ZALLOC + LOCK  |  like creating local RAM <br/> TBD:   private / shared 
+| .xZ | w | ZALLOC + LOCK  |  like creating local RAM <br/> TBD:   private / shared 
 | |
-| r | way locking |  beyond scope,  way mask separate 
+| .xW | r | way locking |  beyond scope,  way mask separate 
 
 
 
