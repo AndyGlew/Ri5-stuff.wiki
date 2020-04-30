@@ -58,7 +58,7 @@ The list below ... + I Have annotated according to priority.
 * +x?? - possible extensions
 
 | priority | rw | name | detail |
-| -- | | -- | -- | -- |
+| -- | --- | -- | -- | -- |
 | |
 | B | r   |  FLUSH DIRTY --> CLEAN |
 | B | r   |  FLUSH DIRTY + CLEAN --> INVALID |
