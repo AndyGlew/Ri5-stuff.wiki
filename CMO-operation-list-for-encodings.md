@@ -1,3 +1,8 @@
+(This page [[CMO operation list for encodings]]
+extracted from parent [[Actual CMO Operations]]
+because GitHub wiki doesn't have section editing 
+(but also lacks transclusion :-( ) )
+
 
 The list below ... + annotated according to priority / possible extensions (trying to diet, reduce to <= 8, 3 bits)
 * B = base - surely must have
