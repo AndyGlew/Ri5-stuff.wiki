@@ -1,5 +1,5 @@
 
-The list below ... + I Have annotated according to priority.
+The list below ... + annotated according to priority / possible extensions (trying to diet, reduce to <= 8, 3 bits)
 * B = base - surely must have
 * +x?? - possible extensions
 
