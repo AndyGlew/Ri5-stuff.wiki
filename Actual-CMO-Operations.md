@@ -10,7 +10,7 @@ These counts suggest the regular format In the next [section](#Regular-format)
 
 | por | bits | name | description |
 | --- | --- | --- | --- |
-| n   | 1 | LG | 0=>local, 1=> global |
+| n?   | 1 | LG | 0=>local, 1=> global |
 | y   | 3 | scope | e.g. cache level to flush to <br/> although sometimes not strictly a level<br/> (8 encodings used) |
 | y   | 4 | cmop | operation type<br/>?? encodings used |
 | n   | 1 | sec | security related, 0=no, 1=> flush predictors and  prefetchers |
