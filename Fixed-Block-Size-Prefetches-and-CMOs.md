@@ -86,7 +86,7 @@ Note that page table protections are sometimes used as part of a debugging strat
   * In the interest of finding bugs earlier.
   * Although this is somewhat incompatible with allowing these prefetches and CMOs to become NOPs
  
-## Options, Options, All around!"
+## Options, Options, All around! - JUST SAY NO
 
 Above we have mentioned three arbitrary decisions:
 * take/don't take page faults
@@ -95,9 +95,7 @@ Above we have mentioned three arbitrary decisions:
 
 While the policies we suggest seem reasonable, cases can be made for taking each of the other alternatives.
 
-We do NOT suggest making global CSR bits for these policies.  However, it might be reasonable providing the ability to specify any of these policies in the [[Extended CMO Type]]. And the extended CMO type might apply to the fixed block size prefetches and CMOs if they are understood not to have hardwired CMO types, but CMO types obtained from CSRs.
-
-I.e., not global CSR bits for these policies that apply to all prefetches and CMOs. But policies that apply to particular prefetches and CMOs.
+At this time we do NOT suggest making global CSR bits for these policies.  I.e., not global CSR bits for these policies that apply to all prefetches and CMOs. But policies that apply to particular prefetches and CMOs.
 
 
 
@@ -107,6 +105,3 @@ Other block sizes, "non-temporal hints", etc., fetch into L2 but not L1, etc. Bu
 
 CMO clean/flushes with full addressing mode. Nice to have, but consumes opcode space.
 
-===
-
-See [[An even quicker and dirtier summary of proposed instruction encodings for RISC-V CMOs]]
