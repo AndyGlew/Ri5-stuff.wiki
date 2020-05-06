@@ -1,0 +1,19 @@
+= Cache Management Operations (CMOs) proposal
+Andy Glew <andy.glew@sifive.com>
+v0.0, 2020-05-06
+:toc:
+
+This document is a proposal for cache management operations for RISC-V.
+
+
+***
+This proposal was developed on a wiki, https://github.com/AndyGlew/Ri5-stuff/wiki/CMOs-proposal,
+as a set of interlinked pages,
+but is being boiled down to a single AsciiDoc file on that same wiki.
+Or at least fewer files.
+
+Why?: wikis get messy.  
+***
+
+
+
