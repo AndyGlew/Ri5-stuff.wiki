@@ -2,6 +2,9 @@
 
 Soon: RISC-V Foundation Working Group TBD
 
+Wednesday, May 6, 2020-05-06:
+* switching to use asciidoc for actual proposal: [[CMOs-proposal]]
+
 Thursday, April 2, 2020-04-02: 
 * [[Privilege for CMOs]]
     * [[I am frustrated that we are going around in circles  with respect to  modulation of CMOs]] - I hope the new subproposal [[Privilege for CMOs]]  breaks us out of this nonproductivee spin loop
