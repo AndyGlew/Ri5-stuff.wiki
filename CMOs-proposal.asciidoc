@@ -13,4 +13,4 @@ TBD:  cleanup inconsistent/redundant AsciiDoc files
 
 == TechPubs Thrashing
 
-see [[techpubs]]
+see link:techpubs[]
