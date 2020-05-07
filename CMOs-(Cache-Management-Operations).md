@@ -3,7 +3,11 @@
 Soon: RISC-V Foundation Working Group TBD
 
 Wednesday, May 6, 2020-05-06:
-* switching to use asciidoc for actual proposal: [[CMOs-proposal]]
+* switching to use asciidoc for actual proposal: [[CMOs-proposal]] links to [[Ri5-CMO-proposal]]
+* generated HTML for actual proposal WIP: [[Ri5-CMO-proposal.html]]
+* actual proposal WIP: [[Ri5-CMO-proposal]]
+* files converted from wiki to asciidoc ("draft" prefix distinguishes)
+   * [[draft Privilege for CMOs]] <-- [[Privilege for CMOs]]
 
 Thursday, April 2, 2020-04-02: 
 * [[Privilege for CMOs]]
@@ -12,10 +16,10 @@ Thursday, April 2, 2020-04-02:
 
 Remaining stuff to finish:
 * [[Privilege for CMOs]]
-* finish the [[Actual CMO operations] list
+* finish the [[Actual CMO operations]] list
 * finish the [[Semi-formal Abstract Model for CMOs]]
    * TBD:  transcribe to wiki from the OneNote notebook and email where this was written up.
-   * needs: How don cache flushes on non-inclusibe caches wArm
+   * needs: How don cache flushes on non-inclusive caches wArm
 * lots of rationale and explanation
 
 
