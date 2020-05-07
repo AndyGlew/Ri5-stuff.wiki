@@ -65,8 +65,8 @@ Requirement: Sometimes there needs to be a mapping between  the CMO that a user 
          *  if the system software does not perform thread or process migration,  t
             hen only the local processor cache be flushed.  
             Other processor caches in the HW clean consistency domain do not need to be flushed.
-
-     Optionally trapping  such CMOs allows the system or runtime software to choose the most appropriate  hardware CMO for the users' need.
++
+Optionally trapping  such CMOs allows the system or runtime software to choose the most appropriate  hardware CMO for the users' need.
 
 WHINING:  
 
