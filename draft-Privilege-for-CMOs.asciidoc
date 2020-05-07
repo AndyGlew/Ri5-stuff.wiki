@@ -8,7 +8,7 @@ Each CMO.VR.* and CMO.UR.* is mapped to a number 0..Ncmo-1, where Ncmo is the Nu
 
 (Note:  the encodings do not necessarily have a contiguous field that corresponds to  these values.)
 
-CSR [[CMO_Privilege]] contains Ncmo 2-bit fields where bitfield CMO_Privilege.2b[J] indicates the privilege required to perform the corresponding CMO operation J.
+CSR link:CMO-Privilege contains Ncmo 2-bit fields where bitfield CMO_Privilege.2b[J] indicates the privilege required to perform the corresponding CMO operation J.
 
 The 2-bit fields are encoded as follows:
 * 00 =>  disabled.
