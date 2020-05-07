@@ -8,6 +8,8 @@ Wednesday, May 6, 2020-05-06:
 * actual proposal WIP: [[Ri5-CMO-proposal]]
 * files converted from wiki to asciidoc ("draft" prefix distinguishes)
    * [[draft Privilege for CMOs]] <-- [[Privilege for CMOs]]
+   * [[draft-Fixed-Block-Size-Prefetches-and-CMOs]] <-- [[Fixed-Block-Size-Prefetches-and-CMOs]]
+
 
 Finshed stuff? - to be converted to asciidoc / draft
 
@@ -32,7 +34,7 @@ It is eventually necessary to converge on a single proposal. While this proposal
 ## CMO Instruction Formats
 
 * [[Fixed Block Size Prefetches and CMOs]]
-  * [[STATUS: almost done?]] 
+  * [[STATUS: almost done?]]
     * AW OK, most reviewers so far okay
     * Instruction encodings chosen
     * [[Instruction Name Choice]] - my suggestions, but I expect to be overruled
@@ -40,7 +42,7 @@ It is eventually necessary to converge on a single proposal. While this proposal
     * 64 byte fixed size block
     * PREFETCH.64B.R and PREFETCH.64B.W: Memory[reg+imm12], i.e. I–format with RD=0
     * CMO.64B.CLEAN, CMO.64B.FLUSH: Memory[reg], e.g. R–format, but only need one register
-  
+
 * [[Variable Address Range CMOs]]
   * STATUS: converging, expect arguments
     * 01-23-2020: reviewers have accepted explanation of register definitions suitable for interruptability, but still think the 2 acceptable definitions are "strange". I am trying to guess which one will be most acceptable.
@@ -55,7 +57,7 @@ It is eventually necessary to converge on a single proposal. While this proposal
       * 01-22-2020: first SW/OS reviewer okay on concept, hardware reviewer interested but questioning
   * ISSUE: [[CMO-types issue]]: abstraction, efficiency, extensibility
 
-## [[Actual CMO Operations]]  
+## [[Actual CMO Operations]]
 
 The section and linked pages above discusses the CMO instruction formats
 
