@@ -11,6 +11,16 @@ This document is a proposal for cache management operations for RISC-V.
 
 :sectnums:
 
+== Fixed Block Size Prefetches and CMOs
+
+:leveloffset: +2
+
+include::draft-Fixed-Block-Size-Prefetches-and-CMOs.asciidoc[]
+
+:leveloffset: -2
+
+
+
 == Privilege for CMOs
 
 :leveloffset: +2
