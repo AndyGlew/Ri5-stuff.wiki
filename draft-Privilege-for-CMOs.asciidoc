@@ -11,6 +11,7 @@ Each CMO.VR.* and CMO.UR.* is mapped to a number 0..Ncmo-1, where Ncmo is the Nu
 CSR link:CMO-Privilege[] contains Ncmo 2-bit fields where bitfield CMO_Privilege.2b[J] indicates the privilege required to perform the corresponding CMO operation J.
 
 The 2-bit fields are encoded as follows:
+
 * 00 =>  disabled.
 * 01 => traps to M mode
 * 10 => reserved
@@ -19,6 +20,7 @@ The 2-bit fields are encoded as follows:
 The disabled behavior is as follows:
 
 CMO_Privilege.2[J] => CMO.#J
+
    * the  instruction does not actually perform any cache maintenance operation.
    * but it returns a value such that the [[canonical range CMO loop]] exits
        * CMO.VR rd:next_addr, rs1=rd:start_addr, rs2:stop_addr 
@@ -41,6 +43,7 @@ Requirement: many CMOs  should be permitted to user code, e.g. flush dirty data,
 Requirement: some CMOs should *not*  be permitted to user code. E.g. discard or forget  dirty data without writing it back. This is  a security vulnerability in most situations. (But not all -  although the situations in which it is not a security vulnerability are quite rare, e.g. certain varieties of supercomputers, although possibly also privileged software,  parts of the OS, running in user mode.)
 
 Requirement:  some CMOs may usefully be disabled.  
+
 * Typically performance related CMOs, such as flushing to a shared cache level, or prefetching using the range CMOs Software is notorious for thinking that it knows the best thing to do, 
 * Also  possibly software based on assumptions  that do not apply to the current system
    *  e.g. system software may be written so that it can work with incoherent MMIO 
@@ -49,6 +52,7 @@ Requirement:  some CMOs may usefully be disabled.
        running on a system where all memory is nonvolatile
 
 Requirement: Sometimes there needs to be a mapping between  the CMO that a user wants and the CMOs that hardware provides,  where the mapping is not known to CPU hardware,  not known to user code, but depends on the operating system and/or runtime, and might <i>dynamically</i> depend on the operating system and/or runtime.
+
 * e.g. For performance related CMOs, the user may only know that she wants to flush whatever caches are smaller than a particular size like 32K.  The user does not know which caches those  are on a particular system.
 * e.g. in software coherence all dirty data written by the sending process P_producer  may need to be flushed to a shared cache level so that it can be read by the consuming process P_consumer
   *  consider if the sending process P_producer is part of a HW coherent  cache consistency domain,  but the receiving process P_consumer is  part of a different such domain
@@ -65,6 +69,7 @@ Requirement: Sometimes there needs to be a mapping between  the CMO that a user 
      Optionally trapping  such CMOs allows the system or runtime software to choose the most appropriate  hardware CMO for the users' need.
 
 WHINING:  
+
 * I had  originally planned to define CSR operands for the CMO instructions,  both to  provide the privilege modulation (trapping, disabling)  and mapping functionalitiess of the requirements listed above.   
 *  key reviewers reject this possibility, and/or suggest providing it only later if the need is proven
 *  however,  thesse key reviiewers CANNOT  deny the requirements of enabling or disabling CMOs listed above
