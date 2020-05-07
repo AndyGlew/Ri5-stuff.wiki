@@ -1,5 +1,7 @@
 Aside: I apologize for [[voice typos editing this wiki]]
 
+See actual proposal/draft asciidoc [[draft Privilege for CMOs]]
+
 # PROPOSAL:
 
 Each CMO.VR.* and CMO.UR.* is mapped to a number 0..Ncmo-1, where Ncmo is the Number of CMO instruction  encodings. 
