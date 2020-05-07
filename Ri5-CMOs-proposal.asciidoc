@@ -5,7 +5,7 @@ v0.0, 2020-05-06
 
 This document is a proposal for cache management operations for RISC-V.
 
-link syntax: link:techpubs.asciidoc[] for the include syntax below:
+link syntax: link:techpubs[] for the include syntax below:
 include::techpubs.asciidoc[]
 
 
