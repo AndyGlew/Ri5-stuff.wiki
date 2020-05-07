@@ -5,6 +5,10 @@ v0.0, 2020-05-06
 
 This document is a proposal for cache management operations for RISC-V.
 
+TBD:  cleanup inconsistent/redundant AsciiDoc files 
+* [[CMOs-proposal]] - original, then thrashed trying to get asciidoc to build
+* [[Ri5-CMOs-proposal]] - asciidoc created elsewhere
+
 
 == TechPubs Thrashing
 This proposal was developed on a wiki, https://github.com/AndyGlew/Ri5-stuff/wiki/CMOs-proposal,
