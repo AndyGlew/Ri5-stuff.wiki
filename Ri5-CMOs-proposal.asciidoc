@@ -1,9 +1,34 @@
 = Ri5 CMOs proposal: Cache Management Operations
 Andy Glew <andy.glew@sifive.com>
-v0.0, 2020-05-06
+v0.0, 2020-05-06: Setting up techpubs stuff - no content yet
 :toc:
 
 This document is a proposal for cache management operations for RISC-V.
+
+
+== Techpubs Information
+
+This source document: {docname}.{docfilesuffix}
+
+* docdatetime:  {docdatetime} - last modified date and time
+* docfile:  {docfile} - full path
+
+When and where converted (i.e. when asciidoctor was run, to generate this file):
+
+* localdocdatetime:  {localdocdatetime}
+* outfile:  {outfile} - full path of the output file
+* TBD: what system (PC, Linux system) was asciidoctor run on?
+
+Revisions - manually maintained, frequently obsolete:
+
+* revdate: {revdate}
+* revnumber: {revnumber}
+* revremark: {revremark}
+
+
+
+
+
 
 link syntax: link:techpubs[] for the include syntax below:
 
