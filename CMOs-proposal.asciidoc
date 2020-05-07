@@ -6,6 +6,7 @@ v0.0, 2020-05-06
 This document is a proposal for cache management operations for RISC-V.
 
 TBD:  cleanup inconsistent/redundant AsciiDoc files 
+
 * [[CMOs-proposal]] - original, then thrashed trying to get asciidoc to build
 * [[Ri5-CMOs-proposal]] - asciidoc created elsewhere
 
@@ -17,6 +18,7 @@ but is being boiled down to a single AsciiDoc file on that same wiki.
 Or at least fewer files.
 
 Why?: 
+
 * Wikis get messy. 
     * Proliferation of pages.
     * Hard to tell which pages are part of the official proposal in which pages are just random commentary
