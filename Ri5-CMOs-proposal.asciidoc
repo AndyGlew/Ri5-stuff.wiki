@@ -9,7 +9,18 @@ v0.0, 2020-05-06: Setting up techpubs stuff - no content yet
 
 This document is a proposal for cache management operations for RISC-V.
 
+:sectnums:
 
+== Privilege for CMOs
+
+:leveloffset: +2
+
+include::draft-Privilege-for-CMOs.asciidoc[]
+
+:leveloffset: -2
+
+
+[appendix]
 == Techpubs Information
 
 This source document: {docname}{docfilesuffix}
