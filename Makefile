@@ -1,0 +1,15 @@
+# Makefile for Ri5-CMOs-proposal
+
+# As of Wednesday, May 6, 2020-05-06
+# The main purpose is to run  a command to expand the AsciiDoc include  directives
+#  so that you can get a better idea what will actually look like
+
+HTML_VIEWER=/cygdrive/c/Windows/explorer.exe
+
+open-html-in-browser: Ri5-CMOs-proposal.html
+	# KLUGE: Windows HTML viewer does not understand / paths
+	# either need to convert / --> /, cd, or cygpath
+	$(HTML_VIEWER) Ri5-CMOs-proposal.html
+
+Ri5-CMOs-proposal.html: Ri5-CMOs-proposal.adoc
+	asciidoctor -b html Ri5-CMOs-proposal.adoc -o Ri5-CMOs-proposal.html

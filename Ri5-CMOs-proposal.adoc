@@ -1,0 +1,12 @@
+= Cache Management Operations (CMOs) proposal
+Andy Glew <andy.glew@sifive.com>
+v0.0, 2020-05-06
+:toc:
+
+This document is a proposal for cache management operations for RISC-V.
+
+
+include::techpubs.adoc[]
+
+
+Note: as of Wednesday, May 6, 2020-05-06 I am  thrashing with respect how to organize this at techpubs level: adoc within a wiki, adoc within a repo, generate adoc from wiki Markdown,…
