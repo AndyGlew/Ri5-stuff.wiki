@@ -6,7 +6,7 @@ v0.0, 2020-05-06
 This document is a proposal for cache management operations for RISC-V.
 
 
-include::techpubs.ascidoc[]
+include::techpubs.asciidoc[]
 
 
 Note: as of Wednesday, May 6, 2020-05-06 I am  thrashing with respect how to organize this at techpubs level: adoc within a wiki, adoc within a repo, generate adoc from wiki Markdown,…
