@@ -7,8 +7,8 @@ This document is a proposal for cache management operations for RISC-V.
 
 TBD:  cleanup inconsistent/redundant AsciiDoc files 
 
-* link:CMOs-proposal - original, then thrashed trying to get asciidoc to build
-* link:Ri5-CMOs-proposal]] - asciidoc created elsewhere
+* link:CMOs-proposal[] - original, then thrashed trying to get asciidoc to build
+* link:Ri5-CMOs-proposal[] - asciidoc created elsewhere
 
 
 == TechPubs Thrashing
