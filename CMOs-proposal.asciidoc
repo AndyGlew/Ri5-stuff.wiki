@@ -12,30 +12,5 @@ TBD:  cleanup inconsistent/redundant AsciiDoc files
 
 
 == TechPubs Thrashing
-This proposal was developed on a wiki, https://github.com/AndyGlew/Ri5-stuff/wiki/CMOs-proposal,
-as a set of interlinked pages,
-but is being boiled down to a single AsciiDoc file on that same wiki.
-Or at least fewer files.
 
-Why?: 
-
-* Wikis get messy. 
-    * Proliferation of pages.
-    * Hard to tell which pages are part of the official proposal in which pages are just random commentary
-        *  at least it's hard unless you develop tools to do this, I don't want to spend the time to do it 
-* AsciiDoc seems to be the closest thing RISC-V has to a standard documentation format
-    * Although it is by no means standard as of 2020-05-06
-       * the original manuals were written in TeX
-       * some AsciiDoc
-       * some in Word, PowerPoint, ...
-
-Eventually this document is being moved to 
-https://github.com/AndyGlew/Ri5-CMOs-proposal/blob/master/Ri5-CMOs-proposal.adoc
- 
-Why?
-* GitHub wiki does not support includes
-* Git does not ad-hoc subrepo checkouts
-    * although I expect some idiot is going to tell me that sparse checkouts are good enough. They are not.
-
-
-
+see [[techpubs]]
