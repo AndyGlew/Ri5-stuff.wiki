@@ -1,6 +1,8 @@
 Aside: I apologize for [[voice typos editing this wiki]]
 
-See actual proposal/draft asciidoc [[draft Privilege for CMOs]]
+Actual proposal/draft asciidoc link:draft-Privilege-for-CMOs[]
+forked from discussion link:Privilege-for-CMOs[].
+
 
 # PROPOSAL:
 
