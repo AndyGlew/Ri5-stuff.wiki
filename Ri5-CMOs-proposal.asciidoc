@@ -12,7 +12,7 @@ This document is a proposal for cache management operations for RISC-V.
 
 == Techpubs Information
 
-This source document: {docname}.{docfilesuffix}
+This source document: {docname}{docfilesuffix}
 
 * docdatetime:  {docdatetime} - last modified date and time
 * docfile:  {docfile} - full path
