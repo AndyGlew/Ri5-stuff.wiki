@@ -1,5 +1,9 @@
 Aside: I apologize for [[voice typos editing this wiki]]
 
+Actual proposal/draft [[draft-Privilege-for-CMOs]]
+forked from discussion [[Privilege-for-CMOs]]
+
+
 # PROPOSAL:
 
 Each CMO.VR.* and CMO.UR.* is mapped to a number 0..Ncmo-1, where Ncmo is the Number of CMO instruction  encodings. 
