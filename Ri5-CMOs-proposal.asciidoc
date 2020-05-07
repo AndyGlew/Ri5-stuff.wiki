@@ -1,4 +1,4 @@
-= Ri5 CMOs proposal - Cache Management Operations (CMOs) proposal
+= Ri5 CMOs proposal: Cache Management Operations
 Andy Glew <andy.glew@sifive.com>
 v0.0, 2020-05-06
 :toc:
