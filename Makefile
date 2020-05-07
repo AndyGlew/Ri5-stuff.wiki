@@ -11,5 +11,8 @@ open-html-in-browser: Ri5-CMOs-proposal.html
 	# either need to convert / --> /, cd, or cygpath
 	$(HTML_VIEWER) Ri5-CMOs-proposal.html
 
-Ri5-CMOs-proposal.html: Ri5-CMOs-proposal.adoc
-	asciidoctor -b html Ri5-CMOs-proposal.adoc -o Ri5-CMOs-proposal.html
+ASCIIDOCTOR=/home/glew/bin/asciidoctor
+#TBD: Move asciidoctor to standard location
+
+Ri5-CMOs-proposal.html: Ri5-CMOs-proposal.asciidoc
+	$(ASCIIDOCTOR) -b html Ri5-CMOs-proposal.asciidoc -o Ri5-CMOs-proposal.html
