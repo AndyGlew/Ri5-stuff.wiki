@@ -29,20 +29,7 @@ Revisions - manually maintained, frequently obsolete:
 * revnumber: {revnumber}
 * revremark: {revremark}
 
-
-
-
-
-
-link syntax: link:techpubs[] for the include syntax below:
-
-include::techpubs.asciidoc[]
-
-
-
-TBD:  cleanup inconsistent/redundant AsciiDoc files
-
-* link:CMOs-proposal[] - original, then thrashed trying to get asciidoc to build
-* link:Ri5-CMOs-proposal[] - asciidoc created elsewhere
-
-Note: as of Wednesday, May 6, 2020-05-06 I am  thrashing with respect how to organize this at techpubs level: adoc within a wiki, adoc within a repo, generate adoc from wiki Markdown,…
+More techpubs information, including history thrashing as to how and where to build and store, on wiki page
+link:techpubs[]
+link:file:techpubs.asciidoc[]
+(TBD: fix so that works both checked out as file: klinks and on GitHub wiki).
