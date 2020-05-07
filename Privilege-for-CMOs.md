@@ -1,7 +1,7 @@
 Aside: I apologize for [[voice typos editing this wiki]]
 
-Actual proposal/draft asciidoc link:draft-Privilege-for-CMOs[]
-forked from discussion link:Privilege-for-CMOs[].
+Actual proposal/draft [[draft-Privilege-for-CMOs]]
+forked from discussion [[Privilege-for-CMOs]]
 
 
 # PROPOSAL:
