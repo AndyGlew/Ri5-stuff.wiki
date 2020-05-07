@@ -9,12 +9,8 @@ Wednesday, May 6, 2020-05-06:
 * files converted from wiki to asciidoc ("draft" prefix distinguishes)
    * [[draft Privilege for CMOs]] <-- [[Privilege for CMOs]]
 
-Thursday, April 2, 2020-04-02: 
-* [[Privilege for CMOs]]
-    * [[I am frustrated that we are going around in circles  with respect to  modulation of CMOs]] - I hope the new subproposal [[Privilege for CMOs]]  breaks us out of this nonproductivee spin loop
-    * [[interception, modulation, and mapping of CMOs]]
+Finshed stuff? - to be converted to asciidoc / draft
 
-Remaining stuff to finish:
 * [[Privilege for CMOs]]
 * finish the [[Actual CMO operations]] list
 * finish the [[Semi-formal Abstract Model for CMOs]]
