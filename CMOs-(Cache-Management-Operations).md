@@ -3,9 +3,9 @@
 Soon: RISC-V Foundation Working Group TBD
 
 Wednesday, May 6, 2020-05-06:
-* switching to use asciidoc for actual proposal: [[CMOs-proposal]] links to [[Ri5-CMO-proposal]]
-* generated HTML for actual proposal WIP: [[Ri5-CMO-proposal.html]]
-* actual proposal WIP: [[Ri5-CMO-proposal]]
+* switching to use asciidoc for actual proposal: [[CMOs-proposal]] links to [[Ri5-CMOs-proposal]]
+* generated HTML for actual proposal WIP: [[Ri5-CMOs-proposal.html]]
+* actual proposal WIP: [[Ri5-CMOs-proposal]]
 * files converted from wiki to asciidoc ("draft" prefix distinguishes)
    * [[draft Privilege for CMOs]] <-- [[Privilege for CMOs]]
 
