@@ -1,7 +1,4 @@
 = Cache Management Operations (CMOs) proposal
-Andy Glew <andy.glew@sifive.com>
-v0.0, 2020-05-06
-:toc:
 
 This document is a proposal for cache management operations for RISC-V.
 
@@ -11,7 +8,7 @@ This document is a proposal for cache management operations for RISC-V.
 * link:Ri5-CMOs-proposal[] - asciidoc created elsewhere, then moved here into link:.[Ri5-stuff.wiki]
 * link:Ri5-CMOs-proposal.html[] - generated
    * link:Ri5-CMOs-proposal.html[] displays as text
-   * link:./Ri5-CMOs-proposal.html[]
+   * TBD: display generated HTML as rendered (may need to move out of wiki)
 
 == TBD: TechPubs Thrashing
 
