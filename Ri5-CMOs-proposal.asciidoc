@@ -33,6 +33,9 @@ include::draft-Privilege-for-CMOs.asciidoc[]
 [appendix]
 == Techpubs Information
 
+Note: paths local to system document generated on are mostly meaningless to others,
+but have already been helpful finding source for orphaned PDF and HTML.
+
 This source document: {docname}{docfilesuffix}
 
 * docdatetime:  {docdatetime} - last modified date and time
@@ -40,7 +43,7 @@ This source document: {docname}{docfilesuffix}
 
 When and where converted (i.e. when asciidoctor was run, to generate this file):
 
-* localdocdatetime:  {localdocdatetime}
+* localdatetime:  {localdatetime}
 * outfile:  {outfile} - full path of the output file
 * TBD: what system (PC, Linux system) was asciidoctor run on?
 
