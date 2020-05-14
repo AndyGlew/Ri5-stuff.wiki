@@ -1,12 +1,13 @@
+# SUMMARY: Fixed Block Size Prefetches and CMOs
+
 [[STATUS: almost done?]] - not really. This refers to the technical concepts, but NOT to this wiki page. Which as of 2020-01-23_Thursday_17h01 is just random clippings from two pages where meeting notes were taken, that have not yet been organized.
 
 WIP: converting to actual proposal asciidoc: [[draft Fixed Block Size Prefetches and CMOs]]
 
-# SUMMARY: Fixed Block Size Prefetches and CMOs
 
 ## Fixed Block Size Prefetches
 
-Proposed name: PREFETCH.64B.R 
+Proposed name: PREFETCH.64B.R
 * encoding: ORI with RD=R0, i.e. M[rs1+offset12]
 * affects cache line containing virtual address M[rs1+offset12]
 * see [[Mnemonics and Names]] for a discussion of proposed mnemonics and names
@@ -19,20 +20,20 @@ Proposed name: PREFETCH.64B.W [^mnemonics]
 ## Fixed Block Size Clean and Flush CMOs
 
 Proposed name: CMO.64B.CLEAN.toL2
-* more descriptive name: D1-Clean-to-L2 64B 
+* more descriptive name: D1-Clean-to-L2 64B
 * OR format with RD=R0, RS2=R0
 * affects cache line containing virtual address M[rs1]
-* "clean" 
-  * write dirty back, 
-  * keep clean copy of all lines in cache, both originally dirty and clean 
+* "clean"
+  * write dirty back,
+  * keep clean copy of all lines in cache, both originally dirty and clean
 * see [[Mnemonics and Names]] for a discussion of proposed mnemonics and names
 
 Proposed name: CMO.64B.FLUSH.toL2
 * more descriptive name: D1-Flush-to-L2 64B
 * AND format with RD=R0, RS2=R0
 * affects cache line containing virtual address M[rs1]
-* "flush" 
-  * write dirty back, 
+* "flush"
+  * write dirty back,
   * invalidate all lines in cache, both originally dirty and clean
 * see [[Mnemonics and Names]] for a discussion of proposed mnemonics and names
 
@@ -40,7 +41,7 @@ Proposed name: CMO.64B.FLUSH.toL2
 The more descriptive names "D1-Clean-to-L2" and "D1-Flush-to-L2" are more descriptive of the implementation & intent on a typical system at the time this is being written. The proposed names such as CMO.64B.FLUSH.toL2 are more generic, and may apply when the cache hierarchy is different. (Obviously "toL2" is microarchitecture specific, and should be replaced by something like "SHARED-LEVEL".) See [[Mnemonics and Names]] for a discussion of proposed mnemonics and names.
 
 
-The intent is that dirty data be flushed to some cache level common or shared between all or most processors of interest. E.g. if all processors share the L2, flush their L1s to the L2. If all processors share and L3, then flush their L1s and L2s to the L3. And so on. Obviously, exactly what level flushes done to depends on the cache hierarchy and platform. 
+The intent is that dirty data be flushed to some cache level common or shared between all or most processors of interest. E.g. if all processors share the L2, flush their L1s to the L2. If all processors share and L3, then flush their L1s and L2s to the L3. And so on. Obviously, exactly what level flushes done to depends on the cache hierarchy and platform.
 
 (More precise control is found in the variable address range CMOs. We do not want to spend all of the increasingly scarce instruction encodings to encode all hypothetically desirable prefetches and CMOs in the instruction format that touches Mem[reg+imm12]. Some other instructions use register operands to allow more prefetch and CMO types.)
 
@@ -67,7 +68,7 @@ The fixed minimum block size is an indication that the user does not need to pla
 ## The usual details
 
 * Page Fault: NOT taken for PREFETCH
-  * The intent is that loops may access data right up to a page boundary beyond which they are not allowed, and may contain prefetches that are an arbitrary stride past the current ordinary memory access. Therefore, such address range prefetches should be ignored. 
+  * The intent is that loops may access data right up to a page boundary beyond which they are not allowed, and may contain prefetches that are an arbitrary stride past the current ordinary memory access. Therefore, such address range prefetches should be ignored.
     * => Not useful for initiating virtual memory swaps from disk, copy-on-write, and prefetches in some "Two Level Memory" systems, e.g. with NVRAM, etc., which may involve OS page table management in a deferred manner. (TBD: link to paper (CW))
 
 * Page Fault: NOT taken for CMO.CLEAN/FLUSH
@@ -87,7 +88,7 @@ Note that page table protections are sometimes used as part of a debugging strat
 * ECC and other machine check exceptions: taken?
   * In the interest of finding bugs earlier.
   * Although this is somewhat incompatible with allowing these prefetches and CMOs to become NOPs
- 
+
 ## Options, Options, All around! - JUST SAY NO
 
 Above we have mentioned three arbitrary decisions:
@@ -106,4 +107,3 @@ At this time we do NOT suggest making global CSR bits for these policies.  I.e.,
 Other block sizes, "non-temporal hints", etc., fetch into L2 but not L1, etc. But 4 is a good start, assuming that the encodings are scarce.
 
 CMO clean/flushes with full addressing mode. Nice to have, but consumes opcode space.
-
