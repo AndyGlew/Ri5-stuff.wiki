@@ -30,11 +30,11 @@ include::draft-Fixed-Block-Size-Prefetches-and-CMOs.asciidoc[]
 
 == Variable Address Range CMOs
 
-:leveloffset: +2
+:leveloffset: +1
 
 include::draft-Variable-Address-Range-CMOs.asciidoc[]
 
-:leveloffset: -2
+:leveloffset: -1
 
 == Microarchitecture Structure Range CMOs
 
