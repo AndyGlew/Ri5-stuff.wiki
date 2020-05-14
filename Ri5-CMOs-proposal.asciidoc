@@ -3,7 +3,7 @@ Andy Glew <andy.glew@sifive.com>
 v0.0, 2020-05-06: Setting up techpubs stuff - no content yet
 :toc:
 
-*Top level last modified*: {docdatetime} - top level (TBD: included subdocuments). See <<Techpubs_information>> section below for more details.
+*Top level last modified*: {docdatetime} - top level (TBD: included subdocuments). See <<_techpubs_information>> section below for more details.
 
 == About this document
 
