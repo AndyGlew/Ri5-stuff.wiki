@@ -1,13 +1,22 @@
-= TOP RANKED PROPOSAL
-:doctype: book
 
-This is my, Andy Glew's, preferred proposal as of Monday, January 27, 2020-01-27. I prefer it, because it is both the most abstract animals flexible. However, I expect resistance, so have fallback proposals.
+// = Microarchitecture Structure Range CMOs
 
-= CMO.UR - microarchitecture range CMO
+Some situations require cache management operations that are NOT associated with a single address or an address range.
 
-Some use cases require or prefer CMOs that apply to a set of memory addresses, typically a contiguous range.
+E.g. if an entire cache needs to be invalidated, it is inefficient to iterate over every possible address that might be in the cache.
 
-= Microarchitecture Structure Range CMOs
+Some traditional RISC ISAs instructions that invalidate by (set,way).
+Problems with this include:
+exposing microarchitecture details to code that might otherwise be portable,
+inability to take advantage of hardware optimizations like bulk invalidates and state machines,
+etc.
+
+This proposal defines instructions in such a way that allows <<_possible_implementations_ranging_from_cache_line_at_a_time_to_full_address_range>>,
+with a loop such as that below:
+
+include::microarchitecture-range-loop.asciidoc[]
+
+== SUMMARY: Microarchitecture Structure Range CMOs
 
 Proposed name: CMO.UR.<cmo-specifier>
 
@@ -27,7 +36,7 @@ Assembly Syntax:
 
 But, since register numbers in RD and RS1 are required to be the same, and RS2 is required X0, assemblers are encouraged to provide the single register operand version
 
-* CMO.VAR.<cmo-specifier> rd_and_rs1
+* CMO.UR.<cmo-specifier> rd_and_rs1
 
 Operands:
 
@@ -35,7 +44,7 @@ Operands:
  ** memory address range:
   *** RS1 (RD/RS1) contains `start_entry`, the [[microarchitecture entry number]] for the specified cache at which the CMO will start
    **** RS1 = zero is the first entry
- ** type of operation
+ ** type of operation and caches to which it is applied
   *** .[[<cmo-specifier>]]: i.e. specified by the encoding of the particular CMO.UR instruction
 * Output
  ** RD (RSD/RS1) contains `stop_entry`, the microarchitecture entry number at which the CMO operation stopped
@@ -43,10 +52,9 @@ Operands:
    **** IF RD=-1 (all 1s unsigned, ~0) the operation completed successfully
    **** Other negative values of RD are reserved
 
-The name "CMO.UR.<cmo-specifier> is just a placeholder. See [[Mnemonics and Names]] for a discussion of proposed mnemonics and names, including possibilities such as "COP (Cache Op)".
 
 This instruction family is [[restartable after partial completion]]. E.g. on and exception such as a [[machine check error]] or a debug address breakpoint the output register RD is to the microarchitecture entry number where the exception was incurred.
-Since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.VAR instruction will pick up execution where it left off.
+Since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.UR instruction will pick up execution where it left off.
 
 Similarly, implementations may only process part of the range specified by microarchitecture entry numbers [0,num_entries),
 e.g. only the 1st cache line, setting RD/RS1 to an address _within_ the next cache line.
@@ -61,65 +69,62 @@ and other operations, as well as the caches involved. See [[CMO (Cache Managemen
 
 In assembly code certain CMO specifiers will be hardlined, and others may be indicated by the group number:
 
-* CMO.VAR.CLEAN
-* CMO.VAR.FLUSH
-* CMO.VAR.0
-* CMO.VAR.1
+* CMO.UR.CLEAN
+* CMO.UR.FLUSH
+* CMO.UR.0
+* CMO.UR.1
 
 [discrete]
 ==== Loops to support cacheline at a time implementations
 
-The CMO.VAR instruction is intended to be used in a software loop such as that below
+include::microarchitecture-range-loop.asciidoc[]
 
-In pseudocode:
+== DETAILS
 
-----
-// Possibly set up CMO type in CSR(s) specified by CMO.UR.<> instruction
-x11 := x0
-LOOP
-   CMO.UR.<> x11,x11
-UNTIL X11 < 0
-----
+=== Microarchitecture Entry Range - countdown
 
-In assembly code:
-
-----
-    MOV x11,x0
-L:  CMO.UR.<> x11,x11
-    BGEZ x11,L
-----
-
-== In Detail
-
-=== Microarchitecture Entry Range
-
-When used in a loop such as `X11:=0; LOOP CMO.UR X1; UNTIL X11 < 0`
+When used in a loop such as `X11:= ~0; LOOP CMO.UR X1; UNTIL X11 < 0`
 the cache management operation is applied to a range of microarchitecture entry numbers
 for the cache specified by the .+++<cmo-type>+++field of the CMO.UR instruction.+++</cmo-type>+++
 
-Such microarchitecture entry ranges are defined to start at entry zero
-and extended to some maximum entry number.
-The maximum entry number is not needed by this instruction, although it may be possible to obtain from some [[system description]] mechanism such as [[CPUID]].
+For the purposes of this instruction,
+a cache has entries numbered from 0
+extending to some maximum entry number.
+
+The CMO.UR instructions avoid the need for the user to know or discover the number of lines in the cache,
+by starting the iteration at the possible number (all set bits, i.e. -1 or ~0)
+and modifying the index until <0.
+The implementation is therefore required to "skip" index numbers that are not valid.
 
 Typical cache entries have have (set,way) coordinates. +
 The microarchitecture entry number may be a simple transformation such as
 `e = set*nways+way`
 or `e = way*nsets+set`,
-and the iteration may simply increment by one for every cache line affected until the maximum number of entries  is reached.
+and the iteration may simply decrement by one for every cache line affected until the maximum number of entries  is reached.
 
-When the maximum number of entries is reached the CMO.UR instruction sets RD=-1 (all 1s unsigned).
-i.e. the instruction is required to skip from the maximum microarchitecture entry number to -1.
+Pseudocode for a simple CMO.UR instruction implementation might look like:
 
-(Other negative final values of RD are reserved for possible error indications. However, at this moment all errors are expected to cause traps.)
+   CMO.UR rd,rs1  // where register numbers rd and rs1 are required to be the same
+        index := rs1 & (CACHE_ENTRIES - 1)
+	perform CMO for cache entry #index
+	index := index-1
 
-An implementation may simply increment by want every cache line affected until the maximum number of entries is reached, and then terminate with -1.
-However, implementations perform different arbitrary mappings, and may perform nonmonotonic iterations of the microarchitecture entry number, so long as the sequence `+i1=successor(0), i2=successor(i1), ...+`
-eventually enumerates all valid entry numbers in the specified cache,
-and is strictly positive, i.e. nonzero.
-This sequence is not guaranteed monotonic. (Such a "twisted" sequence might be used to hide microarchitecture details and mitigate information leaks.)
-This sequence may contain numbers that do not map to actual cache lines, so long as those invalid mappings do not cause exceptions. (E.g. [[Way Locking and CMO.UR]] or [[Multiple Caches and CMO.UR]].) Such implementations should not, however, "waste too much time" on invalid entries.
+Other recurrences for the index are possible.
+All that is required is that the sequence begin with -1 and terminate with -1, with all intermediate values positive and no repetitions,
+so that the reference CMO.UR loop loop is guaranteed to make forward progress and eventually terminate, after visiting all of the entries in the cache,
+It is not required that the index be monotonically decreasing.
 
-TBD: tighten specification to discourage "out of thin air"
+Indeed "twisting" the index sequence might be used to hide microarchitecture details and mitigate information leaks.
+(The twisting might even be PC dependent.)
+
+The sequence of indexes may contain values that do not map to actual cache lines, so long as those invalid mappings do not cause exceptions.
+(E.g. [[Way Locking and CMO.UR]] or [[Multiple Caches and CMO.UR]].)
+Such implementations should not, however, "waste too much time" on invalid entries.
+
+Users should not assume or rely on a simple mapping of CMO.UR indexes to (set,way).
+E.g. users should not assume that they can invalidatean entire of a 4-way set associative cache by stepping the index by -4
+in a non-standard loop structure.
+
 
 === [[Advisory vs Mandatory CMOs]]
 
@@ -136,20 +141,20 @@ POR: it is permitted for any non-value changing operations to apply beyond the r
 NOTE: there is much disagreement with respect to terminology, whether
 operations that directly affect values (such as [[DISCARD cache
 line]]) are to be considered CMOs at all, or whether they might be
-specified by the CMO instructions such as CMO.VAR. For the purposes of
+specified by the CMO instructions such as CMO.UR. For the purposes of
 this discussion we will assume that they could be specified by these
 instructions.
 
-=== Possible implementations ranging from cache line at a time to cache
+=== Possible implementations ranging from cache line at a time to whole cache
 
 The CMO.UR instruction family permits implementations that include
 
 . operating a cache line at a time
 . trapping and emulating (e.g. in M-mode)
-3 HW state machines that can operate on the full range
+. HW state machines that can operate on the full range
  ** albeit stopping at the first page fault or exception.
 
-First: Cache line at a time implementations are typical of many other ISAs, RISC and otherwise.
+First: Cache line at a time implementations using (set,way) are typical of many other ISAs, RISC and otherwise.
 
 Second: On some implementations the actual cache management interface is
 non-standard, e.g. containing sequences of CSRs or MMIO accesses to control
@@ -162,12 +167,12 @@ Third: While hardware state machines have some advantages, it is not
 acceptable to block interrupts for a long time while cache flushes are
 applied to every cache line in address range. Furthermore, address range CMOs
 may be subject to address related exceptions such as page-faults and debug breakpoints.
-The definition of this instruction permits range implementations that are [[restartable after partial completion]].
+The definition of this instruction permits state machine implementations that are [[restartable after partial completion]].
 
 ==== [[Source/dest]] to support [[exception transparency]]
 
 This instruction family is [[restartable after partial completion]]. E.g. on an exception such as a page fault or debug address breakpoint the output register RD is set to the data address of the exception,
-and since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.VAR instruction will pick up execution where it left off.
+and since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.UR instruction will pick up execution where it left off.
 
 RATIONALE: This proposal has chosen to implement [[source/dest]] by requiring separate register fields RD and RS1 to contain the same value. An alternative was to make register field RD both an input and an output, allowing RS1 and RS2 to be used for other inputs. Separate RD=RS1 source/dest is more natural for a RISC instruction decoder, and detecting RD=RS1 has already been performed for other RISC-V instructions, e.g. in the V extension. However separate RD=RS1 "wastes" instruction encodings by making RD!=RS1 illegal,, and leaves no register free for any 3rd operand such as the CMO type, hence requiring .<cmo-specifier> in the instruction encoding.
 
@@ -181,13 +186,13 @@ The software loop around the CMO range instructions is required only to support 
 If this proposal only wanted to support hardware state machines or trap and emulate, the software loop would not be needed.
 
 Although some CMOs may be optional or advisory, that refers to their effect upon memory or cache.
-The range oriented CMOs like CMO.VAR cannot simply be made into NOPs, because the loops above would never terminate.
+The range oriented CMOs like CMO.UR cannot simply be made into NOPs, because the loops above would never terminate.
 The cache management operation may be dropped or ignored,
 But RD must be set in such a way that the sequence beginning with zeros will eventually touch all cache lines necessary and terminate with -1. (TBD: link the text above.)
 
 === Exceptions
 
-* Illegal Instruction Exceptions: taken, if the CMO.VAR.<cmo-specifier> is not supported.
+* Illegal Instruction Exceptions: taken, if the CMO.UR.<cmo-specifier> is not supported.
 * Permission Exception: for CMO not permitted
  ** Certain CMO (Cache Management Operations) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege lebels such as S-mode or U-mode.
  ** TBD: exactly how this is reported. Probably like a read/write permission exception. Possibly requiring a new exception because identifier
@@ -242,7 +247,7 @@ in order to prevent any problems that might arise
 ==== [[Permissions by CMO type]]
 
 See section [[Permissions by CMO type]]
-which applies to both address range CMO.VAR.<cmo-specifier> and microarchitecture entry range CMO.UR.<cmo-specifier>
+which applies to both address range CMO.UR.<cmo-specifier> and microarchitecture entry range CMO.UR.<cmo-specifier>
 CMOs, as well as to [[Fixed Block Size CMOs]].
 
 === Multiple Caches and CMO.UR
@@ -428,4 +433,4 @@ Negative values for CMO.UR's output register RD are reserved to indicate possibl
 
 Rationale: it is probably best for CMO.UR to use normal [[RISC-V hardware error reporting]] mechanisms, such as immediate and/or deferred machine check exceptions, and/or recording error status in CSRs.  However, it is possible that some CMOs may be used in situations where normal error reporting is either not available or is inconvenient. It is straightforward to reserve negative values to indicate possible errors when the instruction is created. It would not be possible to retroactively change the definition of the CMO.UR instruction to do such error reporting if there were no such reserved values.
 
-NOTE: unfortunately, such error reporting can not be performed for the memory address range based CMOs, CMO.FR, since there RD return value can assume all permissible values as it is an excellent address.
+NOTE: unfortunately, such error reporting can not be performed for the memory address range based CMOs, CMO.UR, since there RD return value can assume all permissible values as it is an excellent address.
