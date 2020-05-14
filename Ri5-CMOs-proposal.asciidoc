@@ -13,7 +13,7 @@ This document is a proposal for cache management operations for RISC-V.
 
 :!sectnums:
 == .
-// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
+// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appendixes
 
 :sectnums: 9
 
