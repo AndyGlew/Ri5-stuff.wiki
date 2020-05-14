@@ -38,12 +38,11 @@ include::draft-Variable-Address-Range-CMOs.asciidoc[]
 
 == Microarchitecture Structure Range CMOs
 
-:leveloffset: +2
+:leveloffset: +1
 
 include::draft-Microarchitecture-Structure-Range-CMOs.asciidoc[]
 
-:leveloffset: -2
-
+:leveloffset: -1
 
 == Privilege for CMOs
 
