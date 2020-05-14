@@ -1,4 +1,17 @@
 # Makefile for Ri5-CMOs-proposal
+# in Ri5-stuff.wiki
+# https://github.com/AndyGlew/Ri5-stuff/wiki
+
+# this Makefile is now obsolete
+# and should be deleted.
+# It's functionality has been moved to
+# https://github.com/AndyGlew/Ri5-stuff/Makefile
+# where
+# https://github.com/AndyGlew/Ri5-stuff
+# gets https://github.com/AndyGlew/Ri5-stuff/wiki
+# as a submodule.
+
+
 
 # As of Wednesday, May 6, 2020-05-06
 # The main purpose is to run  a command to expand the AsciiDoc include  directives
