@@ -12,7 +12,7 @@ v0.1: Fixed Block Prefetches + CMOs, + Privilege for CMOs...
 This document is a proposal for cache management operations for RISC-V.
 
 :!sectnums:
-====== .
+== .
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
 
 :sectnums: 9
@@ -28,6 +28,21 @@ include::draft-Fixed-Block-Size-Prefetches-and-CMOs.asciidoc[]
 
 :leveloffset: -2
 
+== Variable Address Range CMOs
+
+:leveloffset: +2
+
+include::draft-Variable-Address-Range-CMOs.asciidoc[]
+
+:leveloffset: -2
+
+== Microarchitecture Structure Range CMOs
+
+:leveloffset: +2
+
+include::draft-Microarchitecture-Structure-Range-CMOs.asciidoc[]
+
+:leveloffset: -2
 
 
 == Privilege for CMOs
@@ -40,55 +55,7 @@ include::draft-Privilege-for-CMOs.asciidoc[]
 
 
 :!sectnums:
-===== .
+== .
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
 
-
-[appendix]
-= Techpubs Information
-
-Note: paths local to system document generated on are mostly meaningless to others,
-but have already been helpful finding source for orphaned PDF and HTML.
-
-This source document: {docname}{docfilesuffix}
-
-* docdatetime:  {docdatetime} - last modified date and time
-* docfile:  {docfile} - full path
-
-When and where converted (i.e. when asciidoctor was run, to generate this file):
-
-* localdatetime:  {localdatetime}
-* outfile:  {outfile} - full path of the output file
-* TBD: what system (PC, Linux system) was asciidoctor run on?
-
-Revisions - manually maintained, frequently obsolete:
-
-* revdate: {revdate}
-* revnumber: {revnumber}
-* revremark: {revremark}
-
-More techpubs information, including history thrashing as to how and where to build and store, on wiki page
-link:techpubs[]
-link:file:techpubs.asciidoc[]
-(TBD: fix so that works both checked out as file: klinks and on GitHub wiki).
-
-Generated files:
-
-* TBD: need to create conditional links that direct to different places based on viewing environment
-  ** until then ...
-* local where built:
-  ** won't work from web
-  ** link:file:{docname}.html[]
-  ** link:file:{docname}.pdf[]
-* GitHub:
-   ** note: inconsistent unless viewed on web
-   ** https://github.com/AndyGlew/Ri5-stuff/
-     *** HTML: https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html
-         **** displays raw, does not render
-     *** PDF: https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.pdf
-        **** displays - in GitHub's ugly way
-   ** https://github.com/AndyGlew/Ri5-stuff/wiki
-     *** PDF: https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal.pdf
-        **** downloads, does not display
-     *** HTML: https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal.html
-        **** displays raw, not HTML
+include::techpubs-info.asciidoc[]
