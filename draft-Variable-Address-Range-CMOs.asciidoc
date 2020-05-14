@@ -1,5 +1,4 @@
-:doctype: book
-
+// Variable Address Range CMOs
 
 Traditional CMOs are performed a cache line at a time, in a loop.
 This exposes the cache line size,
