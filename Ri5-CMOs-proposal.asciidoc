@@ -1,11 +1,11 @@
 = Ri5 CMOs proposal: Cache Management Operations
 Andy Glew <andy.glew@sifive.com>
-v0.1: Fixed Block Prefetches + CMOs, + Privilege for CMOs...
+v0.3: Fixed Block Prefetches + CMOs, + Privilege for CMOs, + CMO.VAR and CMO.UR
 :toc: macro
 :toclevels: 9
 
-
-*Top level last modified*: {docdatetime} - top level (TBD: included subdocuments). See <<_techpubs_information>> section below for more details.
+{localdatetime} - When this draft was generated. Not necessarily modified.
+See <<_techpubs_information>> section below for more details.
 
 == About this document
 
