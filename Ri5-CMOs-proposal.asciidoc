@@ -57,3 +57,24 @@ More techpubs information, including history thrashing as to how and where to bu
 link:techpubs[]
 link:file:techpubs.asciidoc[]
 (TBD: fix so that works both checked out as file: klinks and on GitHub wiki).
+
+Generated files:
+
+* TBD: need to create conditional links that direct to different places based on viewing environment
+  ** until then ...
+* local where built:
+  ** won't work from web
+  ** link:file:{docname}.html[]
+  ** link:file:{docname}.pdf[]
+* GitHub:
+   ** note: inconsistent unless viewed on web
+   ** https://github.com/AndyGlew/Ri5-stuff/
+     *** HTML: https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html
+         **** displays raw, does not render
+     *** PDF: https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.pdf
+        **** displays - in GitHub's ugly way
+   ** https://github.com/AndyGlew/Ri5-stuff/wiki
+     *** PDF: https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal.pdf
+        **** downloads, does not display
+     *** HTML: https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal.html
+        **** displays raw, not HTML
