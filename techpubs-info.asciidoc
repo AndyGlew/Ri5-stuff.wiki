@@ -3,7 +3,7 @@
 == Techpubs Information
 
 Note: paths local to system document generated on are mostly meaningless to others,
-but have already been helpful finding source for orphaned PDF and HTML.
+but have already been helpful finding source for orphaned PDF arafnd HTML.
 
 This source document: {docname}{docfilesuffix}
 
