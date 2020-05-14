@@ -1,7 +1,9 @@
 = Ri5 CMOs proposal: Cache Management Operations
 Andy Glew <andy.glew@sifive.com>
-v0.0, 2020-05-06: Setting up techpubs stuff - no content yet
-:toc:
+v0.1: Fixed Block Prefetches + CMOs, + Privilege for CMOs...
+:toc: macro
+:toclevels: 9
+
 
 *Top level last modified*: {docdatetime} - top level (TBD: included subdocuments). See <<_techpubs_information>> section below for more details.
 
@@ -9,7 +11,10 @@ v0.0, 2020-05-06: Setting up techpubs stuff - no content yet
 
 This document is a proposal for cache management operations for RISC-V.
 
-:sectnums:
+:sectnums: 9
+
+toc::[]
+
 
 == Fixed Block Size Prefetches and CMOs
 
