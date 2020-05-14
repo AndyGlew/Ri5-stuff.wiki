@@ -11,6 +11,10 @@ v0.1: Fixed Block Prefetches + CMOs, + Privilege for CMOs...
 
 This document is a proposal for cache management operations for RISC-V.
 
+:!sectnums:
+====== .
+// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
+
 :sectnums: 9
 
 toc::[]
@@ -35,8 +39,13 @@ include::draft-Privilege-for-CMOs.asciidoc[]
 :leveloffset: -2
 
 
+:!sectnums:
+===== .
+// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
+
+
 [appendix]
-== Techpubs Information
+= Techpubs Information
 
 Note: paths local to system document generated on are mostly meaningless to others,
 but have already been helpful finding source for orphaned PDF and HTML.
