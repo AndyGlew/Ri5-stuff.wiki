@@ -27,7 +27,7 @@ Why?:
 * Originally in wiki https://github.com/AndyGlew/Ri5-stuff/wiki/CMOs-proposal
 * Moved to repo
   * repo: https://github.com/AndyGlew/Ri5-CMOs-proposal/blob/master/Ri5-CMOs-proposal
-  * documernt: https://github.com/AndyGlew/Ri5-CMOs-proposal/blob/master/Ri5-CMOs-proposal.adoc
+  * document: https://github.com/AndyGlew/Ri5-CMOs-proposal/blob/master/Ri5-CMOs-proposal.adoc
 
 Why?
 
