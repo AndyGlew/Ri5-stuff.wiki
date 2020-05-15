@@ -1,5 +1,5 @@
 
-The CMO.UR instruction is intended to be used in a software loop such as that below
+// The CMO.UR instruction is intended to be used in a software loop such as that below:
 
 In pseudocode:
 
