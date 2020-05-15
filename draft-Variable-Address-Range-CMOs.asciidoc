@@ -10,24 +10,7 @@ Furthermore, address ranges permit optimizations that perform better on some imp
 This proposal defines the instruction in such a way that allows <<_possible_implementations_ranging_from_cache_line_at_a_time_to_full_address_range>>,
 with a loop such as that below
 
-In pseudocode:
-
-----
-x11 := lwb
-x12 := upb (= lwb + size_in_bytes)
-LOOP
-   CMO.VAX.<> x11,x11,x12
-UNTIL x1 ==x12
-----
-
-In assembly code:
-
-----
-    x11 := lwb
-    x12 := upb
-L:  CMO.VAX.<> x11,x11,x12
-    bne x11,x12,L
-----
+include::variable-address-range-loop.asciidoc[]
 
 ////
 CMOs are just one type of instruction that might wish to apply to a
@@ -71,7 +54,7 @@ Operands:
  ** memory address range:
   *** RS1 (RD/RS1) contains `lwb`, the lower bound, the address at which the CMO will start
   *** RS2 contains `upb`, the upper bound of the range
- ** type of operation
+ ** type of operation and caches involved
   *** .[[<cmo-specifier>]]: i.e. specified by the encoding of the particular CMO.VAR instruction
 * Output
  ** RD (RSD/RS1) contains `stop_address`, the memory address at which the CMO operation stopped
@@ -101,12 +84,14 @@ Software using this instruction is required to wrap it in a loop to process the 
 See <<_loop_to_support_cacheline_at_a_time_implementations>>.
 
 
-=== CMO type .<cmo-specifier>
+=== CMO Operation Type and Caches Involved - .<cmo-specifier>
 
 The .<cmo-specifier> is derived from the instruction encoding.
-This proposal asks for a total of 256 .<cmo-specifiers>, two funct7 R-format encoding groups.
+This proposal asks for a total of 256, two funct7 R-format encoding groups.
 
-The .<cmo-specifier> derived from the instruction encoding specifies operations such as
+The .<cmo-specifier> specifies both the caches involved in the CMO - more precisely, the parts of the cache hierarchy involved - as well as the actual cache management operation.
+
+The cache management operations specified include
 
 * CLEAN (write back dirty data, leaving clean data in cache)
 * FLUSH (writeback dirty data, leaving invalid data in cache)
@@ -194,26 +179,9 @@ RATIONALE: This proposal has chosen to implement [[source/dest]] by requiring se
 
 ==== Loop to support cacheline at a time implementations
 
-The CMO.VAR instruction is intended to be used in a software loop such as that below
+The CMO.VAR instruction is intended to be used in a software loop such as that below:
 
-In pseudocode:
-
-----
-x11 := lwb
-x12 := upb
-LOOP
-   CMO.VAX.<> x11,x11,x12
-UNTIL x1 ==x12
-----
-
-In assembly code:
-
-----
-    x11 := lwb
-    x12 := upb
-L:  CMO.VAX.<> x11,x11,x12
-    bne x11,x12,L
-----
+include::variable-address-range-loop.asciidoc[]
 
 Note that the closing comparison BNE is exact.
 The CMO.VR instruction is required to return the exact upper bound when it terminates
