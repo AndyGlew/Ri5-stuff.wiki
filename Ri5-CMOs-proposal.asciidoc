@@ -3,6 +3,8 @@ Andy Glew <andy.glew@sifive.com>
 v0.3: Fixed Block Prefetches + CMOs, + Privilege for CMOs, + CMO.VAR and CMO.UR
 :toc: macro
 :toclevels: 9
+:sectnumlevels: 9
+:sectnums: 9
 
 {localdatetime} - When this draft was generated. Not necessarily modified.
 See <<_techpubs_information>> section below for more details.
@@ -11,15 +13,46 @@ See <<_techpubs_information>> section below for more details.
 
 This document is a proposal for cache management operations for RISC-V.
 
+// =========================================================
 :!sectnums:
 == .
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appendixes
+// =========================================================
 
-:sectnums: 9
 
 toc::[]
 
 
+// =========================================================
+
+:!sectnums:
+== CMO instruction formats and CMO operation types
+There are 3 formats of CMO instructions:
+* <<Fixed Block Size Prefetches and CMOs>>
+operating on 64B naturally aligned regiions of memory
+* <<Variable Address Range CMOs>>
+operating on arbitrary address ranges
+* <<Microarchitecture Structure Range CMOs>>
+supporting whole cache operations
+operating on "cache entry numbers" or "indexes"
+which generalize and abstract cache set + way
+
+
+There are _many_ types of CMO operations,
+which are formed by the combination of
+* which caches the operation applies to (and/or other parts of the memory system)
+* what operation is actually performed (e.g. invalidate, flush dirty data)
+
+// =========================================================
+:!sectnums:
+== .
+// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appendixes
+// =========================================================
+:!sectnums:
+== CMO instruction formats
+
+
+:sectnums:
 == Fixed Block Size Prefetches and CMOs
 
 :leveloffset: +2
@@ -44,6 +77,38 @@ include::draft-Microarchitecture-Structure-Range-CMOs.asciidoc[]
 
 :leveloffset: -1
 
+
+// =========================================================
+:!sectnums:
+== .
+// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
+// =========================================================
+
+:!sectnums:
+== CMO operation types
+
+TBD: list of CMO operation tuypes
+
+like CLEAN, FLUSH, DISCARD
+
+anstract cache levels
+
+and instruction encodings
+
+TBD: include spreadsheet of encodings?
+
+
+// =========================================================
+:!sectnums:
+== .
+// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
+// =========================================================
+
+:!sectnums:
+== Considerations common to CMO instruction formats
+
+
+:sectnums:
 == Privilege for CMOs
 
 :leveloffset: +2
