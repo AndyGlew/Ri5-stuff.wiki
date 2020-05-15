@@ -1,4 +1,4 @@
-There are more types of CMOs 
+There are more types of CMOs
 * than are represented in computer architecture textbooks
 * than can be fit into small number of instruction encodings.
 
@@ -31,13 +31,13 @@ I propose that OS or platform specific software abstract things as follows:
 = <extended_cmo_type> in a register input
 
 Intead of
-* CMO.VR.<cmo_inst_type>.<virtual/physical> rd, rs1
+* CMO.VAR.<cmo_inst_type>.<virtual/physical> rd, rs1
   * rd=nbytes, rs1=hi_addr
 * CMO.FSZ.<fixed_size>.<cmo_type>.<virtual/physical> rs1
   * rs1=addr
 
-Use an additional register 
-* CMO.VR.<cmo_inst_type>.<virtual/physical> rd, rs1, rs2
+Use an additional register
+* CMO.VAR.<cmo_inst_type>.<virtual/physical> rd, rs1, rs2
   * rd=nbytes, rs1=hi_addr, rs2=<extended_cmo_type>
 * CMO.FSZ.<fixed_size>.<cmo_type>.<virtual/physical> rs1
   * rs1=addr, rs2=<extended_cmo_type>
@@ -60,10 +60,10 @@ But nevertheless I want to provide a reference example.
 
 Bits in an XLEN register value
 
-* 1-bit: 
-  * writeback dirty data 
+* 1-bit:
+  * writeback dirty data
   * invalidate dirty data without writing back - security sensitive!!!
-* 1-bit: 
+* 1-bit:
   * invalidate all lines scanned
   * leave clean lines
 * 1-bit: I: applies to all caches that can hold instrtuctions
@@ -72,7 +72,7 @@ Bits in an XLEN register value
 * 3-bits: cache depth
   * systems with L0..L4 caches are available nowadays - this allows up to 8 levels of hierarchy
   * cache numbering is system specific, e.g. the L1/L2 may be exclusive
-* 3-bits: virtual/physical guest/host ... 
+* 3-bits: virtual/physical guest/host ...
   * 000 = (guest) virtual
   * 001 = (guest) physical
   * 010 = host virtual
@@ -87,7 +87,7 @@ Bits in an XLEN register value
 
 
 * pou = I & D
-* poc 
+* poc
 * pop = point of persistence (battery backed uop DRAM)
 * pop = point of persistence (NVRAM)
 
@@ -97,7 +97,3 @@ Bits in an XLEN register value
 It can be seen that this can quickly exceed 32-bits. And I am not trying very hard.
 
 Nevertheless, this format is NOT part of the architecture.  Just a suggestion.
-
-
-
-

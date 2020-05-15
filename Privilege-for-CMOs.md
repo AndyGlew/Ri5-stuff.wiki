@@ -6,7 +6,7 @@ forked from discussion [[Privilege-for-CMOs]]
 
 # PROPOSAL:
 
-Each CMO.VR.* and CMO.UR.* is mapped to a number 0..Ncmo-1, where Ncmo is the Number of CMO instruction  encodings. 
+Each CMO.VAR.* and CMO.UR.* is mapped to a number 0..Ncmo-1, where Ncmo is the Number of CMO instruction  encodings.
 
 (Note:  the encodings do not necessarily have a contiguous field that corresponds to  these values.)
 
@@ -23,14 +23,14 @@ The disabled behavior is as follows:
 CMO_Privilege.2[J] => CMO.#J
    * the  instruction does not actually perform any cache maintenance operation.
    * but it returns a value such that the [[canonical range CMO loop]] exits
-       * CMO.VR rd:next_addr, rs1=rd:start_addr, rs2:stop_addr 
+       * CMO.VAR rd:next_addr, rs1=rd:start_addr, rs2:stop_addr
           * sets RD to stop_addr
        * CMO.UR rd:next_entry, rs1:start_entry
           * sets RD to -1
 
 # RATIONALE:
 
-Requirement:  in some CPU implementations  all or some CMOs *must* be trapped to M-mode and emulated.  E.g. caches that  require MMIOs or CSR actions to flush,  which are not directly connected to 
+Requirement:  in some CPU implementations  all or some CMOs *must* be trapped to M-mode and emulated.  E.g. caches that  require MMIOs or CSR actions to flush,  which are not directly connected to
 
 Requirement:  in some platform configurations some CMOs may *optionally* be trapped to M-mode and emulated. E.g. [[CMOs involving idiosyncratic external caches and devices]],  devices that use MMIOs or CSRs  to perform CMOs,  and which are not (yet?)  directly connected to whatever
 
@@ -42,10 +42,10 @@ Requirement: many CMOs  should be permitted to user code, e.g. flush dirty data,
 
 Requirement: some CMOs should *not*  be permitted to user code. E.g. discard or forget  dirty data without writing it back. This is  a security vulnerability in most situations. (But not all -  although the situations in which it is not a security vulnerability are quite rare, e.g. certain varieties of supercomputers, although possibly also privileged software,  parts of the OS, running in user mode.)
 
-Requirement:  some CMOs may usefully be disabled.  
-* Typically performance related CMOs, such as flushing to a shared cache level, or prefetching using the range CMOs Software is notorious for thinking that it knows the best thing to do, 
+Requirement:  some CMOs may usefully be disabled.
+* Typically performance related CMOs, such as flushing to a shared cache level, or prefetching using the range CMOs Software is notorious for thinking that it knows the best thing to do,
 * Also  possibly software based on assumptions  that do not apply to the current system
-   *  e.g. system software may be written so that it can work with incoherent MMIO 
+   *  e.g. system software may be written so that it can work with incoherent MMIO
       but may be running on a system that has coherent MMIO
    *  e.g.  persistence software written so that it can work with limited nonvolatile storage
        running on a system where all memory is nonvolatile
@@ -58,16 +58,16 @@ Requirement: Sometimes there needs to be a mapping between  the CMO that a user 
      *  however,  if the hardware cache consistency domain does NOT permit cache-to-cache migration, then
          *  if the system software  performs thread or process migration between CPUs that do not share caches
              * without cache flushes => THEN  this SW dirty domain must be flushed
-             *  but if the system software performs cache flushes  on thread migration, 
+             *  but if the system software performs cache flushes  on thread migration,
                 => THEN only the local processor cache need be flushed.
          *  if the system software does not perform thread or process migration,  t
-            hen only the local processor cache be flushed.  
+            hen only the local processor cache be flushed.
             Other processor caches in the HW clean consistency domain do not need to be flushed.
 
      Optionally trapping  such CMOs allows the system or runtime software to choose the most appropriate  hardware CMO for the users' need.
 
-WHINING:  
-* I had  originally planned to define CSR operands for the CMO instructions,  both to  provide the privilege modulation (trapping, disabling)  and mapping functionalitiess of the requirements listed above.   
+WHINING:
+* I had  originally planned to define CSR operands for the CMO instructions,  both to  provide the privilege modulation (trapping, disabling)  and mapping functionalitiess of the requirements listed above.
 *  key reviewers reject this possibility, and/or suggest providing it only later if the need is proven
 *  however,  thesse key reviiewers CANNOT  deny the requirements of enabling or disabling CMOs listed above
 *  therefore, providing this compact privilege mechanism.

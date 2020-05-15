@@ -1,8 +1,12 @@
-The [[parent page||Non-Address-Based-CMOs-for-Abstraction-and-Efficiency]] 
+// TBD: BUG: the filename with a colon in it seems to cause some tools problem, like emacs tags-queruy-replace
+// next-file: Opening input file: No such file or directory, /cygdrive/c/Users/glew/Documents/GitHub/Ri5-stuff/Ri5-stuff.wiki/ISSUE!-process-migration-argues-for-whole-cache-invalidation-operations-and-against-the-partial-progress-loop-construct.md
+// TBD: rename
+
+The [[parent page||Non-Address-Based-CMOs-for-Abstraction-and-Efficiency]]
 from which this issue was created
 said:
 
-> A thread might migrate from one CPU to another while the CMO loop construct is in progress. If this is done it is the responsibility of the system performing the migration to ensure that the desired semantics are obtained. For example, the code that is being migrated might be restricted to only apply to cache levels common to all processors migrated across. Or similarly the runtime performing the migration might be required to ensure that all necessary caches are consistent. 
+> A thread might migrate from one CPU to another while the CMO loop construct is in progress. If this is done it is the responsibility of the system performing the migration to ensure that the desired semantics are obtained. For example, the code that is being migrated might be restricted to only apply to cache levels common to all processors migrated across. Or similarly the runtime performing the migration might be required to ensure that all necessary caches are consistent.
 
 Referring to the [[CMO.UR loop construct]]:
 
@@ -15,7 +19,7 @@ Referring to the [[CMO.UR loop construct]]:
 
 The definition of the CMO.UR instruction in the parent page, with RD as a source/destination register holding the CMO UR index, allows the CMO.UR instruction to be interruptible and restartable. Interruptability and restartability does not depend on the loop construct above.
 
-What the loop construct gives us is that it permits non-state machine implementations.  E.g. CMO.UR might touch one and only one cache line on each invocation. 
+What the loop construct gives us is that it permits non-state machine implementations.  E.g. CMO.UR might touch one and only one cache line on each invocation.
 
 In many situations this CMO.UR loop construct will be executed by privileged code. Probably locked onto a single processor. Not subject to process migration. If this is the case, the loop construct causes no problems.
 
@@ -50,8 +54,4 @@ MORAL: the partial completion loop, a.k.a. the CMO.UR loop construct, can make t
 
 --
 
-Similar problems occur for variable address range based CMOs, CMO.VR.  And indeed, for loops wrapping around fixed block size CMO.FSZ.   However, the microarchitecture based invalidations of CMO.UR are inherently more subject to local interpretations than are the address based invalidations of CMO.VR and CMO.FSZ. 
-
-
-
-
+Similar problems occur for variable address range based CMOs, CMO.VAR.  And indeed, for loops wrapping around fixed block size CMO.FSZ.   However, the microarchitecture based invalidations of CMO.UR are inherently more subject to local interpretations than are the address based invalidations of CMO.VAR and CMO.FSZ.

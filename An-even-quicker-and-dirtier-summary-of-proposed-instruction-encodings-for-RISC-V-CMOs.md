@@ -1,6 +1,6 @@
 This is pretty much gelled, pretty much what I think Ri5 should do, pending getting agreement from all of the people involved (me, Krste, Andrew, Google folks, Gernot Heiser, various RISC-V foundation working groups...)
 
-Note that this does NOT describe the semantics. TBD elswhere.  This is only the instruction encodings requirements.  
+Note that this does NOT describe the semantics. TBD elswhere.  This is only the instruction encodings requirements.
 
 See
 * [[Fixed Block Size Prefetches and CMOs]] - using encodings noted below, for a much more limited set.
@@ -13,7 +13,7 @@ Conventional, immediate need:
 * Fixed Block Size Prefetches: 4 load-like rs1+imm encodings (I-format, no rd)
 * Fixed Block Size Pushouts: 8 store-like rs1+imm encodings (S-format, no rs2)
 * good enough for performance, special case SW coherence/persistence, but not good enough for security or general case SW coherence/persistence
-* AW: 
+* AW:
 
 Variable Range CMOs
 * at least 1 R-type encoding, 3 regs, srcdst ternary
@@ -45,8 +45,8 @@ POSSIBLE IMPLEMENTATIONS:
 * simple enough that it should be doable by all except the most time pressed of projects
 
 ## ==> LESS URGENT, NEEDED EVENTUALLY, DEFINITION READY EXCEPT FOR MINOR ARGUMENTS
-* MINIMUM: At least 1 R-type encoding, ternary srcdst  CMO.VR(rd,rs1,rs2)
-* IF SRCDST NOT ALLOWED:  12 non-ternary non-srcdst, with cmo type in instruction encoding/opcode/funct field, CMO.VR.<typeX4+12>(rd,rs1,rs2)
+* MINIMUM: At least 1 R-type encoding, ternary srcdst  CMO.VAR(rd,rs1,rs2)
+* IF SRCDST NOT ALLOWED:  12 non-ternary non-srcdst, with cmo type in instruction encoding/opcode/funct field, CMO.VAR.<typeX4+12>(rd,rs1,rs2)
 * OPTIONAL: plus more, especially if ternary srcdst rejected.
 
 USE CASES: special case SW coherence+persistence.
@@ -78,8 +78,8 @@ Prefetches Base Requirement, fixed block size PREFETCH.FSZ.<typeX4>(rs1,imm12), 
 * 	Prefetch-R 64B  <-- doable   <-- AW: ORI
 * 	Prefetch-W 64B  <-- doable   <-- AW: ANDI
 
- AW: wants to only implement one block size, 
- AW: not uarch dependent 
+ AW: wants to only implement one block size,
+ AW: not uarch dependent
  AW: not very many I-formats
 * 	Prefetch-R 256B
 * 	Prefetch-W 256B
@@ -89,14 +89,14 @@ Then there is a long tail - other block sizes, "non-temporal hints", etc., fetch
 ==> MINIMUM: Base: 4 load-like I-format prefetch instructions, fixed block size.
 
  AW: ? only use fewer imm bits
-     
+
 
 
  Push-outs Base requirements, fixed block size CMO.FSZ.<typeX8>(rs1,imm12'), S-format
 Push-outs Base requirements, fixed block size CMO.FSZ.<typeX8>(rs1), S-format
 * D1-to-L2
     * D1-Clean-to-L2 64B  <-- write dirty back, keep clean copy AND R-form, RS2 must be zero
-    * D1-Flush-to-L2 64B  <-- write dirty back, leave invalid for all lines, both originally dirty and clean OR R-form, 
+    * D1-Flush-to-L2 64B  <-- write dirty back, leave invalid for all lines, both originally dirty and clean OR R-form,
 
   * where I say "D1" to emphasize that this cleans/flushes the data L1$.  No effect on I$.
     * D1-Clean-to-L2 64B
@@ -113,11 +113,11 @@ Push-outs Base requirements, fixed block size CMO.FSZ.<typeX8>(rs1), S-format
 
 ===> MINIMUM: Base requirements:  8 store-like S-format pushouts/post-stores/block flushes
 
-Variable Address Range CMO.VR(rd,rs1,rs2)
-* MINIMUM: At least 1 R-type encoding, ternary srcdst  CMO.VR(rd,rs1,rs2)
-* IF SRCDST NOT ALLOWED: 
+Variable Address Range CMO.VAR(rd,rs1,rs2)
+* MINIMUM: At least 1 R-type encoding, ternary srcdst  CMO.VAR(rd,rs1,rs2)
+* IF SRCDST NOT ALLOWED:
   * 8 non-ternary non-srcdst, with cmo type in instruction encoding/opcode/funct field
-    *  CMO.VR.<typeX4+12>(rd,rs1,rs2)
+    *  CMO.VAR.<typeX4+12>(rd,rs1,rs2)
 * OPTIONAL: plus more, especially if ternary srcdst rejected.
 
 Cache scanning, non-address-range CMO.U(rd,rs1)
@@ -129,7 +129,7 @@ Cache scanning, non-address-range CMO.U(rd,rs1)
 
 # ---+ Even more detail
 
-Start off with fixed block size.  Prefetches. Let's call these fixed block size, in the loop prefetches 
+Start off with fixed block size.  Prefetches. Let's call these fixed block size, in the loop prefetches
 
 Reasons:
 
@@ -142,7 +142,7 @@ Reasons:
 
 Instruction format: this sort of prefetch should have a regular memory addressing mode, i.e. a prefetch=load. I.e. needs BaseReg+Imm12.  Reason: simple loop, compiler just wants to add delta to the offset. If not a regular addressing mode, more overhead.
 
-Note: if we add more addressing modes, like regBase+regIndex<<scale, then ideally prefetches will need that same 
+Note: if we add more addressing modes, like regBase+regIndex<<scale, then ideally prefetches will need that same
 
 ## ---++ Prefetch
 Prefetch looks like a load. EA = rs1+imm12.   I-type.
@@ -156,14 +156,14 @@ Prefetch does not need rd. 
   * Prefetch-W 64B
    * Prefetch-R 256B
    * Prefetch-W 256B
-	
+
 Then there is a long tail - other block sizes, "non-temporal hints", etc., fetch into L2 but not L1, etc. But 4 is a good start, assuming that the encodings are scarce.
 
 ==> Base: 4 load-like I-format prefetch instructions, fixed block size.
 
 ## ---++ Fixed Block Size Push-outs (CMO.FSZ)
-The next important operation is a fixed block size push-out. AW calls them post-stores. The equivalent of Intel CLFLUSH.  (I can go on and list other companies, Intel, ARM, POWER) 
-Again, best if has ordinary memory addressing mode.  EA=rs1+imm12. 
+The next important operation is a fixed block size push-out. AW calls them post-stores. The equivalent of Intel CLFLUSH.  (I can go on and list other companies, Intel, ARM, POWER)
+Again, best if has ordinary memory addressing mode.  EA=rs1+imm12.
 Reason: again, use in a loop that scans over array, pushing out data that is no longer needed.  (Ordinary addressing mode not as critical as for prefetches, but still good.)
 
 Probably best if it looks like a store, since implementation likely to be an operation pushed into store pipe, then flowing like an uncombined but not serializing store out past external caches.   E.g. if there are separate load and store pipes, probably wants to go on store pipe. (But you may not care)
@@ -184,21 +184,21 @@ Base requirements:
     * Flush-from-L2 256B
 ----------------------------
 Base requirements:  8 store-like S-format pushouts/post-stores/block flushes
-	
+
 But, as usual, many more flavors possible, including LRU-touch (make line(s) touched LRU rather than MRU, but leave data in cache, w/wo WB flush.
-	
+
 Bottom line: Fixed block
 * Base requirement
   * 4 load-like I-format prefetch instructions, fixed block size; no rd (rd=r0)
   * 8 store-like S-format pushouts/post-stores/block flushes; no rs2 needed; or use I-format if you don't care about simplified decoding
-			
-			
-## ---+ Variable address range CMOs (CMO.VR)
-			
+
+
+## ---+ Variable address range CMOs (CMO.VAR)
+
 OK, what about more general CMOs? Variable address ranges rather than fixed block.
 
 Most general:
-	CMO.VR rd, rs1, rs2
+	CMO.VAR rd, rs1, rs2
 There is definitely at least one 3 register form, R-type.
 * Q: no problem using an R-type for memory, right?
 
@@ -208,16 +208,16 @@ Disagreement about exactly what for each register.
     * rd = nbytes_to_be_copied, srcdst, value changed on each pass or if interrupted
     * rs1 = start_address
     * rs2 = cache_flush_type
-  * He wants 
-    * rd=nbytes_left, 
+  * He wants
+    * rd=nbytes_left,
     * rs1=nbytes_to_be_copied
     * rs2=start_address
 
 He and I pretty much agree on the tradeoffs; we disagree on the relative importance we ascribe to them:
-* My version (ternary, srcdst rd) 
+* My version (ternary, srcdst rd)
   * exactly same behavior on interrupts as normal, or when done a cache line at a time
   * only needs one R-type encoding (although can use more)
-* His version 
+* His version
   * needs multiple I-type encodings, since no register freee e.g. at least for prefetch/pushout types above
   * complicates exceptions - either HW changes RS1 and RS2 on an exception, or SW must decode instruction
   * ==> from ISA/SW point of view, SW must assume that RS1 and RS2 are destroyed
@@ -225,13 +225,13 @@ He and I pretty much agree on the tradeoffs; we disagree on the relative importa
   * virtualization leak
 His version may save an adder, although I think the AGU adder is available.
 -------------
-Bottom line: CMO.VR
+Bottom line: CMO.VAR
 * At least 1 R-type encoding, ternary srcdst
 * 8 non-ternary non-srcdst, with cmo type in instruction encoding/opcode/funct field
 * plus more, especially if ternary srcdst rejected.
-	
 
-### Meta-observation:  
+
+### Meta-observation:
 
 If you want to make an instruction resumeable on an interrupt/exception from ordinary register state (no stack puke or special CSRs or SW decode in exception handler)) it must be srcdst - i.e. all input values that change must be written.  We can get away with making only RD srcdst.
 

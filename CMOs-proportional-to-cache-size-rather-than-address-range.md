@@ -6,14 +6,14 @@ However, it is TBD whether we can architect a reasonably portable solution CMOs 
 
 # Optimizing large address range CMOs into efficient cache size proportional CMOs
 
-One possible approach is to allowing an implementation of a variable range CMO.VR.* over [lo,hi) to perform an efficient cache size based scan
+One possible approach is to allowing an implementation of a variable range CMO.VAR.* over [lo,hi) to perform an efficient cache size based scan
 
-* e.g. if hi-lo, the size of the region, is less than the size of the cache 
+* e.g. if hi-lo, the size of the region, is less than the size of the cache
 * i.e. if we can guarantee that there are no lines that need to be flushed that are not in the cache
    * although this might fail for some noninclusive cache architectures (such as Intel L1 and L2 (or MLC) caches; although modern Intel LLCs or snoop filters are inclusive)
    * and for "funky" mappings of memory addresses to cache (set,way) locations
 
-Reviewers of this CMO proposal were surprisingly resistant to allowing this optimization.  Partly because of justifiable FUD of unanticipated consequences.  Partly because some such reviewers anticipated implementing the variable range CMO.VR.* In terms of per cache line CMO operations, so would not have the opportunity to perform these "physical cache parameter optimizations".  Indeed, the possibility of such optimizations is one of the big motivations for implementing variable address range CMOs by a state machine (or equivalently by smart software aware of the cache structure).
+Reviewers of this CMO proposal were surprisingly resistant to allowing this optimization.  Partly because of justifiable FUD of unanticipated consequences.  Partly because some such reviewers anticipated implementing the variable range CMO.VAR.* In terms of per cache line CMO operations, so would not have the opportunity to perform these "physical cache parameter optimizations".  Indeed, the possibility of such optimizations is one of the big motivations for implementing variable address range CMOs by a state machine (or equivalently by smart software aware of the cache structure).
 
 # [[CMOs based on cache microarchitecture]]
 
