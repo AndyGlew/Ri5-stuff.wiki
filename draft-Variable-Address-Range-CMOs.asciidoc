@@ -84,7 +84,7 @@ Software using this instruction is required to wrap it in a loop to process the 
 See <<_loop_to_support_cacheline_at_a_time_implementations>>.
 
 
-=== CMO Operation Type and Caches Involved - .<cmo-specifier>
+=== COMMON: CMO Operation Type and Caches Involved - .<cmo-specifier>
 
 The .<cmo-specifier> is derived from the instruction encoding.
 This proposal asks for a total of 256, two funct7 R-format encoding groups.
@@ -147,7 +147,7 @@ specified by the CMO instructions such as CMO.VAR.
 For the purposes of this discussion we will assume that they could be specified by these
 instructions.
 
-=== Possible implementations ranging from cache line at a time to full address range
+=== COMMON+CMO.VAR: Possible implementations ranging from cache line at a time to full address range
 
 The CMO.VAR instruction family permits implementations that include
 
@@ -170,14 +170,14 @@ acceptable to block interrupts for a long time while cache flushes are
 applied to every cache line in address range. Furthermore, address range CMOs
 may be subject to address related exceptions such as page-faults and debug breakpoints.
 
-==== [[Source/dest]] to support [[exception transparency]]
+==== COMMON: [[Source/dest]] to support [[exception transparency]]
 
 This instruction family is [[restartable after partial completion]]. E.g. on an exception such as a page fault or debug address breakpoint the output register RD is set to the data address of the exception,
 and since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.VAR instruction will pick up execution where it left off.
 
 RATIONALE: This proposal has chosen to implement [[source/dest]] by requiring separate register fields RD and RS1 to contain the same value. An alternative was to make register field RD both an input and an output, allowing RS1 and RS2 to be used for other inputs. Separate RD=RS1 source/dest is more natural for a RISC instruction decoder, and detecting RD=RS1 has already been performed for other RISC-V instructions, e.g. in the V extension. However separate RD=RS1 "wastes" instruction encodings by making RD!=RS1 illegal,, and leaves no register free for any 3rd operand such as the CMO type, hence requiring .<cmo-specifier> in the instruction encoding.
 
-==== Loop to support cacheline at a time implementations
+==== COMMON+CMO.VAR: Loop to support cacheline at a time implementations
 
 The CMO.VAR instruction is intended to be used in a software loop such as that below:
 
@@ -224,11 +224,11 @@ The range oriented CMOs like CMO.VAR cannot simply be made into NOPs, because th
 The cache management operation may be dropped or ignored,
 but RD must always be set to guarantee that the loop will make eventually terminate,
 
-=== Exceptions
+=== COMMON+some specific: Exceptions
 
 * Illegal Instruction Exceptions: taken, if the CMO.VAR.<cmo-specifier> is not supported.
 * Permission Exception: for CMO not permitted
- ** Certain CMO (Cache Management Operayions) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege lebels such as S-mode or U-mode.
+ ** Certain CMO (Cache Management Operations) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege lebels such as S-mode or U-mode.
  ** TBD: exactly how this is reported. Probably like a read/write permission exception. Possibly requiring a new exception because identifier
 * Page Faults: taken
 * Other memory permissions exceptions (e.g. PMP violations): taken
@@ -250,9 +250,9 @@ Similarly, a DISCARD cache line CMO may invalidate dirty cache line data without
 
 Such machine check behavior is implementation dependent.
 
-=== Permissions for CMOs
+=== COMMON: Permissions for CMOs
 
-==== Memory address based permissions for CMOs
+==== CMO.VAR: Memory address based permissions for CMOs
 
 The CMO.VAR.<cmo-specifier> instructions affect one or more memory addresses,
 and therefore are subject to memory access permissions.
@@ -276,7 +276,7 @@ Some CMOs affect values, and therefore require at least write permission:
 * ZALLOC (Allocate Zero Filled Cache Line without RFO)
  ** e.g. IBM POWER DCBZ
 
-==== Permissions by CMO type
+==== COMMON: Permissions by CMO type
 
 Some CMOs not only affect value, but might also affect the cache protocol and/or expose data from other privileged domains.
 If implemented, these require privileges beyond those specified for memory addresses.
