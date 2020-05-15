@@ -177,14 +177,14 @@ In pseudocode:
 x11 := lwb
 x12 := upb
 LOOP
-   CMO.VAX.<> x11,x11,x12
+   CMO.VAR.<> x11,x11,x12
 UNTIL x1 >= x12
 ~~~
 In assembly code:
 ~~~
     x11 := lwb
     x12 := upb
-L:  CMO.VAX.<> x11,x11,x12
+L:  CMO.VAR.<> x11,x11,x12
     bltu x11,x12,L
 ~~~
 Note that the closing comparison BLTU is unsigned, which is required to match the semantics of the instruction itself.

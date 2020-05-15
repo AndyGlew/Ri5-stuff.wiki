@@ -1,4 +1,4 @@
-Some applications only need to flush known addresses or address ranges out of their caches. 
+Some applications only need to flush known addresses or address ranges out of their caches.
 
 * E.g. a JIT code generator may know precisely what instructions it has generated, and conversely which old instructions it has zeroed or overwritten, so it knows precisely what address range needs to be invalidated from a noncoherent I cache.
 
@@ -30,7 +30,7 @@ LOOP over caches and predictors
          flush or invalidate (set,way)
 
 Obviously this has many issues:
-* it exposes the microarchitecture 
+* it exposes the microarchitecture
   * you may need to do this for multiple caches, and all software may not be aware of new caches
   * the very concept of way associativity is questionable in some modern computer architecture work, e.g. skewed associativity
     * skewed associativity does not break things if a loop such as the above is used to invalidate the entire cache
@@ -58,8 +58,8 @@ Obviously this has many issues:
      t0 <-- read _time
      regCmoIndex := maximum positive signed integer, E.g. 0x7FFF.FFFF on RV32
      LOOP
-         CMO.USI( src regH:=cmo_handle, src_dst regIndex ) 
-         BAD: rd: regIndex_end  <--- CMO.USI( rs1 src regH:=cmo_handle, src rs2 regIndex_start ) 
+         CMO.UR( src regH:=cmo_handle, src_dst regIndex )
+         BAD: rd: regIndex_end  <--- CMO.UR( rs1 src regH:=cmo_handle, src rs2 regIndex_start )
      UNTIL regIndex <= 0
 
      GH: FENCE here until all done
@@ -68,18 +68,18 @@ Obviously this has many issues:
 
 
 
-CMO.USI( src regH:=cmo_handle, rd:start_addr rs1:end_addr ) 
+CMO.UR( src regH:=cmo_handle, rd:start_addr rs1:end_addr )
 
-CMO.USI.<cmo_types>( src regH:=cmo_handle, rd:start_addr rs1:end_addr ) 
+CMO.UR.<cmo_types>( src regH:=cmo_handle, rd:start_addr rs1:end_addr )
 
 * 1 flush/clean
 * 1 mandatory/advisory
 * bitmask
   * I1, I0, D1, BP, BTB, RSI
   * on chui predictors
-  * exteernal 
+  * exteernal
 
-O(1)     
+O(1)
 
 
 
@@ -87,7 +87,7 @@ O(1)
 
 Expect: e.g. if invalidated a cache with 256 entries
 
-CMO.USI called with regIndex = 0x7F...
+CMO.UR called with regIndex = 0x7F...
     => map to 255
     => then decrement
 
@@ -104,11 +104,11 @@ Index space
 
 256-512 D$
 
-1G-1G+256M  => outermost 
+1G-1G+256M  => outermost
 
 
 
-GH: initiate WB 
+GH: initiate WB
 
 
 
@@ -135,8 +135,8 @@ GH: flush D-ccahe concurrently with any others.
 
 GH: I asked if final regIndex < 0 ==> errors  is a piotebtial hole
 GH: doesn't want user
-GH: 
-      
+GH:
+
 
 
 
@@ -144,17 +144,7 @@ cmo_handle
     bit 0 = 0  => abstract as above
           =1 hardwired parameter
                    bitmap of which caches and predictors
-                   
+
 
 defaults?
     r0 => a reasonable default
-
-
-
-
-
-
-
-
-
- 

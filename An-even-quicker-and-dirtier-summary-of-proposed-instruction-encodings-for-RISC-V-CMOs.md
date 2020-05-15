@@ -22,7 +22,7 @@ Variable Range CMOs
 
 Eventually, for security, SW coherence, + persistence (i.e. important stuff after performance)
 * at least one 2 reg encoding, rd srcdst
-* ? non-srcdst R-type 3 reg encoding, R-type, CMO.U(rd=rs1,rs2)
+* ? non-srcdst R-type 3 reg encoding, R-type, CMO.UR(rd=rs1,rs2)
 * ?? 12 R-type 3 reg encodings
 * important long term, but last mature (i.e. I recommend, but expect arguments)
 
@@ -59,10 +59,10 @@ POSSIBLE IMPLEMENTATIONS:
 * eventually: HW state machine
 
 ## ==> MEDIUM URGENT, DEFINITION NEEDS TO BE REVIEWED
-Cache scanning, non-address-range CMO.U(rd,rs1)
+Cache scanning, non-address-range CMO.UR(rd,rs1)
 * MINIMUM: at least one 2 reg encoding, rd srcdst
-* IF SRCDST NOT ALLOWED: or 3 reg encoding, CMO.U(rd=rs1,rs2)
-* OPTIONAL: + at least 12 in-instruction cmo_types CMO.U.<typeX4+12>(rd=rs1)
+* IF SRCDST NOT ALLOWED: or 3 reg encoding, CMO.UR(rd=rs1,rs2)
+* OPTIONAL: + at least 12 in-instruction cmo_types CMO.UR.<typeX4+12>(rd=rs1)
 
 USE CASES: Good enough for security/Spectre, general SW coherence, general persistence
 
@@ -120,10 +120,10 @@ Variable Address Range CMO.VAR(rd,rs1,rs2)
     *  CMO.VAR.<typeX4+12>(rd,rs1,rs2)
 * OPTIONAL: plus more, especially if ternary srcdst rejected.
 
-Cache scanning, non-address-range CMO.U(rd,rs1)
+Cache scanning, non-address-range CMO.UR(rd,rs1)
 * MINIMUM: at least one 2 reg encoding, rd srcdst
-* IF SRCDST NOT ALLOWED: or 3 reg encoding, CMO.U(rd=rs1,rs2)
-* OPTIONAL: + at least 12 in-instruction cmo_types CMO.U.<typeX4+12>(rd=rs1)
+* IF SRCDST NOT ALLOWED: or 3 reg encoding, CMO.UR(rd=rs1,rs2)
+* OPTIONAL: + at least 12 in-instruction cmo_types CMO.UR.<typeX4+12>(rd=rs1)
 
 
 
@@ -246,7 +246,7 @@ This is also where we will hang block invalidates for security, such as branch p
 
 
 Instruction
-* CMO.U rd, rs1
+* CMO.UR rd, rs1
   * rd:      input = starting index
     * output = place stopped on interrupt
   * rs2:    input = type of CMO
