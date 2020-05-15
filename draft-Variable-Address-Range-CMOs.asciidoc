@@ -184,7 +184,7 @@ The CMO.VAR instruction is intended to be used in a software loop such as that b
 include::variable-address-range-loop.asciidoc[]
 
 Note that the closing comparison BNE is exact.
-The CMO.VR instruction is required to return the exact upper bound when it terminates
+The CMO.VAR instruction is required to return the exact upper bound when it terminates
 
 RATIONALE: returning the exact upper bound rather than an address in a cache block containing or just past the upper bound,
 allows the exact comparison BNE in the reference loop, and hence permits the exclusive range to apply right up to last address, and to wrap,

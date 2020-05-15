@@ -4,7 +4,7 @@
 Each of the prefetches and CMOs,
 including the fixed block size prefetches PREFETCH.64B.*
 and CMOs CMO.64B.*,
-and the address range CMOs CMO.VR.*
+and the address range CMOs CMO.VAR.*
 and cache index CMOs CMO.UR.*
 are mapped to a number 0..Ncmo-1, where Ncmo is the Number of CMO instruction  encodings.
 
@@ -26,7 +26,7 @@ CMO_Privilege.2[J] => CMO.#J
 
    * the  instruction does not actually perform any cache maintenance operation.
    * but it returns a value such that the [[canonical range CMO loop]] exits
-       * CMO.VR rd:next_addr, rs1=rd:start_addr, rs2:stop_addr
+       * CMO.VAR rd:next_addr, rs1=rd:start_addr, rs2:stop_addr
           * sets RD to stop_addr
        * CMO.UR rd:next_entry, rs1:start_entry
           * sets RD to -1
