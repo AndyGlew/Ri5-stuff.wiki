@@ -42,7 +42,7 @@ Operands:
 
 * Input:
  ** memory address range:
-  *** RS1 (RD/RS1) contains `start_entry`, the [[microarchitecture entry number]] for the specified cache at which the CMO will start
+  *** RS1 (RD/RS1) contains `start_entry` or `index`, the [[microarchitecture entry number]] for the specified cache at which the CMO will start
    **** RS1 = zero is the first entry
  ** type of operation and caches to which it is applied
   *** .[[<cmo-specifier>]]: i.e. specified by the encoding of the particular CMO.UR instruction
@@ -105,9 +105,9 @@ and the iteration may simply decrement by one for every cache line affected unti
 Pseudocode for a simple CMO.UR instruction implementation might look like:
 
    CMO.UR rd,rs1  // where register numbers rd and rs1 are required to be the same
-        index := rs1 & (CACHE_ENTRIES - 1)
-	perform CMO for cache entry #index
-	index := index-1
+       index := rs1 & (CACHE_ENTRIES - 1)
+       perform CMO for cache entry #index
+       index := index-1
 
 Other recurrences for the index are possible.
 All that is required is that the sequence begin with -1 and terminate with -1, with all intermediate values positive and no repetitions,
