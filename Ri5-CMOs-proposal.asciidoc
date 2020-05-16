@@ -107,6 +107,10 @@ TBD: include spreadsheet of encodings?
 :!sectnums:
 == Considerations common to CMO instruction formats
 
+include::SourceDest-to-support-Exception-Transparency.asciidoc[]
+
+
+
 
 :sectnums:
 == Privilege for CMOs

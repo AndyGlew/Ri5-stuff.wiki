@@ -1,4 +1,4 @@
-==== CMO-COMMON: [[Source/dest]] to support [[exception transparency]]
+=== CMO-COMMON: [[Source/dest]] to support [[exception transparency]]
 
 This instruction family is [[restartable after partial
 completion]]. E.g. on an exception such as a page fault or debug

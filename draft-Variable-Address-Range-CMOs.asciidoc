@@ -171,9 +171,6 @@ applied to every cache line in address range. Furthermore, address range CMOs
 may be subject to address related exceptions such as page-faults and debug breakpoints.
 
 
-//====
-include::SourceDest-to-support-Exception-Transparency.asciidoc[]
-
 ==== COMMON+CMO.VAR: Loop to support cacheline at a time implementations
 
 The CMO.VAR instruction is intended to be used in a software loop such as that below:

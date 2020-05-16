@@ -171,9 +171,6 @@ applied to every cache line in address range. Furthermore, address range CMOs
 may be subject to address related exceptions such as page-faults and debug breakpoints.
 The definition of this instruction permits state machine implementations that are [[restartable after partial completion]].
 
-//====
-include::SourceDest-to-support-Exception-Transparency.asciidoc[]
-
 === CMO-COMMON: CMO-OPERATIONS: [[Actual CMO Operations]]
 
 ==== CMO-COMMON: Discussion:
