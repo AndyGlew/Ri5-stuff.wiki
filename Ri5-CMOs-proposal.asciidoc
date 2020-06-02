@@ -4,7 +4,7 @@ v0.3: Fixed Block Prefetches + CMOs, + Privilege for CMOs, + CMO.VAR and CMO.UR
 :toc: macro
 :toclevels: 9
 :sectnumlevels: 9
-:sectnums: 9
+:sectnums:
 
 {localdatetime} - When this draft was generated. Not necessarily modified.
 See <<_techpubs_information>> section below for more details.
@@ -14,7 +14,7 @@ See <<_techpubs_information>> section below for more details.
 This document is a proposal for cache management operations for RISC-V.
 
 // =========================================================
-:!sectnums:
+:sectnums:
 == .
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appendixes
 // =========================================================
@@ -25,7 +25,7 @@ toc::[]
 
 // =========================================================
 
-:!sectnums:
+:sectnums:
 == CMO instruction formats and CMO operation types
 There are 3 formats of CMO instructions:
 * <<Fixed Block Size Prefetches and CMOs>>
@@ -44,11 +44,11 @@ which are formed by the combination of
 * what operation is actually performed (e.g. invalidate, flush dirty data)
 
 // =========================================================
-:!sectnums:
+:sectnums:
 == .
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appendixes
 // =========================================================
-:!sectnums:
+:sectnums:
 == CMO instruction formats
 
 
@@ -79,12 +79,12 @@ include::draft-Microarchitecture-Structure-Range-CMOs.asciidoc[]
 
 
 // =========================================================
-:!sectnums:
+:sectnums:
 == .
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
 // =========================================================
 
-:!sectnums:
+:sectnums:
 == CMO operation types
 
 TBD: list of CMO operation tuypes
@@ -99,12 +99,12 @@ TBD: include spreadsheet of encodings?
 
 
 // =========================================================
-:!sectnums:
+:sectnums:
 == .
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
 // =========================================================
 
-:!sectnums:
+:sectnums:
 == Considerations common to CMO instruction formats
 
 include::SourceDest-to-support-Exception-Transparency.asciidoc[]
@@ -113,16 +113,16 @@ include::SourceDest-to-support-Exception-Transparency.asciidoc[]
 
 
 :sectnums:
-== Privilege for CMOs
+=== Privilege for CMOs
 
-:leveloffset: +2
+:leveloffset: +3
 
 include::draft-Privilege-for-CMOs.asciidoc[]
 
-:leveloffset: -2
+:leveloffset: -3
 
 
-:!sectnums:
+:sectnums:
 == .
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
 
