@@ -14,8 +14,9 @@ See <<_techpubs_information>> section below for more details.
 This document is a proposal for cache management operations for RISC-V.
 
 // =========================================================
-:sectnums:
+:!sectnums:
 == .
+:sectnums:
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appendixes
 // =========================================================
 
@@ -44,8 +45,9 @@ which are formed by the combination of
 * what operation is actually performed (e.g. invalidate, flush dirty data)
 
 // =========================================================
-:sectnums:
+:!sectnums:
 == .
+:sectnums:
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appendixes
 // =========================================================
 :sectnums:
@@ -79,8 +81,9 @@ include::draft-Microarchitecture-Structure-Range-CMOs.asciidoc[]
 
 
 // =========================================================
-:sectnums:
+:!sectnums:
 == .
+:sectnums:
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
 // =========================================================
 
@@ -99,8 +102,9 @@ TBD: include spreadsheet of encodings?
 
 
 // =========================================================
-:sectnums:
+:!sectnums:
 == .
+:sectnums:
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
 // =========================================================
 
@@ -122,8 +126,10 @@ include::draft-Privilege-for-CMOs.asciidoc[]
 :leveloffset: -3
 
 
-:sectnums:
+// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
+:!sectnums:
 == .
+:sectnums:
 // this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
 
 include::techpubs-info.asciidoc[]
