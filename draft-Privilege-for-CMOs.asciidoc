@@ -25,7 +25,7 @@ The disabled behavior is as follows:
 CMO_Privilege.2[J] => CMO.#J
 
    * the  instruction does not actually perform any cache maintenance operation.
-   * but it returns a value such that the [[canonical range CMO loop]] exits
+   * but it returns a value such that the *_canonical range CMO loop_* exits
        * CMO.VAR rd:next_addr, rs1=rd:start_addr, rs2:stop_addr
           * sets RD to stop_addr
        * CMO.UR rd:next_entry, rs1:start_entry
@@ -35,9 +35,9 @@ CMO_Privilege.2[J] => CMO.#J
 
 Requirement:  in some CPU implementations  all or some CMOs *must* be trapped to M-mode and emulated.  E.g. caches that  require MMIOs or CSR actions to flush,  which are not directly connected to
 
-Requirement:  in some platform configurations some CMOs may *optionally* be trapped to M-mode and emulated. E.g. [[CMOs involving idiosyncratic external caches and devices]],  devices that use MMIOs or CSRs  to perform CMOs,  and which are not (yet?)  directly connected to whatever
+Requirement:  in some platform configurations some CMOs may *optionally* be trapped to M-mode and emulated. E.g. *_CMOs involving idiosyncratic external caches and devices_*,  devices that use MMIOs or CSRs  to perform CMOs,  and which are not (yet?)  directly connected to whatever
 
-Requirement: it  is highly desirable to  be able to perform CMOs in user mode. E.g. for performance. But also for security,  persistence,   since everywhere the [[Principle of Least Privilege]]   should apply:  e.g.  the cache management may be performed by a privileged user process, i.e. a process that is part of the operating system but which is running at reduced privilege.   In  such a system the operating system or hypervisor may choose to context switch the CSR_Privilege CSR, or  bitfields therein.
+Requirement: it  is highly desirable to  be able to perform CMOs in user mode. E.g. for performance. But also for security,  persistence,   since everywhere the *_Principle of Least Privilege_*   should apply:  e.g.  the cache management may be performed by a privileged user process, i.e. a process that is part of the operating system but which is running at reduced privilege.   In  such a system the operating system or hypervisor may choose to context switch the CSR_Privilege CSR, or  bitfields therein.
 
 Requirement:  even though it is highly desirable to be able to perform CMOs in user mode, in some situations allowing arbitrary user mode code to perform CMOs is a security vulnerability.  vulnerability possibilities include:  information leaks, denial of service, and facilitating RowHammer attacks.
 

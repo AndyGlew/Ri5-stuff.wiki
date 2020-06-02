@@ -14,9 +14,9 @@ include::variable-address-range-loop.asciidoc[]
 
 ////
 CMOs are just one type of instruction that might wish to apply to a
-set of memory addresses. See the generic discussion in [[Variable
+set of memory addresses. See the generic discussion in *_Variable
 Address Range Instructions like CMOs, MEMSET, MEMZERO, and
-MEMCOPY]]. If there are variable address range CMOs as well as other
+MEMCOPY_*. If there are variable address range CMOs as well as other
 variable address range instructions like MEMZERO, then it would be
 nice if they used similar design principles.
 ////
@@ -55,7 +55,7 @@ Operands:
   *** RS1 (RD/RS1) contains `lwb`, the lower bound, the address at which the CMO will start
   *** RS2 contains `upb`, the upper bound of the range
  ** type of operation and caches involved
-  *** .[[<cmo-specifier>]]: i.e. specified by the encoding of the particular CMO.VAR instruction
+  *** .*_<cmo-specifier>_*: i.e. specified by the encoding of the particular CMO.VAR instruction
 * Output
  ** RD (RSD/RS1) contains `stop_address`, the memory address at which the CMO operation stopped
   *** if RD = RS2:`upb`, the operation was completed
@@ -75,8 +75,8 @@ To specify a range that reaches the maximum possible (unsigned) address, specify
 
 === Return value RD
 
-This instruction family is [[restartable after partial completion]]. E.g. on an exception such as a page fault or debug address breakpoint the output register RD is set to the data address of the exception,
-and since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.VAR instruction will pick up execution where it left off.
+This instruction family is *_restartable after partial completion_*. E.g. on an exception such as a page fault or debug address breakpoint the output register RD is set to the data address of the exception,
+and since the instruction is *_source/dest_*, with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.VAR instruction will pick up execution where it left off.
 
 Similarly, implementations may only process part of the range specified by [RS1,RS2), e.g. only the 1st cache line, setting RD to an address _within_ the next cache line, typically the start,
 Software using this instruction is required to wrap it in a loop to process the entire range.
@@ -95,7 +95,7 @@ The cache management operations specified include
 
 * CLEAN (write back dirty data, leaving clean data in cache)
 * FLUSH (writeback dirty data, leaving invalid data in cache)
-and other operations, as well as the caches involved. See [[CMO (Cache Management Operation) Types]].
+and other operations, as well as the caches involved. See *_CMO (Cache Management Operation) Types_*.
 (TBD: I expect that one or more of the .<cmo-specifier> will be something like a number identifying a group of CSRs loaded with an extended CMO type specification.)
 
 In assembly code certain CMO specifiers will be hardlined, and others may be indicated by the group number:
@@ -120,7 +120,7 @@ Pedantically, the range is all memory addresses `A` such that `0 <= A  < upb-lwb
 This permits wrapping around the address space.
 To specify a range that reaches the maximum possible address, spercify `upb=0`.
 
-CMOs (Cache Maintenance Operations) operate on [[NAPOT]] memory blocks such as cache lines, e.g. 64B, that are  implementation specific, and which may be different for different caches in the system.
+CMOs (Cache Maintenance Operations) operate on *_NAPOT_* memory blocks such as cache lines, e.g. 64B, that are  implementation specific, and which may be different for different caches in the system.
 
 CMO.VAR is defined to always apply to at least such memory block, even if RS1 >= RS2.
 
@@ -128,20 +128,20 @@ The range's upper and lower bounds, RS1:``lwb`` and `upb` are _not_ required to 
 Therefore RS1:``lwb`` is an address _within_ the first memory block to which the operation will apply.
 Similarly, `upb`, the highest address in the range specified by the user, may lie within such a memory block, so the operation may include and apply beyond `upb` to the next block boundary.
 
-As described in [[Advisory vs Mandatory CMOs]]:
+As described in *_Advisory vs Mandatory CMOs_*:
 
 * Some CMOs are optional or advisory: they may or may not be performed,
  ** Such advisory CMOs may be performed beyond the range [`lwb`,`upb`)
-* However, some CMOs are mandatory, and may affect the values observed by [[timing independent code]].
+* However, some CMOs are mandatory, and may affect the values observed by *_timing independent code_*.
  ** if `upb` lies in a memory block that does not overlap any of the blocks in [`lwb`,`upb`)
 then the implementation must guarantee that the mandatory or destructive CML has not been applied to the memory block starting at address `upb`.
 
-Security timing channel related CMOs are mandatory but do not affect the values observed by [[timing independent code]].
-TBD: are such CMOs required not to apply beyond the [[address range rounded to block granularity]]?
+Security timing channel related CMOs are mandatory but do not affect the values observed by *_timing independent code_*.
+TBD: are such CMOs required not to apply beyond the *_address range rounded to block granularity_*?
 POR: it is permitted for any non-value changing operations to apply beyond the range.
 
 NOTE: there is much disagreement with respect to terminology,
-whether operations that directly affect values (such as [[DISCARD cache line]])
+whether operations that directly affect values (such as *_DISCARD cache line_*)
 are to be considered CMOs at all, or whether they might be
 specified by the CMO instructions such as CMO.VAR.
 For the purposes of this discussion we will assume that they could be specified by these
@@ -289,4 +289,4 @@ may be "modulated" by privileged software.
 
 See section <<_privilege_for_cmos>>
 which applies to both address range CMO.VAR.<cmo-specifier> and microarchitecture entry range CMO.UR.<cmo-specifier>
-CMOs, as well as to [[Fixed Block Size CMOs]] and prefetches.
+CMOs, as well as to *_Fixed Block Size CMOs_* and prefetches.

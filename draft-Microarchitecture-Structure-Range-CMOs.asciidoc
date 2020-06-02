@@ -11,7 +11,7 @@ exposing microarchitecture details to code that might otherwise be portable,
 inability to take advantage of hardware optimizations like bulk invalidates and state machines,
 etc.
 
-This proposal defines instructions in such a way that allows <<_possible_implementations_ranging_from_cache_line_at_a_time_to_full_address_range>>,
+This proposal defines instructions in such a way that allows <<possible_implementations_ranging_from_cache_line_at_a_time_to_full_address_range>>,
 with a loop such as that below:
 
 include::microarchitecture-range-loop.asciidoc[]
@@ -42,10 +42,10 @@ Operands:
 
 * Input:
  ** memory address range:
-  *** RS1 (RD/RS1) contains `start_entry` or `index`, the [[microarchitecture entry number]] for the specified cache at which the CMO will start
+  *** RS1 (RD/RS1) contains `start_entry` or `index`, the *_microarchitecture entry number_* for the specified cache at which the CMO will start
    **** RS1 = zero is the first entry
  ** type of operation and caches to which it is applied
-  *** .[[<cmo-specifier>]]: i.e. specified by the encoding of the particular CMO.UR instruction
+  *** .*_<cmo-specifier>_*: i.e. specified by the encoding of the particular CMO.UR instruction
 * Output
  ** RD (RSD/RS1) contains `stop_entry`, the microarchitecture entry number at which the CMO operation stopped
   *** if RD is negative the operation has completed
@@ -53,8 +53,8 @@ Operands:
    **** Other negative values of RD are reserved
 
 
-This instruction family is [[restartable after partial completion]]. E.g. on and exception such as a [[machine check error]] or a debug address breakpoint the output register RD is to the microarchitecture entry number where the exception was incurred.
-Since the instruction is [[source/dest]], with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.UR instruction will pick up execution where it left off.
+This instruction family is *_restartable after partial completion_*. E.g. on and exception such as a *_machine check error_* or a debug address breakpoint the output register RD is to the microarchitecture entry number where the exception was incurred.
+Since the instruction is *_source/dest_*, with the register numbers in RD and RS1 required to be the same, returning from the exception to the CMO.UR instruction will pick up execution where it left off.
 
 Similarly, implementations may only process part of the range specified by microarchitecture entry numbers [0,num_entries),
 e.g. only the 1st cache line, setting RD/RS1 to an address _within_ the next cache line.
@@ -64,7 +64,7 @@ The .<cmo-specifier> derived from the instruction encoding (not a general-purpos
 
 * CLEAN (write back dirty data, leaving clean data in cache)
 * FLUSH (writeback dirty data, leaving invalid data in cache)
-and other operations, as well as the caches involved. See [[CMO (Cache Management Operation) Types]].
+and other operations, as well as the caches involved. See *_CMO (Cache Management Operation) Types_*.
 (TBD: I expect that one or more of the .<cmo-specifier> will be something like a number identifying a group of CSRs loaded with an extended CMO type specification.)
 
 In assembly code certain CMO specifiers will be hardlined, and others may be indicated by the group number:
@@ -85,7 +85,7 @@ include::microarchitecture-range-loop.asciidoc[]
 
 When used in a loop such as `X11:= ~0; LOOP CMO.UR X1; UNTIL X11 < 0`
 the cache management operation is applied to a range of microarchitecture entry numbers
-for the cache specified by the .+++<cmo-type>+++field of the CMO.UR instruction.+++</cmo-type>+++
+for the cache specified by the .<cmo-type> field of the CMO.UR instruction.
 
 For the purposes of this instruction,
 a cache has entries numbered from 0
@@ -118,7 +118,7 @@ Indeed "twisting" the index sequence might be used to hide microarchitecture det
 (The twisting might even be PC dependent.)
 
 The sequence of indexes may contain values that do not map to actual cache lines, so long as those invalid mappings do not cause exceptions.
-(E.g. [[Way Locking and CMO.UR]] or [[Multiple Caches and CMO.UR]].)
+(E.g. *_Way Locking and CMO.UR_* or *_Multiple Caches and CMO.UR_*.)
 Such implementations should not, however, "waste too much time" on invalid entries.
 
 Users should not assume or rely on a simple mapping of CMO.UR indexes to (set,way).
@@ -128,21 +128,21 @@ in a non-standard loop structure.
 See <<_cmo_ur_indexes_should_not_be_created_out_of_thin_air>>.
 
 
-=== CMO-COMMON: [[Advisory vs Mandatory CMOs]]
+=== CMO-COMMON: *_Advisory vs Mandatory CMOs_*
 
-As described in [[Advisory vs Mandatory CMOs]]:
+As described in *_Advisory vs Mandatory CMOs_*:
 
 * Some CMOs are optional or advisory: they may or may not be performed,
  ** Such advisory CMOs may be performed beyond the range of microarchitecture entry numbers specified
-* However, some CMOs are mandatory, and may affect the values observed by [[timing independent code]].
+* However, some CMOs are mandatory, and may affect the values observed by *_timing independent code_*.
  ** Such architectural CMOs are guaranteed not to be performed beyond the range of microarchitecture entry numbers specified (?? TBD: is this possible, if cache line size is very ??)
 
-Security timing channel related CMOs are mandatory but do not affect the values observed by [[timing independent code]].
+Security timing channel related CMOs are mandatory but do not affect the values observed by *_timing independent code_*.
 POR: it is permitted for any non-value changing operations to apply beyond the range.
 
 NOTE: there is much disagreement with respect to terminology, whether
-operations that directly affect values (such as [[DISCARD cache
-line]]) are to be considered CMOs at all, or whether they might be
+operations that directly affect values (such as *_DISCARD cache
+line_*) are to be considered CMOs at all, or whether they might be
 specified by the CMO instructions such as CMO.UR. For the purposes of
 this discussion we will assume that they could be specified by these
 instructions.
@@ -169,9 +169,9 @@ Third: While hardware state machines have some advantages, it is not
 acceptable to block interrupts for a long time while cache flushes are
 applied to every cache line in address range. Furthermore, address range CMOs
 may be subject to address related exceptions such as page-faults and debug breakpoints.
-The definition of this instruction permits state machine implementations that are [[restartable after partial completion]].
+The definition of this instruction permits state machine implementations that are *_restartable after partial completion_*.
 
-=== CMO-COMMON: CMO-OPERATIONS: [[Actual CMO Operations]]
+=== CMO-COMMON: CMO-OPERATIONS: *_Actual CMO Operations_*
 
 ==== CMO-COMMON: Discussion:
 
@@ -221,7 +221,7 @@ Such machine check behavior is implementation dependent.
 ==== Memory address based permissions for CMOs
 
 Most CMO.UR.<> implementations do not need to use address based permissions.
-CMO.UR for the most part are controlled by [[Permissions by CMO type]].
+CMO.UR for the most part are controlled by *_Permissions by CMO type_*.
 
 Special cases for memory address based permissions for CMO.UR include:
 
@@ -241,11 +241,11 @@ before entering the less privilege mode
 in order to prevent any problems that might arise
 (e.g. physical DRAM bank switching)
 
-==== CMO-COMMON + CMO.UR: [[Permissions by CMO type]]
+==== CMO-COMMON + CMO.UR: *_Permissions by CMO type_*
 
-See section [[Permissions by CMO type]]
+See section *_Permissions by CMO type_*
 which applies to both address range CMO.UR.<cmo-specifier> and microarchitecture entry range CMO.VAR.<cmo-specifier>
-CMOs, as well as to [[Fixed Block Size CMOs]].
+CMOs, as well as to *_Fixed Block Size CMOs_*.
 
 === Multiple Caches and CMO.UR
 
@@ -259,15 +259,15 @@ inclusion mechanisms such as backwards and validate.
 
 However, sometimes it is necessary to flush multiple caches without relying on hardware coherence cache inclusion. This could be achieved by mapping several different caches's (set,way) or other physical location into the same microarchitecture entry number space. However, this is by no means required
 
-== OBSOLETE: REMOVE: [[CMO descriptor]] - what is affected
+== OBSOLETE: REMOVE: *_CMO descriptor_* - what is affected
 
 OR, AT LEAST NOT PART OF MAIN PROPOSSAL
 
-See [[CMO descriptor]] for an explanation of how the CMO instructions, and this instruction CMO.UR in particular, specify which caches and branch predictors and other microarchitecture state should be managed.
+See *_CMO descriptor_* for an explanation of how the CMO instructions, and this instruction CMO.UR in particular, specify which caches and branch predictors and other microarchitecture state should be managed.
 
-Suffice it to say that a single CMO.UR instruction is able to perform invalidations and/or cache flushes of multiple caches in the same CMO.UR loop construct. This is accomplished by the [[CMO UR descriptor operand]]
+Suffice it to say that a single CMO.UR instruction is able to perform invalidations and/or cache flushes of multiple caches in the same CMO.UR loop construct. This is accomplished by the *_CMO UR descriptor operand_*
 
-== [[CMO UR index]]
+== *_CMO UR index_*
 
 === Traditional microarchitecture cache invalidation loops
 
@@ -296,14 +296,14 @@ If multiple hardware data structures need to be flushed or invalidated one might
 
 Without loss of generality we will assume that if a hardware data structure has an O(1) bulk invalidate, that it is handle as above, e.g. that the "entry" for the purposes of invalidation will be the entire hardware data structure.  Similarly, some hardware data structures might invalidate for entries, e.g. all of the lines in a cache set, at once.
 
-Portable code might be able to determine what hardware data structures it needs to invalidate by inspecting a [[system description such as CPUID or config string]]. However, it may be necessary to invalidate the hardware data structures e.g. caches in a particular order. E.g. on a system with no cache coherence, not even hierarchical, it may be necessary to flush dirty data first from the L1 to the L2, then from the L2 to the L3, ... ultimately to memory.
+Portable code might be able to determine what hardware data structures it needs to invalidate by inspecting a *_system description such as CPUID or config string_*. However, it may be necessary to invalidate the hardware data structures e.g. caches in a particular order. E.g. on a system with no cache coherence, not even hierarchical, it may be necessary to flush dirty data first from the L1 to the L2, then from the L2 to the L3, ... ultimately to memory.
 
 === OBSOLETE - DISCUSSION - CMO.UR abstracts and unifies microarchitecture cache invalidation loops
 
-CMO.UR and the [[CMO UR index]] abstract such microarchitecture dependencies as follows:
+CMO.UR and the *_CMO UR index_* abstract such microarchitecture dependencies as follows:
 
 There is no need to loop over various caches and other hardware data structures.
-The [[CMO.UR loop construct]] loops over all hardware data structures and all entries in those hardware data structures as needed.
+The *_CMO.UR loop construct_* loops over all hardware data structures and all entries in those hardware data structures as needed.
 
 ----
    reg_for_cmo_index := 0   // maximum positive signed integer
@@ -312,7 +312,7 @@ The [[CMO.UR loop construct]] loops over all hardware data structures and all en
    UNTIL reg_for_cmo_index < 0
 ----
 
-For any particular CMO (as specified by a [[CMO descriptor]]) all of the various hardware data structures, caches are combined into the same [[CMO UR index]] space, which is a subset of the positive integers of length XLEN.
+For any particular CMO (as specified by a *_CMO descriptor_*) all of the various hardware data structures, caches are combined into the same *_CMO UR index_* space, which is a subset of the positive integers of length XLEN.
 
 TBD: move this example into a separate page.
 
@@ -385,7 +385,7 @@ For example:
 | reserved for error reporting
 |===
 
-I.e. each hardware data structure is allocated a range of indexes in the [[CMO UR index]] space. The [[CMO.UR loop construct]] loops over the indexes from largest possible to smallest. Therefore, the order of the flushes or invalidations is implied by the index range allocation.
+I.e. each hardware data structure is allocated a range of indexes in the *_CMO UR index_* space. The *_CMO.UR loop construct_* loops over the indexes from largest possible to smallest. Therefore, the order of the flushes or invalidations is implied by the index range allocation.
 
 ----
    reg_for_cmo_index := 0
@@ -394,17 +394,17 @@ I.e. each hardware data structure is allocated a range of indexes in the [[CMO U
    UNTIL reg_for_cmo_index < 0
 ----
 
-The mapping of hardware data structures and their entries into the [[CMO UR index]] space is microarchitecture and implementation specific. Portable software should not rely on any such mapping.
+The mapping of hardware data structures and their entries into the *_CMO UR index_* space is microarchitecture and implementation specific. Portable software should not rely on any such mapping.
 
-The invalidation or flushes desired by any particular cache management operation, as specified by its [[CMO descriptor]], will probably not involve touching all possible [[CMO UR index]].  Therefore, the [[CMO UR index]] traversal for any particular [[CMO descriptor]] may skip - e.g. in the above example, if one desires only to invalidate the instruction cache, one would skip the ranges for the L2 in the L1 data cache. An alternate implementation would be to create a different mappings of CMO UR indexes to hardware data structure entries for different CMOs.
+The invalidation or flushes desired by any particular cache management operation, as specified by its *_CMO descriptor_*, will probably not involve touching all possible *_CMO UR index_*.  Therefore, the *_CMO UR index_* traversal for any particular *_CMO descriptor_* may skip - e.g. in the above example, if one desires only to invalidate the instruction cache, one would skip the ranges for the L2 in the L1 data cache. An alternate implementation would be to create a different mappings of CMO UR indexes to hardware data structure entries for different CMOs.
 
-At the very least, CMO.UR will skip from the starting value 1<<(XLEN-1)-1 to the largest [[CMO UR index]] value defined for the requested operation. It is also expected to skip CMO UR index values when the hardware data structures are not allocated contiguously within the CMO UR index space.
+At the very least, CMO.UR will skip from the starting value 1<<(XLEN-1)-1 to the largest *_CMO UR index_* value defined for the requested operation. It is also expected to skip CMO UR index values when the hardware data structures are not allocated contiguously within the CMO UR index space.
 
 == KEEP: CMO.UR indexes should not be created out of thin air
 
 Software invoking CMO.UR should not create arbitrary CMO UR indexes "out of thin air".
 
-The index values should only be as obtained from the [[CMO.UR loop construct]],
+The index values should only be as obtained from the *_CMO.UR loop construct_*,
 except for the starting value, -1.
 
 reg_for_cmo_index := 1<<(XLEN-1) - 1   // maximum positive signed integer
@@ -415,21 +415,21 @@ reg_for_cmo_index := 1<<(XLEN-1) - 1   // maximum positive signed integer
 Invoking CMO.UR with input register (RD) index values that were not as obtained from the sequence above is undefined.
 
 * Obviously, if invoked from user code there must be no security flaw. Similarly, if executed by a guest OS on top of a hypervisor.
-* It is permissible for an implementation to ignore CMO UR index values that are incompatible with the [[CMO descriptor]]
+* It is permissible for an implementation to ignore CMO UR index values that are incompatible with the *_CMO descriptor_*
 
-If the software executing the [[CMO loop construct]] performs its own skipping of CMO UR indexes, the effect is undefined (although obviously required to remain secure).  In particular, it cannot be guaranteed that any or all of the work required to be done by the [[CMO.UR loop construct]] will have been completed.
+If the software executing the *_CMO loop construct_* performs its own skipping of CMO UR indexes, the effect is undefined (although obviously required to remain secure).  In particular, it cannot be guaranteed that any or all of the work required to be done by the *_CMO.UR loop construct_* will have been completed.
 
 NOTE: the loop construct can be interrupted and restarted from scratch. There is no requirement that the loop construct be completed.
 
 [cols=2*]
 |===
-| A thread might migrate from one CPU to another while the CMO loop construct is in progress. If this is done it is the responsibility of the system performing the migration to ensure that the desired semantics are obtained. For example, the code that is being migrated might be restricted to only apply to cache levels common to all processors migrated across. Or similarly the runtime performing the migration might be required to ensure that all necessary caches are consistent. [[(see issue)
-| ISSUE: process migration argues for whole cache invalidation operations and against the partial progress loop construct]].
+| A thread might migrate from one CPU to another while the CMO loop construct is in progress. If this is done it is the responsibility of the system performing the migration to ensure that the desired semantics are obtained. For example, the code that is being migrated might be restricted to only apply to cache levels common to all processors migrated across. Or similarly the runtime performing the migration might be required to ensure that all necessary caches are consistent. *_(see issue)
+| ISSUE: process migration argues for whole cache invalidation operations and against the partial progress loop construct_*.
 |===
 
 ISSUE: should it be legal for software to save the indexes from a first traversal of this loop and replay them later?
 
-* Certainly not if the operation as specified by the [[CMO descriptor]] is different from that for which the indexes were obtained.
+* Certainly not if the operation as specified by the *_CMO descriptor_* is different from that for which the indexes were obtained.
 * I would like to make it illegal overall, but I can't CNP practical way to do this.
 
 == KEEP, BUT MOVE OUT OF PROPOSAL: Errors during CMO.UR
@@ -439,11 +439,11 @@ CMO.UR's output register RD is set to -1 on successful completion of the operati
 Negative values for CMO.UR's output register RD are reserved to
 indicate possible errors. At this time no such errors are defined. Any
 errors encountered while performing CMO.UR (e.g. on correctable errors
-in a cache tag) should be reported using normal [[RISC-V hardware
-error reporting]] mechanisms (e.g. [[machine check]] exceptions).
+in a cache tag) should be reported using normal *_RISC-V hardware
+error reporting_* mechanisms (e.g. *_machine check_* exceptions).
 
-Rationale: it is probably best for CMO.UR to use normal [[RISC-V
-hardware error reporting]] mechanisms, such as immediate and/or
+Rationale: it is probably best for CMO.UR to use normal *_RISC-V
+hardware error reporting_* mechanisms, such as immediate and/or
 deferred machine check exceptions, and/or recording error status in
 CSRs.  However, it is possible that some CMOs may be used in
 situations where normal error reporting is either not available or is

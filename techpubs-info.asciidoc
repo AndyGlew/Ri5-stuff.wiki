@@ -2,6 +2,14 @@
 [appendix]
 == Techpubs Information
 
+=== Conventions specific to this document.
+
+Bold italic *_links_* surroundindicate text that should be links to pages in the original wiki.
+The tools used to generate this document HTML and PDF from asciidoc and markdown
+do not handle these links (yet)g.
+
+=== Techpubs Information
+
 Note: paths local to system document generated on are mostly meaningless to others,
 but have already been helpful finding source for orphaned drafts generated as PDF and HTML.
 
