@@ -11,7 +11,7 @@ See <<_techpubs_information>> section below for more details.
 
 
 ifdef::env-github[]
-This content is for GitHub only.
+Test: this content is for GitHub only.
 endif::[]
 
 
