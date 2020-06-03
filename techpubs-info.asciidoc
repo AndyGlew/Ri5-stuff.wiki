@@ -10,19 +10,12 @@ do not handle these links (yet).
 
 === Techpubs Information
 
-Note: paths local to system document generated on are mostly meaningless to others,
-but have already been helpful finding source for orphaned drafts generated as PDF and HTML.
-
 This source document: {docname}{docfilesuffix}
 
 * docdatetime:  {docdatetime} - last modified date and time
-* docfile:  {docfile} - full path
+  ** unfortunately, this is only for the topmost file, NOT across all of the included files
+* localdatetime:  {localdatetime} - when generated
 
-When and where converted (i.e. when asciidoctor was run, to generate this file):
-
-* localdatetime:  {localdatetime}
-* outfile:  {outfile} - full path of the output file
-* TBD: what system (PC, Linux system) was asciidoctor run on?
 
 Revisions - manually maintained, frequently obsolete:
 
@@ -31,27 +24,48 @@ Revisions - manually maintained, frequently obsolete:
 * revremark: {revremark}
 
 More techpubs information, including history thrashing as to how and where to build and store, on wiki page
-link:techpubs[]
-link:file:techpubs.asciidoc[]
-(TBD: fix so that works both checked out as file: klinks and on GitHub wiki).
+link:techpub[] / link:file:techpubs.asciidoc[]
+(TBD: fix so that works both checked out as file: links and on GitHub wiki).
 
-Generated files:
+You may be reading this in any of several different places:
 
-* TBD: need to create conditional links that direct to different places based on viewing environment
-  ** until then ...
-* local where built:
-  ** won't work from web
-  ** link:file:{docname}.html[]
-  ** link:file:{docname}.pdf[]
-* GitHub:
-   ** note: inconsistent unless viewed on web
-   ** https://github.com/AndyGlew/Ri5-stuff/
-     *** HTML: https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html
-         **** displays raw, does not render
-     *** PDF: https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.pdf
-        **** displays - in GitHub's ugly way
-   ** https://github.com/AndyGlew/Ri5-stuff/wiki
-     *** PDF: https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal.pdf
-        **** downloads, does not display
-     *** HTML: https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal.html
-        **** displays raw, not HTML
+* On GitHub
+
+** This document's source files (mostly asciidoc) on its Github repository wiki:
+
+ *** https://github.com/AndyGlew/Ri5-stuff/wiki
+ *** top of document: https://github.com/AndyGlew/Ri5-stuff/wiki/{docname}
+   **** this is a .asciidoc file, rendered by GitHub's wiki
+   **** asciidoc includes link to other parts of the document
+   **** the wiki contains other pages, not part of the document, some of which provide more background
+
+** Generated HTML and PDF files on GitHub:
+
+   *** https://github.com/AndyGlew/Ri5-stuff/
+     **** HTML: https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html
+         ***** displays raw, does not render
+     **** PDF: https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.pdf
+        ***** displays - in GitHub's ugly way
+   *** https://github.com/AndyGlew/Ri5-stuff/wiki
+     **** PDF: https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal.pdf
+        ***** downloads, does not display
+     **** HTML: https://github.com/AndyGlew/Ri5-stuff/wiki/Ri5-CMOs-proposal.html
+        ***** displays raw, does not render
+
+* On your local system, where you may have cloned the GitHub parent and wiki repositories, and where you may have built the document:
+
+** local where built:
+  *** won't work from web
+  *** link:file:{docname}.html[]
+  *** link:file:{docname}.pdf[]
+  *** link:file:{docname}.asciidoc[]
+
+When and where converted (i.e. when asciidoctor was run, to generate this file):
+
+** docfile:  {docfile} - full path
+** localdatetime:  {localdatetime} - when generated
+** outfile:  {outfile} - full path of the output file
+** TBD: what system (PC, Linux system) was asciidoctor run on?
+
+Note: paths local to system document generated on are mostly meaningless to others,
+but have already been helpful finding source for orphaned drafts generated as PDF and HTML.
