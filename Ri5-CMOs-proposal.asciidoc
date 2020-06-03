@@ -9,6 +9,12 @@ v0.3: Fixed Block Prefetches + CMOs, + Privilege for CMOs, + CMO.VAR and CMO.UR
 {localdatetime} - When this draft was generated. Not necessarily modified.
 See <<_techpubs_information>> section below for more details.
 
+
+ifdef::env-github[]
+This content is for GitHub only.
+endif::[]
+
+
 == About this document
 
 This document is a proposal for cache management operations for RISC-V.
@@ -30,7 +36,7 @@ toc::[]
 == CMO instruction formats and CMO operation types
 There are 3 formats of CMO instructions:
 * <<Fixed Block Size Prefetches and CMOs>>
-operating on 64B naturally aligned regiions of memory
+operating on 64B naturally aligned regions of memory
 * <<Variable Address Range CMOs>>
 operating on arbitrary address ranges
 * <<Microarchitecture Structure Range CMOs>>
