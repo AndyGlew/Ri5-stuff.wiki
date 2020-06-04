@@ -6,6 +6,7 @@ v0.3, June 6, 2020: Fixed Block Prefetches + CMOs, + Privilege for CMOs, + CMO.V
 :sectnumlevels: 9
 :sectnums:
 
+
 {localdatetime} - When this draft was generated. Not necessarily modified.
 See <<_techpubs_information>> section below for more details.
 
@@ -15,6 +16,8 @@ Test: this content is for GitHub only.
 endif::[]
 
 
+
+:!sectnums:
 == About this document
 
 This document is a proposal for cache management operations for RISC-V.
