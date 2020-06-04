@@ -2,17 +2,12 @@ Asciidoc [[Ri5-CMOs-proposal]] is used to generate HTML and PDF.
 
 The generated files can be found in two places:
 
-On the wiki:
-   * [HTML](Ri5-CMOs-proposal.html)
-   * [PDF](Ri5-CMOs-proposal.pdf)
-
 In the actual project repo:
   * [HTML](https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html)
   * [PDF](https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html)
 
-Two places, unfortunately.
-
-On the wiki, because that's where it belongs, since generated from wiki.
+It would be better to have the generated HTML and PDF on the wiki
+because that's where it belongs, since generated from wiki.
 Unfortunately HTML and PDF do not display properly in a GitHub wiki.
 Raw HTML displayed as text, not rendered; PDF downloads.
 
