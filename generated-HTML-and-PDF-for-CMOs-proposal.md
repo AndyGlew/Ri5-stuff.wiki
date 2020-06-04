@@ -1,12 +1,11 @@
-Asciidoc [[Ri5-CMOs-proposal]] is used to generate HTML and PDF
-fromn .asciidoc source files which are wiki pages.
+Asciidoctor [[Ri5-CMOs-proposal]] is used to generate HTML and PDF
+from .asciidoc source files which are pages on this wiki.
 
 The generated files can be found in the parent project repo:
   * [HTML-rendered](https://htmlpreview.github.io/?https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html) - as rendered by the htmlpreview proxy
      * [HTML-source](https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html) - GitHub renders as plain text if not proxied
   * [PDF](https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html)
       * PDF displays 
-
 
 It would be better to have the generated HTML and PDF on the wiki
 because that's where it belongs, since generated from wiki.
