@@ -5,6 +5,8 @@ The generated files can be found in two places:
 In the actual project repo:
   * [HTML](https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html)
   * [PDF](https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html)
+Note that HTML on GitHub renders as plain text.
+The htmlpreview proxy renders as [HTML](https://htmlpreview.github.io/?https://github.com/AndyGlew/Ri5-stuff/blob/master/Ri5-CMOs-proposal.html)
 
 It would be better to have the generated HTML and PDF on the wiki
 because that's where it belongs, since generated from wiki.
