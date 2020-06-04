@@ -20,11 +20,30 @@ body {
 }
 
 a {
-  color: blue;
+  /*color: red;*/
+  /*text-decoration:none;*/
+  /*line-height:inherit*/
   text-decoration: underline;
 }
-a:visited {
-  color: fuchsia;
+#toc li{
+   /* kluge to make the list buHimllet disappear */
+   color: white;
+}
+
+#toc a{
+   /*text-decoration:none;*/
+   /*color:#2156a5;*/
+   color: blue;
+}
+#toc a:active{
+   color: red;
+   text-decoration:underline;
+}
+
+#toc a:visited {
+  /* color: fuchsia; */
+  color: purple;
+  text-decoration: dotted!important;
 }
 
 em {

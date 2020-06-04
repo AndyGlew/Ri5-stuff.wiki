@@ -1,3 +1,4 @@
+:stylesheet: skins/asciidoc-classic-ag.css
 = Ri5 CMOs proposal: Cache Management Operations
 Andy Glew <andy.glew@sifive.com>
 v0.3, June 6, 2020: Fixed Block Prefetches + CMOs, + Privilege for CMOs, + CMO.VAR and CMO.UR
