@@ -23,13 +23,7 @@ endif::[]
 
 This document is a proposal for cache management operations for RISC-V.
 
-// =========================================================
-:!sectnums:
-== .
-:sectnums:
-// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appendixes
-// =========================================================
-
+include::======================================TOC-spacer.asciidoc[]
 
 toc::[]
 
@@ -54,17 +48,18 @@ which are formed by the combination of
 * which caches the operation applies to (and/or other parts of the memory system)
 * what operation is actually performed (e.g. invalidate, flush dirty data)
 
-// =========================================================
-:!sectnums:
-== .
-:sectnums:
-// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appendixes
-// =========================================================
-:sectnums:
-== CMO instruction formats
+The CMO types are represented in tghe asembly syntax as the .<cmo_specifier> field.
+They are encoded in the instruction encodimng as follows.
 
 
-:sectnums:
+
+// include::======================================TOC-spacer.asciidoc[]
+
+=== CMO instruction formats
+
+
+
+include::======================================TOC-spacer.asciidoc[]
 == Fixed Block Size Prefetches and CMOs
 
 :leveloffset: +2
@@ -73,6 +68,7 @@ include::draft-Fixed-Block-Size-Prefetches-and-CMOs.asciidoc[]
 
 :leveloffset: -2
 
+include::======================================TOC-spacer.asciidoc[]
 == Variable Address Range CMOs
 
 :leveloffset: +1
@@ -81,6 +77,7 @@ include::draft-Variable-Address-Range-CMOs.asciidoc[]
 
 :leveloffset: -1
 
+include::======================================TOC-spacer.asciidoc[]
 == Microarchitecture Structure Range CMOs
 
 :leveloffset: +1
@@ -90,14 +87,8 @@ include::draft-Microarchitecture-Structure-Range-CMOs.asciidoc[]
 :leveloffset: -1
 
 
-// =========================================================
-:!sectnums:
-== .
-:sectnums:
-// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
-// =========================================================
+include::======================================TOC-spacer.asciidoc[]
 
-:sectnums:
 == CMO operation types
 
 TBD: list of CMO operation tuypes
@@ -111,14 +102,8 @@ and instruction encodings
 TBD: include spreadsheet of encodings?
 
 
-// =========================================================
-:!sectnums:
-== .
-:sectnums:
-// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
-// =========================================================
+include::======================================TOC-spacer.asciidoc[]
 
-:sectnums:
 == Considerations common to CMO instruction formats
 
 include::SourceDest-to-support-Exception-Transparency.asciidoc[]
@@ -126,20 +111,14 @@ include::SourceDest-to-support-Exception-Transparency.asciidoc[]
 
 
 
-:sectnums:
 === Privilege for CMOs
 
 :leveloffset: +3
-
 include::draft-Privilege-for-CMOs.asciidoc[]
-
 :leveloffset: -3
 
 
-// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
-:!sectnums:
-== .
-:sectnums:
-// this section serves solely as a space in the TOC (Table Of Contents), between numbered content and appwendixes
+
+include::======================================TOC-spacer.asciidoc[]
 
 include::techpubs-info.asciidoc[]
