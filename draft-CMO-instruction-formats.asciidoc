@@ -74,12 +74,20 @@ In particular:
 * RD != RS1 is not valid for CMOs
 * while RS2=X0 distinguishes CMO.VAR from CMO.UR
 
-Recent change: the encoding `TIMING_FLUSH.<timing_state>:  Funct7:7.rs2:5.00000.100.00000.010111`,
+Other instructions in this proposal using registing register number dependent instruction encodings:
+
+TIMING_FLUSH: the encoding `TIMING_FLUSH.<timing_state>:  Funct7:7.rs2:5.00000.100.00000.010111`,
 i.e. the CMO instruction, and Funct3=100, RD and RS1 = x0
 is used to encode a TIMING_FLUSH instruction,
 with the sets of predictors and prefetchers bulk invalidated
 specified by Funct7 and RS2.
 
+COMPLETION_FENCE:
+the encoding `COMPLETION_FENCE.<cmo_specifier>:  Funct7:7.rs2:5.00000.101.00000.010111`,
+i.e. the CMO instruction, and Funct3=101, RD and RS1 = x0
+is used to encode a COMPLETION_FENCE instruction,
+e.g. for persistence to battery backed up RAM or NVRAM
+as specified by the .<cmo_specifier> field.
 
 
 [NOTE]
@@ -114,7 +122,7 @@ CMO.VAR could be renamed CMO.AR
 ====
 
 
-=== Flushes of Microarchiture State that Affects Timing Channels
+=== TIMING_FLUSH: Flushes of Microarchiture State that Affects Timing Channels
 
 Requirement: it must be possible to flush all microarchitecture state that influences timing, such as predictors, prefetchers, LRU bits, etc.
 This is required to mitigate timing channels for security - i.e. to mitigate security flaws such as Spectre.
@@ -141,7 +149,7 @@ An instruction is proposed to perform this last group of micfroarchitecture timi
 It is encoded as follows, using the same MISC-MEM opcide as the CMO.VAR and CMO.UR range instructions,
 distinguished by register operands:
 
-TIMING_FLUSH.<timing_state>:  Funct7:7.rs2:5.00000.100.00000.010111
+`TIMING_FLUSH.<timing_state>:  Funct7:7.rs2:5.00000.100.00000.010111`
 
 i.e. the CMO instruction encoding with RD and RS1 being x0.
 
@@ -159,3 +167,89 @@ Other values are implementation defined.
 E.g. Funct7 and they contents of RS2 may be encoded as a bitmask,
 with a 0 in Funct7.bit0 indicated "flush all branch predictors",
 and so on.
+
+
+=== COMPLETION_FENCE: ensure persistence when power is removed from CPU, or entire system including DRAM
+
+Requirement: while many synchronization and ordering operations may be optimized away by microarchitecture
+so long as equivalent behaviour is obtained during normal operation,
+operations involving powering down the CPU (leaving state in battery backed up DRAM)
+or even tolerating powering down thec entire system (including battery backed up DRAM, leaving state in NVRAM)
+require that the operation actually be completed.
+
+The instruction encoding
+
+`COMPLETION_FENCE.<cmo_specifier>:  Funct7:7.rs2:5.00000.101.00000.010111`
+
+is provided for this purpose.
+
+==== COMPLETION_FENCE..<cmo_specifier>.<which_cache>
+
+The .<cmo_specifier> in Funct7 indicates to which level of the memory hierarchy completion is required.
+The level is encoded as in the CMO.* instructions.
+
+The interpretation of the .<cmo_specifier>.<which_cache> values is the same for COMPLETION_FENCE as it is for CMO.* instructions.
+They are discussed here in detail, because COMPLETION_FENCE motivates some levels that may be surprsing for other C<O instructions
+
+
+Which levels are implemented for COMPLETION_FENCE is implementation dependent.
+It is expected that, if a CMO ism provided to flush all state inside a level,
+then that level will be supported by COMPLETION_FENCE.
+
+Implementations may provide completion semantics to any, some. or all levels of the memory hierarchy
+
+Of particular importance are the .<cmo_specifier>.<which_cache> values that correspond to
+
+* Battery backed up DRAM
+   ** e.g. to remove power from CPU
+* First commit to non-volatile storage
+   ** persistence across power and battery failures
+* Full commit to non-volatile storage
+   ** commit to redundant copies
+   ** survives failutes of one (or more) non-volatile storage devices.
+
+Other completion/persistence levels are possible, for example
+
+* persistence to non-battery-backed DRAM
+   ** permitting hot-plug while power is maintained
+   ** may be the same as completion to battery backed-up DRAM
+* completion to points where non-cache-coherent memory accesses can be accessed comnsistenly
+   ** e.g. DRAM, if non-coherent I/O is only performed there
+   ** e.g. an L4 cache, if non-coherent I/O can inject into this level of the cache, but not further
+   ** e.g. a cache level shared by multiple CPUs that do not maintain full cache coherence to other caches
+      *** noting that it is possible for CPU non-coherence and I/O non-coherence to be resolved at different levels.
+
+==== COMPLETION_FENCE ignores other parts of .<cmo_specifier>
+
+COMPLETION_FENCE only takes heed of .<cmo_specifier>.<which_cache> field.
+
+The specification of which operation is actually performed by a CMO instruction is ignored for COMPLETION_FENCE.
+
+==== Which pending operations does COMPLETION_FENCE wait for?
+
+COMPLETION_FENCE waits for completion of all pending operations in the from domain specified by .<cmo_specifier>, to the level specified by the to-domain of .<cmo_specifier>.
+
+As discussed in .<cmo_specifier>, this may be limited to operations produced locally, e.g. by the current CPU,
+or it may extend to other CPUs in a cohedrence domain, especially if there may arise migration of data between peer caches
+without updating outer hierarchy levels.
+
+=== Issues for COMPLETION_FENCE
+
+[NOTE]
+.TBD: Issues for COMPLETION_FENCE
+====
+Q: Should COMPLETION_FENCE apply to specific operation types - e.g. writebacks, but not invalidates?
+A: as proposed, COMPLETION_FENCE applies to all operations initiated by CMO instructions,
+e.g. FLUSHes that write modified data to outer levels, and INVALIDATEs that remove data that may be rendered stale by non-coherent actions buy other devices.
+COMPLETION_FENCE does not apply to stores that are not affected by a CMO.* instruction.
+
+Q: Should COMPLETION_FENCE apply to specific memory addresses?
+A: not proposed. If this is to be done, it will an address range oriented instruction encoding, with RS1 and RD, just like CMO.VAR - essentially a new .<cmo_specifier>.<cmo_operation>
+
+Q: Should it be necessary to apply a COMPLETION_FENCE after any CMO?
+I.e. is it permitted to implement CMOs in a non-blockimg or
+asynchronous manner, and require COMPLETION_FENCE to ensure
+completion_fence even just for ordering semantics?
+
+
+====
