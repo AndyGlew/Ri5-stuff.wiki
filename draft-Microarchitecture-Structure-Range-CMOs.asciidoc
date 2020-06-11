@@ -140,7 +140,8 @@ As described in *_Advisory vs Mandatory CMOs_*:
 Security timing channel related CMOs are mandatory but do not affect the values observed by *_timing independent code_*.
 POR: it is permitted for any non-value changing operations to apply beyond the range.
 
-NOTE: there is much disagreement with respect to terminology, whether
+
+NOTE: There is much disagreement with respect to terminology, whether
 operations that directly affect values (such as *_DISCARD cache
 line_*) are to be considered CMOs at all, or whether they might be
 specified by the CMO instructions such as CMO.UR. For the purposes of
@@ -432,29 +433,10 @@ ISSUE: should it be legal for software to save the indexes from a first traversa
 * Certainly not if the operation as specified by the *_CMO descriptor_* is different from that for which the indexes were obtained.
 * I would like to make it illegal overall, but I can't CNP practical way to do this.
 
-== KEEP, BUT MOVE OUT OF PROPOSAL: Errors during CMO.UR
 
-CMO.UR's output register RD is set to -1 on successful completion of the operation.
-
-Negative values for CMO.UR's output register RD are reserved to
-indicate possible errors. At this time no such errors are defined. Any
-errors encountered while performing CMO.UR (e.g. on correctable errors
-in a cache tag) should be reported using normal *_RISC-V hardware
-error reporting_* mechanisms (e.g. *_machine check_* exceptions).
-
-Rationale: it is probably best for CMO.UR to use normal *_RISC-V
-hardware error reporting_* mechanisms, such as immediate and/or
-deferred machine check exceptions, and/or recording error status in
-CSRs.  However, it is possible that some CMOs may be used in
-situations where normal error reporting is either not available or is
-inconvenient. It is straightforward to reserve negative values to
-indicate possible errors when the instruction is created. It would not
-be possible to retroactively change the definition of the CMO.UR
-instruction to do such error reporting if there were no such reserved
-values.
-
-NOTE: unfortunately, such error reporting can not be performed for the
-memory address range based CMOs, CMO.UR, since their RD return value
-can assume all permissible values as it is an excellent address.
-
-NOTE: if we were using a counter based mechanism for CMO.VAR, we *could* use negative return values for errors.
+[NOTE]
+.Obsolete: Error reporting using final value of RS1.
+====
+Earlier versions of this proposal returned final values of RS1 other than -1 to indicate errors.
+This is no longer proposed.
+====

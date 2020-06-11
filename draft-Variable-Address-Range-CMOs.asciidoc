@@ -140,7 +140,7 @@ Security timing channel related CMOs are mandatory but do not affect the values 
 TBD: are such CMOs required not to apply beyond the *_address range rounded to block granularity_*?
 POR: it is permitted for any non-value changing operations to apply beyond the range.
 
-NOTE: there is much disagreement with respect to terminology,
+NOTE: There is much disagreement with respect to terminology,
 whether operations that directly affect values (such as *_DISCARD cache line_*)
 are to be considered CMOs at all, or whether they might be
 specified by the CMO instructions such as CMO.VAR.
@@ -180,11 +180,16 @@ include::variable-address-range-loop.asciidoc[]
 Note that the closing comparison BNE is exact.
 The CMO.VAR instruction is required to return the exact upper bound when it terminates
 
-RATIONALE: returning the exact upper bound rather than an address in a cache block containing or just past the upper bound,
+[NOTE]
+.Rationale: Exact next start address returned in RD
+====
+Returning the exact upper bound rather than an address in a cache block containing or just past the upper bound,
 allows the exact comparison BNE in the reference loop, and hence permits the exclusive range to apply right up to last address, and to wrap,
 at the cost of a more complicated address computation.
+====
 
-==== RATIONALE: Variable Address Range CMO loop construct
+====
+Variable Address Range CMO loop construct
 
 The software loop around the CMO range instructions is required only to support cache line at a time implementations.
 If this proposal only wanted to support hardware state machines or trap and emulate, the software loop would not be needed.

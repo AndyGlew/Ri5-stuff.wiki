@@ -8,6 +8,8 @@ the register numbers in RD and RS1 required to be the same, returning
 from the exception to the CMO.UR instruction will pick up execution
 where it left off.
 
+[NOTE]
+.Rationale: source/dest by requiring RD=RS1
 RATIONALE: This proposal has chosen to implement *_source/dest_* by
 requiring separate register fields RD and RS1 to contain the same
 value. An alternative was to make register field RD both an input and

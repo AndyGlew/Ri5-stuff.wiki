@@ -79,18 +79,18 @@ Note that page table protections are sometimes used as part of a debugging strat
   ** Although this is somewhat incompatible with allowing these prefetches and CMOs to become NOPs
 
 
-## Rationale
+[NOTE]
+.Rationale: Addressing Modes
+====
+Want full addressing mode for fixed block size prefetches, `Reg+Offset`, so that compiler can just add a prefetch stride to the offset, doesn't neeed to allocate extra registers for the prefedtch address
 
-### Addressing Modes
+// CMO clean/flushes with full Offset addressing mode would be nice to have, but consumes encoding space.
 
-Want full addressing mode for fixed block size prefetches, `Reg+Offset`, so that compiler can just add a prefetch stride rto the offset, doesn't neeed to allocate extra registers for the prefedtch address
-
-CMO clean/flushes with full Offset addressing mode would be nice to have, but consumes encoding space.
-
-### Fixed minimum block size - NOT cache line size
-
+[NOTE]
+.Rationale:Fixed minimum block size - NOT cache line size
+====
 These instructions are associated with a fixed block
-size - actually a minimum fixed block size. NOT the microarchitecture
+size - actually a minimum fixed block size. NOT necessarily the microarchitecture
 specific cache line size.
 
 Currently the fixed block size is only defined to be 64 bytes.
@@ -98,7 +98,7 @@ Instruction encodings are reserves for other block sizes, e.g. 256
 bytes. However, there is unlikely to be room to support all possible
 cache line sizes in these instructions.
 
-The fixed block size of these instructions is NOT a cache line
+The fixed block size of these instructions is NOT necessarily a cache line
 size. The intention is to hide the microarchitecture cache line size,
 which may even be different on different cache levels in the same
 machine, while allowing reasonably good performance across machines
@@ -134,3 +134,5 @@ greatly reduced.
 The fixed minimum block size is an indication that the user does not
 need to place prefetches any closer together to get the benefit of
 prefetching all of a contiguous memory region.
+
+====

@@ -31,7 +31,9 @@ CMO_Privilege.2[J] => CMO.#J
        * CMO.UR rd:next_entry, rs1:start_entry
           * sets RD to -1
 
-# RATIONALE: Privilege for CMOs and Prefetches
+[NOTE]
+.Rationale: Privilege for CMOs and Prefetches
+====
 
 Requirement:  in some CPU implementations  all or some CMOs *must* be trapped to M-mode and emulated.  E.g. caches that  require MMIOs or CSR actions to flush,  which are not directly connected to
 
@@ -72,3 +74,5 @@ Requirement: Sometimes there needs to be a mapping between  the CMO that a user 
 Optionally trapping  such CMOs allows the system or runtime software to choose the most appropriate  hardware CMO for the users' need.
 
 *I.e. the mapping is done by SW in the trap handler*
+
+====
