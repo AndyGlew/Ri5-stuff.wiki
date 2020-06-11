@@ -251,5 +251,22 @@ I.e. is it permitted to implement CMOs in a non-blockimg or
 asynchronous manner, and require COMPLETION_FENCE to ensure
 completion_fence even just for ordering semantics?
 
+Q: Should COMPLETION_FENCE be preemptable?
+A: yes, probably, since may be very long latency.
+But there is no address or index range that can be monotonically completed to guarantee forward progress.
+
+Q: Perhaps COMPLETION_FENCE should return a value, so that it can be wrapped in a loop?
+Q: but then do context switches need to save/rstore a progress indicator?
+A: not pursuing at this time. Would need to permit non-zero RD, with zero RS1 - an encoding which is available,
+but not currently permitted for COMPLETION_FENCE.
+
+A: strawman: COMPLETION_FENCE is blocking. OS may need to
+emulate. Otherwise, restarts from scratch, which may make forward
+progress difficult if othrr harts can initiate CMOs while yhe first is
+preempted.
+
+Q: shoould the delegation mechanism comprehend COMPLETION_FENCE?
+A: yes, probably. Probably needs to be treated like an extra .<cmo_operation>.<cmo_operation> value,
+for purposes of allocating corresponding fields in the CMO delegation CSRs.
 
 ====
