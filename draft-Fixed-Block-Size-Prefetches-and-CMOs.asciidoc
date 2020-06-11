@@ -62,10 +62,7 @@ These have been removed from the proposal, subsumed by the prefetch flavors of t
 // OBSOLETE: CMO.64B: (More precise control is found in the variable address range CMOs. We do not want to spend all of the increasingly scarce instruction encodings to encode all hypothetically desirable prefetches and CMOs in the instruction format that touches Mem[reg+imm12]. Some other instructions use register operands to allow more prefetch and CMO types.)
 // OBSOLETE: CMO.64B:
 
-# DETAILS
-
-
-## The Usual Details
+## DETAILS
 
 * Page Fault: NOT taken for PREFETCH
   ** The intent is that loops may access data right up to a page boundary beyond which they are not allowed, and may contain prefetches that are an arbitrary stride past the current ordinary memory access. Therefore, such address range prefetches should be ignored.
