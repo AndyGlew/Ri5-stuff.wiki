@@ -97,17 +97,64 @@ include::draft-Microarchitecture-Structure-Range-CMOs.asciidoc[]
 
 include::======================================TOC-spacer.asciidoc[]
 
-== CMO operation types
 
-TBD: list of CMO operation tuypes
-
-like CLEAN, FLUSH, DISCARD
-
-abstract cache levels
-
-and instruction encodings
+== CMO operation types: .<cmo_specifier>
 
 TBD: include spreadsheet of encodings?
+
+In addition to the different CMO instruction formats such as CMO.VAR and CMO.UR
+discussed above
+there are _many_ types of CMO operations.
+The CMO types are represented in the assembly syntax as the .<cmo_specifier> field.
+They are encoded in the instruction encoding in the Funct7 field of the instruction encoding,
+in conjunction with the lowest numbered bit of Funct3, bit 11 of the instruction encoding.
+
+
+These instruction types are formed by the the combination of
+
+* which caches the operation applies to (and/or other parts of the memory system) - .<cmo_specifier>.<which_cache>
+* what operation is actually performed (e.g. invalidate, flush dirty data) - .<cmo_specifier>.<cmo_operation>
+* other aspects, such as invalidating related prefetchers and predictors .<cmo_specifier>.<cmo_other>
+
+The subcomponents .<which_cache>, .<cmo_operation> and .<cmo_other> are NOT orthogonal bitfields of the .<cmo_specifier> bitset formed by Funct7 and Funct3.0/11.
+Nevertheless, it is convenient to use the .<cmo_specifier>.<property> notation, to describe these subcomponent properties that are computed from irregular encodings.
+
+[NOTE]
+.CSR bitfields would be less tightly encoded than instruction bitfields
+====
+.<cmo_specifier> might be specified quite simply in a CSR with 64 bits as follows;
+
+* standard or implementation dependent: 1 bit
+* CMO operation: 5 bits
+  ** e.g. FLUSH, CLEAN, DISCARD, PREFETCH.W/R, ...
+  ** with room for innovation
+* From domain: 5 bits
+* To domain: 5 bits
+* Security: 1 bit - flush predictors and otheer timi8ng channel related state
+* Mandatory/Advisory: 1 bit - HW is permitted to ignore, or not
+
+This encoding occupies 18 bits, much more than the 128-256 reasonable to place in an instruction encoding.
+
+Such a specification has encodings reserved for future instruction extensions.
+
+The biggest consumker of bits, however, are the from-domains and to-domains.
+
+E.g. for third party remote cache operations: hart1 performing a CMO that prefetches data from hardt2's L4 cache and moves it to hart's L2 cache.
+Even 5 bits is conservative, allowing only 32 distinct caches.
+
+E.g. for prefetch instructions that fetch into level N, bit do not prefetch past level M, since the interconnect past that level is saturated.
+
+However, since this proposal places the .<cmo_specifier> in the instruction encoding, the CMO types must be restricted and more tightly encoded.
+
+====
+
+include::draft-actual-CMO-operations.asciidoc[]
+
+include::draft-CMO-domains-and-levels.asciidoc[]
+
+include::draft-CMO-type-spreadsheet.asciidoc[]
+
+
 
 
 include::======================================TOC-spacer.asciidoc[]
