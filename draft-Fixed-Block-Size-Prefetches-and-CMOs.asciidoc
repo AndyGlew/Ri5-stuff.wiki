@@ -96,6 +96,7 @@ Note that page table protections are sometimes used as part of a debugging strat
 Want full addressing mode for fixed block size prefetches, `Reg+Offset`, so that compiler can just add a prefetch stride to the offset, doesn't neeed to allocate extra registers for the prefedtch address
 
 // CMO clean/flushes with full Offset addressing mode would be nice to have, but consumes encoding space.
+====
 
 [NOTE]
 .Rationale:Fixed minimum block size - NOT cache line size

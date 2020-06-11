@@ -188,8 +188,8 @@ allows the exact comparison BNE in the reference loop, and hence permits the exc
 at the cost of a more complicated address computation.
 ====
 
-====
-Variable Address Range CMO loop construct
+
+==== Variable Address Range CMO loop construct
 
 The software loop around the CMO range instructions is required only to support cache line at a time implementations.
 If this proposal only wanted to support hardware state machines or trap and emulate, the software loop would not be needed.

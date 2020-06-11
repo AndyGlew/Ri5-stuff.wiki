@@ -19,6 +19,7 @@ endif::[]
 
 
 :!sectnums:
+
 == About this document
 
 This document is a proposal for cache management operations for RISC-V.
@@ -31,8 +32,11 @@ toc::[]
 // =========================================================
 
 :sectnums:
+
 == CMO instruction formats and CMO operation types
+
 There are 3 _formats_ of CMO instructions:
+
 * <<Fixed Block Size Prefetches (PREFETCH.*)>>
 // DFEPRECATED: * <<Fixed Block Size CMOs (CMO.FSZ.*)>>
 operating on 64B naturally aligned regions of memory
@@ -45,6 +49,7 @@ which generalize and abstract cache set + way
 
 There are _many_ types of CMO operations,
 which are formed by the combination of
+
 * which caches the operation applies to (and/or other parts of the memory system)
 * what operation is actually performed (e.g. invalidate, flush dirty data)
 * other aspects, such as invalidating related prefetchers and predictors
@@ -63,10 +68,14 @@ include::======================================TOC-spacer.asciidoc[]
 == Fixed Block Size PREFETCHes
 
 :leveloffset: +1
+
 include::draft-Fixed-Block-Size-Prefetches-and-CMOs.asciidoc[]
+
 :leveloffset: -1
 
+
 include::======================================TOC-spacer.asciidoc[]
+
 == Variable Address Range CMOs
 
 :leveloffset: +1
@@ -76,6 +85,7 @@ include::draft-Variable-Address-Range-CMOs.asciidoc[]
 :leveloffset: -1
 
 include::======================================TOC-spacer.asciidoc[]
+
 == Microarchitecture Structure Range CMOs
 
 :leveloffset: +1
@@ -93,7 +103,7 @@ TBD: list of CMO operation tuypes
 
 like CLEAN, FLUSH, DISCARD
 
-anstract cache levels
+abstract cache levels
 
 and instruction encodings
 
