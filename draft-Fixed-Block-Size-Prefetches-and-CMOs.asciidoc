@@ -1,8 +1,8 @@
 
-# SUMMARY: Fixed Block Size Prefetches and CMOs
+// # SUMMARY: Fixed Block Size Prefetches and CMOs
 
 
-## Fixed Block Size Prefetches
+// ## Fixed Block Size Prefetches
 
 Proposed name: PREFETCH.64B.R
 
@@ -18,38 +18,49 @@ Proposed name: PREFETCH.64B.W [^mnemonics]
 * affects cache line containing virtual address M[rs1+offset12]
 * see *_Mnemonics and Names_* for a discussion of proposed mnemonics and names
 
-## Fixed Block Size Clean and Flush CMOs
+## OBSOLETE: Fixed Block Size Clean and Flush CMOs
 
-Proposed name: CMO.64B.CLEAN.toL2
-
-* more descriptive name: D1-Clean-to-L2 64B
-* OR format with RD=R0, RS2=R0
-  ** funct7=0000000.rs2=00000.rs1:5.110.rd=00000.0110011
-* affects cache line containing virtual address M[rs1]
-* "clean"
-   ** write dirty back,
-   ** keep clean copy of all lines in cache, both originally dirty and clean
-* see *_Mnemonics and Names_* for a discussion of proposed mnemonics and names
-
-Proposed name: CMO.64B.FLUSH.toL2
-
-* more descriptive name: D1-Flush-to-L2 64B
-* encoding: AND format with RD=R0, RS2=R0
-  ** funct7=0000000.rs2=00000.rs1:5.111.rd=00000.0110011
-* affects cache line containing virtual address M[rs1]
-* "flush"
-  ** write dirty back,
-  ** invalidate all lines in cache, both originally dirty and clean
-* see *_Mnemonics and Names_* for a discussion of proposed mnemonics and names
+[NOTE]
+.Obsolete
+====
+Earlier drafts of this propiosal contained fixed block size CMOs, e.g. cache flushes.
+Like the PREFETCHes, but without the full addressing mode to save instruction encoding space.
+These have been removed from the proposal, subsumed by the prefetch flavors of the variable address range CMO.VAR instructions.
+====
 
 
-The more descriptive names "D1-Clean-to-L2" and "D1-Flush-to-L2" are more descriptive of the implementation & intent on a typical system at the time this is being written. The proposed names such as CMO.64B.FLUSH.toL2 are more generic, and may apply when the cache hierarchy is different. (Obviously "toL2" is microarchitecture specific, and should be replaced by something like "SHARED-LEVEL".) See *_Mnemonics and Names_* for a discussion of proposed mnemonics and names.
 
 
-The intent is that dirty data be flushed to some cache level common or shared between all or most processors of interest. E.g. if all processors share the L2, flush their L1s to the L2. If all processors share and L3, then flush their L1s and L2s to the L3. And so on. Obviously, exactly what level flushes done to depends on the cache hierarchy and platform.
-
-(More precise control is found in the variable address range CMOs. We do not want to spend all of the increasingly scarce instruction encodings to encode all hypothetically desirable prefetches and CMOs in the instruction format that touches Mem[reg+imm12]. Some other instructions use register operands to allow more prefetch and CMO types.)
-
+// OBSOLETE: CMO.64B: Proposed name: CMO.64B.CLEAN.toL2
+// OBSOLETE: CMO.64B:
+// OBSOLETE: CMO.64B: * more descriptive name: D1-Clean-to-L2 64B
+// OBSOLETE: CMO.64B: * OR format with RD=R0, RS2=R0
+// OBSOLETE: CMO.64B:   ** funct7=0000000.rs2=00000.rs1:5.110.rd=00000.0110011
+// OBSOLETE: CMO.64B: * affects cache line containing virtual address M[rs1]
+// OBSOLETE: CMO.64B: * "clean"
+// OBSOLETE: CMO.64B:    ** write dirty back,
+// OBSOLETE: CMO.64B:    ** keep clean copy of all lines in cache, both originally dirty and clean
+// OBSOLETE: CMO.64B: * see *_Mnemonics and Names_* for a discussion of proposed mnemonics and names
+// OBSOLETE: CMO.64B:
+// OBSOLETE: CMO.64B: Proposed name: CMO.64B.FLUSH.toL2
+// OBSOLETE: CMO.64B:
+// OBSOLETE: CMO.64B: * more descriptive name: D1-Flush-to-L2 64B
+// OBSOLETE: CMO.64B: * encoding: AND format with RD=R0, RS2=R0
+// OBSOLETE: CMO.64B:   ** funct7=0000000.rs2=00000.rs1:5.111.rd=00000.0110011
+// OBSOLETE: CMO.64B: * affects cache line containing virtual address M[rs1]
+// OBSOLETE: CMO.64B: * "flush"
+// OBSOLETE: CMO.64B:   ** write dirty back,
+// OBSOLETE: CMO.64B:   ** invalidate all lines in cache, both originally dirty and clean
+// OBSOLETE: CMO.64B: * see *_Mnemonics and Names_* for a discussion of proposed mnemonics and names
+// OBSOLETE: CMO.64B:
+// OBSOLETE: CMO.64B:
+// OBSOLETE: CMO.64B: The more descriptive names "D1-Clean-to-L2" and "D1-Flush-to-L2" are more descriptive of the implementation & intent on a typical system at the time this is being written. The proposed names such as CMO.64B.FLUSH.toL2 are more generic, and may apply when the cache hierarchy is different. (Obviously "toL2" is microarchitecture specific, and should be replaced by something like "SHARED-LEVEL".) See *_Mnemonics and Names_* for a discussion of proposed mnemonics and names.
+// OBSOLETE: CMO.64B:
+// OBSOLETE: CMO.64B:
+// OBSOLETE: CMO.64B: The intent is that dirty data be flushed to some cache level common or shared between all or most processors of interest. E.g. if all processors share the L2, flush their L1s to the L2. If all processors share and L3, then flush their L1s and L2s to the L3. And so on. Obviously, exactly what level flushes done to depends on the cache hierarchy and platform.
+// OBSOLETE: CMO.64B:
+// OBSOLETE: CMO.64B: (More precise control is found in the variable address range CMOs. We do not want to spend all of the increasingly scarce instruction encodings to encode all hypothetically desirable prefetches and CMOs in the instruction format that touches Mem[reg+imm12]. Some other instructions use register operands to allow more prefetch and CMO types.)
+// OBSOLETE: CMO.64B:
 
 # DETAILS
 

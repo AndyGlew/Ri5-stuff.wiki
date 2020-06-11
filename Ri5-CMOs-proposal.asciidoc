@@ -34,6 +34,7 @@ toc::[]
 == CMO instruction formats and CMO operation types
 There are 3 _formats_ of CMO instructions:
 * <<Fixed Block Size Prefetches (PREFETCH.*)>>
+// DFEPRECATED: * <<Fixed Block Size CMOs (CMO.FSZ.*)>>
 operating on 64B naturally aligned regions of memory
 * <<Variable Address Range CMOs (CMO.VAR)>>
 operating on arbitrary address ranges
@@ -59,13 +60,11 @@ include::draft-CMO-instruction-formats.asciidoc[]
 
 include::======================================TOC-spacer.asciidoc[]
 
-== Fixed Block Size Prefetches and CMOs
+== Fixed Block Size PREFETCHes
 
-:leveloffset: +2
-
+:leveloffset: +1
 include::draft-Fixed-Block-Size-Prefetches-and-CMOs.asciidoc[]
-
-:leveloffset: -2
+:leveloffset: -1
 
 include::======================================TOC-spacer.asciidoc[]
 == Variable Address Range CMOs
