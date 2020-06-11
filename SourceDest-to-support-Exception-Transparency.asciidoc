@@ -1,4 +1,4 @@
-=== CMO-COMMON: *_Source/dest_* to support *_exception transparency_*
+=== *_Source/dest_* to support *_exception transparency_*
 
 This instruction family is *_restartable after partial
 completion_*. E.g. on an exception such as a page fault or debug
@@ -10,7 +10,8 @@ where it left off.
 
 [NOTE]
 .Rationale: source/dest by requiring RD=RS1
-RATIONALE: This proposal has chosen to implement *_source/dest_* by
+====
+This proposal has chosen to implement *_source/dest_* by
 requiring separate register fields RD and RS1 to contain the same
 value. An alternative was to make register field RD both an input and
 an output, allowing RS1 and RS2 to be used for other inputs. Separate
@@ -22,3 +23,4 @@ no register free in the CMO.VAR instruction format for any 3rd operand such as t
 requiring .<cmo-specifier> in the instruction encoding.
 
 TBD: see *_who cares about RD=RS1 source/dest?_*
+====

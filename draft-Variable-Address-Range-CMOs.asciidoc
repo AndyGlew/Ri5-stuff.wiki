@@ -24,7 +24,7 @@ nice if they used similar design principles.
 See below, <<_possible_implementations_ranging_from_cache_line_at_a_time_to_full_address_range>>,
 for more details.
 
-== SUMMARY: Variable Address Range CMOs
+== CMO.VAR: Variable Address Range CMOs
 
 Proposed name: CMO.VAR.<cmo-specifier>
 
@@ -84,7 +84,7 @@ Software using this instruction is required to wrap it in a loop to process the 
 See <<_loop_to_support_cacheline_at_a_time_implementations>>.
 
 
-=== COMMON: CMO Operation Type and Caches Involved - .<cmo-specifier>
+=== CMO Operation Type and Caches Involved - .<cmo-specifier>
 
 The .<cmo-specifier> is derived from the instruction encoding.
 This proposal asks for a total of 256, two funct7 R-format encoding groups.
@@ -147,7 +147,7 @@ specified by the CMO instructions such as CMO.VAR.
 For the purposes of this discussion we will assume that they could be specified by these
 instructions.
 
-=== COMMON+CMO.VAR: Possible implementations ranging from cache line at a time to full address range
+=== Possible implementations of CMO.VAR ranging from cache line at a time to full address range
 
 The CMO.VAR instruction family permits implementations that include
 
@@ -171,7 +171,7 @@ applied to every cache line in address range. Furthermore, address range CMOs
 may be subject to address related exceptions such as page-faults and debug breakpoints.
 
 
-==== COMMON+CMO.VAR: Loop to support cacheline at a time implementations
+==== CMO.VAR Loop to support cacheline at a time implementations
 
 The CMO.VAR instruction is intended to be used in a software loop such as that below:
 
@@ -223,7 +223,7 @@ The range oriented CMOs like CMO.VAR cannot simply be made into NOPs, because th
 The cache management operation may be dropped or ignored,
 but RD must always be set to guarantee that the loop will make eventually terminate,
 
-=== COMMON+some specific: Exceptions
+=== Exceptions
 
 * Illegal Instruction Exceptions: taken, if the CMO.VAR.<cmo-specifier> is not supported.
 * Permission Exception: for CMO not permitted
@@ -249,7 +249,7 @@ Similarly, a DISCARD cache line CMO may invalidate dirty cache line data without
 
 Such machine check behavior is implementation dependent.
 
-=== COMMON: Permissions for CMOs
+=== Permissions for CMOs
 
 ==== CMO.VAR: Memory address based permissions for CMOs
 
@@ -275,7 +275,7 @@ Some CMOs affect values, and therefore require at least write permission:
 * ZALLOC (Allocate Zero Filled Cache Line without RFO)
  ** e.g. IBM POWER DCBZ
 
-==== COMMON: Permissions by CMO type
+==== Permissions by CMO type
 
 Some CMOs not only affect value, but might also affect the cache protocol and/or expose data from other privileged domains.
 If implemented, these require privileges beyond those specified for memory addresses.

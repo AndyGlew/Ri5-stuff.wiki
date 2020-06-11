@@ -128,7 +128,7 @@ in a non-standard loop structure.
 See <<_cmo_ur_indexes_should_not_be_created_out_of_thin_air>>.
 
 
-=== CMO-COMMON: *_Advisory vs Mandatory CMOs_*
+=== *_Advisory vs Mandatory CMOs_*
 
 As described in *_Advisory vs Mandatory CMOs_*:
 
@@ -148,7 +148,7 @@ specified by the CMO instructions such as CMO.UR. For the purposes of
 this discussion we will assume that they could be specified by these
 instructions.
 
-=== CMO-COMMON: Possible implementations ranging from cache line at a time to whole cache
+=== Possible implementations ranging from cache line at a time to whole cache
 
 The CMO.UR instruction family permits implementations that include
 
@@ -172,9 +172,9 @@ applied to every cache line in address range. Furthermore, address range CMOs
 may be subject to address related exceptions such as page-faults and debug breakpoints.
 The definition of this instruction permits state machine implementations that are *_restartable after partial completion_*.
 
-=== CMO-COMMON: CMO-OPERATIONS: *_Actual CMO Operations_*
+=== *_Actual CMO Operations_*
 
-==== CMO-COMMON: Discussion:
+==== Discussion:
 
 The software loop around the CMO range instructions is required only to support cache line at a time implementations.
 If this proposal only wanted to support hardware state machines or trap and emulate, the software loop would not be needed.
@@ -200,7 +200,7 @@ whose caches use virtual addresses, and which perform the virtual the physical a
 * Debug exceptions, e.g. data address breakpoints: taken.
 * ECC and other machine checks: taken
 
-=== CMO-COMMON: ECC and other machine check exceptions during CMOs
+=== ECC and other machine check exceptions during CMOs
 
 // Most of this is CMO-COMMON, but some if specific to CMO.UR and CMO.VAR (and maybe PREFETCH)
 
@@ -242,7 +242,7 @@ before entering the less privilege mode
 in order to prevent any problems that might arise
 (e.g. physical DRAM bank switching)
 
-==== CMO-COMMON + CMO.UR: *_Permissions by CMO type_*
+==== *_Permissions by CMO type_*
 
 See section *_Permissions by CMO type_*
 which applies to both address range CMO.UR.<cmo-specifier> and microarchitecture entry range CMO.VAR.<cmo-specifier>
@@ -259,14 +259,6 @@ multiple peer caches, the L1 I and D caches, is accomplished by cache
 inclusion mechanisms such as backwards and validate.
 
 However, sometimes it is necessary to flush multiple caches without relying on hardware coherence cache inclusion. This could be achieved by mapping several different caches's (set,way) or other physical location into the same microarchitecture entry number space. However, this is by no means required
-
-== OBSOLETE: REMOVE: *_CMO descriptor_* - what is affected
-
-OR, AT LEAST NOT PART OF MAIN PROPOSSAL
-
-See *_CMO descriptor_* for an explanation of how the CMO instructions, and this instruction CMO.UR in particular, specify which caches and branch predictors and other microarchitecture state should be managed.
-
-Suffice it to say that a single CMO.UR instruction is able to perform invalidations and/or cache flushes of multiple caches in the same CMO.UR loop construct. This is accomplished by the *_CMO UR descriptor operand_*
 
 == *_CMO UR index_*
 
@@ -401,7 +393,7 @@ The invalidation or flushes desired by any particular cache management operation
 
 At the very least, CMO.UR will skip from the starting value 1<<(XLEN-1)-1 to the largest *_CMO UR index_* value defined for the requested operation. It is also expected to skip CMO UR index values when the hardware data structures are not allocated contiguously within the CMO UR index space.
 
-== KEEP: CMO.UR indexes should not be created out of thin air
+== CMO.UR indexes should not be created out of thin air
 
 Software invoking CMO.UR should not create arbitrary CMO UR indexes "out of thin air".
 
