@@ -69,10 +69,16 @@ or are used to encode other instructions using the register fields.
 
 In particular:
 
-* RD = X0 is not valid
-* RS1 = X0 is not valid.
-* RD != RS1 is not valid
+* RD = X0 is not valid for CMOs
+* RS1 = X0 is not valid for CMOs
+* RD != RS1 is not valid for CMOs
 * while RS2=X0 distinguishes CMO.VAR from CMO.UR
+
+Recent change: the encoding `TIMING_FLUSH.<timing_state>:  Funct7:7.rs2:5.00000.100.00000.010111`,
+i.e. the CMO instruction, and Funct3=100, RD and RS1 = x0
+is used to encode a TIMING_FLUSH instruction,
+with the sets of predictors and prefetchers bulk invalidated
+specified by Funct7 and RS2.
 
 
 
@@ -89,7 +95,7 @@ If decoding RS2=X0 poses difficulties, we can just allocate a new 2-register fie
 
 It may be useful to use RS1=X0 and RS2=start index for more flavours of CMO.UR. However, for the most part CMO.UR and CMO.VAR have the same .<cmo_specifiers>
 
-This proposal describes CMO.VAR abnd CMO.UR as independent instructions, including for assembly syntax.
+This proposal describes CMO.VAR and CMO.UR as independent instructions, including for assembly syntax.
 Another instructions whose decode is based on register numbers, SFENCE.VMA is described as a singole instruction mnemonic,
 and it is always necessary to say things like SFENCE.VMA with RS1=x0 and RS2=x0 to order all reads and writes anywhere in the page table,
 versus RS1=x0 and RS2!=x0 ordering reads and writes only for the address space specified by RS2, and so on.
@@ -106,3 +112,50 @@ from the _fixed_ address range or block size instructions in an earlier version 
 The _fixed_ block size instructions have now been removed.
 CMO.VAR could be renamed CMO.AR
 ====
+
+
+=== Flushes of Microarchiture State that Affects Timing Channels
+
+Requirement: it must be possible to flush all microarchitecture state that influences timing, such as predictors, prefetchers, LRU bits, etc.
+This is required to mitigate timing channels for security - i.e. to mitigate security flaws such as Spectre.
+It is occasionallty also desired to improved reprodeability of benchmarks and tests.
+
+Some of these structures, such as LRU bits and some large branch
+predictors, are associated with memory addresses, and are flushed
+(zeroized) by the CMO.* range instructions when the appropriate bit in
+the .<cmo_specifier> funct7 is set, aka the "security" bit
+
+Some of these mechanisms are associated with caches, etc., outside the CPU,
+but not necessarily with addresses or microarchitecture indexes.
+E.g. they may be bulk invalidated or O(1) flushable.
+These are flushed
+(zeroized) by the CMO.* range instructions when the appropriate bit in
+the .<cmo_specifier> funct7 is set, aka the "security" bit
+
+Some of these mechanisms are not naturally associated with any caches are other data structures managed by the CMO.* instructions.
+Often these data structures can be bulk invalidated or  O(1) flushable;
+or at least they are not so difficult to flush as to require
+instructions that support partial completion in the way that the CMO.VAR and CMO.UR instructions do.
+
+An instruction is proposed to perform this last group of micfroarchitecture timing state flushes.
+It is encoded as follows, using the same MISC-MEM opcide as the CMO.VAR and CMO.UR range instructions,
+distinguished by register operands:
+
+TIMING_FLUSH.<timing_state>:  Funct7:7.rs2:5.00000.100.00000.010111
+
+i.e. the CMO instruction encoding with RD and RS1 being x0.
+
+The Funct7 field and RS2 value indicate what microarchitecture timing related state is to be flushed.
+
+Such microarchitecture data structures are inherently implementation dependent.
+
+The only standard values are Funct7 = 0000000 and RS2=x0, specifically the register number zero.
+These zero values indicate "flush all microarchitecture timing related state that can possibly flushed"
+\- or at least such state that is not separately flushed by one of the CMO.* instructions,
+by address or (most frequently) microarchitecture index.
+
+Other values are implementation defined.
+
+E.g. Funct7 and they contents of RS2 may be encoded as a bitmask,
+with a 0 in Funct7.bit0 indicated "flush all branch predictors",
+and so on.
