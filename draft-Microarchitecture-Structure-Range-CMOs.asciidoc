@@ -291,107 +291,43 @@ Without loss of generality we will assume that if a hardware data structure has 
 
 Portable code might be able to determine what hardware data structures it needs to invalidate by inspecting a *_system description such as CPUID or config string_*. However, it may be necessary to invalidate the hardware data structures e.g. caches in a particular order. E.g. on a system with no cache coherence, not even hierarchical, it may be necessary to flush dirty data first from the L1 to the L2, then from the L2 to the L3, ... ultimately to memory.
 
-=== OBSOLETE - DISCUSSION - CMO.UR abstracts and unifies microarchitecture cache invalidation loops
+=== CMO.UR on non-strictly inclusive cache levels may not be able to guarantee completion flushes or invalidation
 
-CMO.UR and the *_CMO UR index_* abstract such microarchitecture dependencies as follows:
+It is expected that typical implementations will iterate over a single cache level. Strict inclusion with backwards invalidation may provide the effect of invalidating all inner levels of of memory hierarchy.
 
-There is no need to loop over various caches and other hardware data structures.
-The *_CMO.UR loop construct_* loops over all hardware data structures and all entries in those hardware data structures as needed.
+However, it is very common for cache hierarchies NOT to be strictly inclusive. Examples include:
 
-----
-   reg_for_cmo_index := 0   // maximum positive signed integer
-   LOOP
-      CMO.UR RD:reg_for_cmo_index, RS1:reg_for_cmo_handle
-   UNTIL reg_for_cmo_index < 0
-----
+* Strictly exclusive caches
+* Intel P6's "accidentally inclusive" L2$
+   ** fills allocated in both L1$ and L2$, but L2$ may evict without backwards invalidatimng L1$.
+   ** Snoops probe both.
+* ARM's pseudo-inclusive and pseudo-exclusive caches.
 
-For any particular CMO (as specified by a *_CMO descriptor_*) all of the various hardware data structures, caches are combined into the same *_CMO UR index_* space, which is a subset of the positive integers of length XLEN.
+CMO.UR operations for non-strictly inclusive cache levels may not be
+able to guarantee that a cache level has been completely flushed or
+invalidated.  E.g. a line may be in the inner exclusive cache when
+the outer is scanned, and vice versa.
 
-TBD: move this example into a separate page.
+Implementations may provide mechanisms to permit complete invalidation
+and flushes. E.g. performing the CMO in a no-fill cache mode.\
+However, such special cache modes are NOT included in this proposal.
 
-For example:
+This consideration applues to CMO.UR operations.
 
-|===
-| CMO UR index | Description
+CMO.VAR implementations are, however, required to guarantee that all addresses in the range specified have been affected by the CMO.
 
-| 1<<(XLEN-1)-1
-| maximum positive integer, RD input value at start of CMO loop construct
 
-|
-| unused - CMO.UR skips over
 
-| ** L2$ **
-| 16-way 64M L2 D$ / 64B lines \=> 2{caret}20 = 1M entries
+=== CMO.UR implementations may iterate over multiple cache levels
 
-| 1FFFFF
-| L2$ entry #1M-1, i.e. set #16K-1, way #15
+It is expected that typical implementations of CMO.UR will iterate over a single cache level.
+Strict inclusion with backwards invalidation may provide the effect of invalidating all inner levels of of memory hierarchy.
+Whether such strict inclusion exists, or whether it is implemented by an actual cache layer, or by mechanisms such as inclusive snopp filter without data,
+are implementation dependent.
 
-| ...
-| ... other L2$ entries ...
-
-| 1.0000
-| L2$ entry #0, i.e. set #0, way #0
-
-|
-| unused - CMO.UR skips over
-
-| ** L1 D$ **
-| 8-way 32K L1 D$ / 64B lines \=> 2{caret}9 = 512 entries
-
-| 21FF
-| D$ entry #511, i.e. set #63, way #7
-
-| ...
-| ... other D$ entries ...
-
-| 2001
-| D$ entry #1, i.e. set #0, way #1
-
-| 2000
-| D$ entry #0, i.e. set #0, way #0
-
-|
-| unused - CMO.UR skips over
-
-| ** L1 I$ **
-| 4-way 16K L1 I$ / 64B lines \=> 2{caret}8 = 256 entries 1000H
-
-| 10FF
-| I$ entry #255, i.e. set #63, way #3
-
-| ...
-| ... other I$ entries ...
-
-| 1001
-| I$ entry #1, i.e. set #0, way #1
-
-| 1000
-| I$ entry #0, i.e. set #0, way #0
-
-|
-| unused - CMO.UR skips over
-
-| 0
-| final value if CMO.UR completes successfully
-
-| <0
-| reserved for error reporting
-|===
-
-I.e. each hardware data structure is allocated a range of indexes in the *_CMO UR index_* space. The *_CMO.UR loop construct_* loops over the indexes from largest possible to smallest. Therefore, the order of the flushes or invalidations is implied by the index range allocation.
-
-----
-   reg_for_cmo_index := 0
-   LOOP
-      CMO.UR RD:reg_for_cmo_index, RS1:reg_for_cmo_handle
-   UNTIL reg_for_cmo_index < 0
-----
-
-The mapping of hardware data structures and their entries into the *_CMO UR index_* space is microarchitecture and implementation specific. Portable software should not rely on any such mapping.
-
-The invalidation or flushes desired by any particular cache management operation, as specified by its *_CMO descriptor_*, will probably not involve touching all possible *_CMO UR index_*.  Therefore, the *_CMO UR index_* traversal for any particular *_CMO descriptor_* may skip - e.g. in the above example, if one desires only to invalidate the instruction cache, one would skip the ranges for the L2 in the L1 data cache. An alternate implementation would be to create a different mappings of CMO UR indexes to hardware data structure entries for different CMOs.
-
-At the very least, CMO.UR will skip from the starting value 1<<(XLEN-1)-1 to the largest *_CMO UR index_* value defined for the requested operation. It is also expected to skip CMO UR index values when the hardware data structures are not allocated contiguously within the CMO UR index space.
+Furthermore, implementations may iterate over multiple caches and cache levels,
+by mapping several such caches into the same inded space.
+However, this must be done withing the constraints of the abstract cache model in .<cmo_specifier>.<wwhich_cache>
 
 == CMO.UR indexes should not be created out of thin air
 
