@@ -32,34 +32,33 @@ toc::[]
 
 :sectnums:
 == CMO instruction formats and CMO operation types
-There are 3 formats of CMO instructions:
-* <<Fixed Block Size Prefetches and CMOs>>
+There are 3 _formats_ of CMO instructions:
+* <<Fixed Block Size Prefetches (PREFETCH.*)>>
 operating on 64B naturally aligned regions of memory
-* <<Variable Address Range CMOs>>
+* <<Variable Address Range CMOs (CMO.VAR)>>
 operating on arbitrary address ranges
-* <<Microarchitecture Structure Range CMOs>>
+* <<Microarchitecture Structure Range CMOs (CMO.UR)>>
 supporting whole cache operations
 operating on "cache entry numbers" or "indexes"
 which generalize and abstract cache set + way
-
 
 There are _many_ types of CMO operations,
 which are formed by the combination of
 * which caches the operation applies to (and/or other parts of the memory system)
 * what operation is actually performed (e.g. invalidate, flush dirty data)
+* other aspects, such as invalidating related prefetchers and predictors
 
-The CMO types are represented in tghe asembly syntax as the .<cmo_specifier> field.
-They are encoded in the instruction encodimng as follows.
+The CMO types are represented in the assembly syntax as the .<cmo_specifier> field.
+They are encoded in the instruction encoding as described below.
 
 
 
 // include::======================================TOC-spacer.asciidoc[]
 
-=== CMO instruction formats
-
-
+include::draft-CMO-instruction-formats.asciidoc[]
 
 include::======================================TOC-spacer.asciidoc[]
+
 == Fixed Block Size Prefetches and CMOs
 
 :leveloffset: +2
