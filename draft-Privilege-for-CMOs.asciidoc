@@ -95,24 +95,29 @@ Q: should there be a discovery mechanism for equivalent CMOs?  A: strictly speak
 
 
 [NOTE]
-.Rationale: Privilege for CMOs and Prefetches
+.Rationale: Privilege and Delegation for CMOs and Prefetches
 ====
 
-Requirement:  in some CPU implementations  all or some CMOs *must* be trapped to M-mode and emulated.  E.g. caches that  require MMIOs or CSR actions to flush,  which are not directly connected to
+Requirement:  in some CPU implementations all or some CMOs *must* be
+trapped to M-mode and emulated.
 
-Requirement:  in some platform configurations some CMOs may *optionally* be trapped to M-mode and emulated. E.g. *_CMOs involving idiosyncratic external caches and devices_*,  devices that use MMIOs or CSRs  to perform CMOs,  and which are not (yet?)  directly connected to whatever
+E.g. *_CMOs involving idiosyncratic external caches and devices_*,  devices that use MMIOs or CSRs  to perform CMOs,  and which are not (yet?)  directly connected to whatever.
 
-Requirement: it  is highly desirable to  be able to perform CMOs in user mode. E.g. for performance. But also for security,  persistence,   since everywhere the *_Principle of Least Privilege_*   should apply:  e.g.  the cache management may be performed by a privileged user process, i.e. a process that is part of the operating system but which is running at reduced privilege.   In  such a system the operating system or hypervisor may choose to context switch the CSR_Privilege CSR, or  bitfields therein.
+Requirement:  in some platform configurations some CMOs may *optionally* be trapped to M-mode and emulated.
 
-Requirement:  even though it is highly desirable to be able to perform CMOs in user mode, in some situations allowing arbitrary user mode code to perform CMOs is a security vulnerability.  vulnerability possibilities include:  information leaks, denial of service, and facilitating RowHammer attacks.
+Requirement: it  is highly desirable to  be able to perform CMOs in user mode.
 
-Requirement: many CMOs  should be permitted to user code, e.g. flush dirty data,  since they do nothing that  user code cannot itself do  using ordinary load and store instructions.   Such CMOs are typically advisory or performance related.   note that doing this using ordinary load and store instructions might require detailed microarchitecture knowledge,  or might be unreliable in the presence of speculation that can affect things like LRU bits.
+E.g. for performance. But also for security,  persistence,   since everywhere the *_Principle of Least Privilege_*   should apply:  e.g.  the cache management may be performed by a privileged user process, i.e. a process that is part of the operating system but which is running at reduced privilege.   In  such a system the operating system or hypervisor may choose to context switch the CSR_Privilege CSR, or  bitfields therein.
+
+Requirement:  even though it is highly desirable to be able to perform CMOs in user mode, in some situations allowing arbitrary user mode code to perform CMOs is a security vulnerability.  Vulnerability possibilities include:  information leaks, denial of service, and facilitating RowHammer attacks.
+
+Requirement: Many CMOs  should be permitted to user code, e.g. flush dirty data,  since they do nothing that  user code cannot itself do  using ordinary load and store instructions.   Such CMOs are typically advisory or performance related.   Note that doing this using ordinary load and store instructions might require detailed microarchitecture knowledge,  or might be unreliable in the presence of speculation that can affect things like LRU bits.
 
 Requirement: some CMOs should *not*  be permitted to user code. E.g. discard or forget  dirty data without writing it back. This is  a security vulnerability in most situations. (But not all -  although the situations in which it is not a security vulnerability are quite rare, e.g. certain varieties of supercomputers, although possibly also privileged software,  parts of the OS, running in user mode.)
 
 Requirement:  some CMOs may usefully be disabled.
 
-* Typically performance related CMOs, such as flushing to a shared cache level, or prefetching using the range CMOs Software is notorious for thinking that it knows the best thing to do,
+* Typically performance related CMOs, such as flushing to a shared cache level, or prefetching using the range CMOs.VAR.*. Software is notorious for thinking that it knows the best thing to do,  incorrectly.
 * Also  possibly software based on assumptions  that do not apply to the current system
    *  e.g. system software may be written so that it can work with incoherent MMIO
       but may be running on a system that has coherent MMIO
