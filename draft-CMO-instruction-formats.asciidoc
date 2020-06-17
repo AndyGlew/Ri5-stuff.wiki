@@ -262,7 +262,7 @@ but not currently permitted for COMPLETION_FENCE.
 
 A: strawman: COMPLETION_FENCE is blocking. OS may need to
 emulate. Otherwise, restarts from scratch, which may make forward
-progress difficult if othrr harts can initiate CMOs while yhe first is
+progress difficult if other harts can initiate CMOs while yhe first is
 preempted.
 
 Q: shoould the delegation mechanism comprehend COMPLETION_FENCE?
