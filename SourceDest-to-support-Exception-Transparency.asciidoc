@@ -20,7 +20,7 @@ detecting RD=RS1 has already been performed for other RISC-V
 instructions, e.g. in the V extension. However separate RD=RS1
 "wastes" instruction encodings by making RD!=RS1 illegal, and leaves
 no register free in the CMO.VAR instruction format for any 3rd operand such as the CMO type, hence
-requiring .<cmo-specifier> in the instruction encoding.
+requiring .<cmo_specifier> in the instruction encoding.
 
 TBD: see *_who cares about RD=RS1 source/dest?_*
 ====

@@ -26,7 +26,7 @@ for more details.
 
 == CMO.VAR: Variable Address Range CMOs
 
-Proposed name: CMO.VAR.<cmo-specifier>
+Proposed name: CMO.VAR.<cmo_specifier>
 
 Encoding: R-format
 
@@ -36,17 +36,17 @@ Encoding: R-format
   (unless such encodings have been reused for other instructions in the future).
   *** The term RD/RS1 will refer to this register number
 * numeric encoding: TBD
-  ** 2 funct7 encodings => 256 possible <cmo-specifiers>
+  ** 2 funct7 encodings => 256 possible <cmo_specifiers>
 
 Assembly Syntax:
 
 :indent: 4
 
-* CMO.VAR.<cmo-specifier> rd,rs1,rs2
+* CMO.VAR.<cmo_specifier> rd,rs1,rs2
 
 But, since register numbers in RD and RS1 are required to be the same, assemblers may choose to provide the two register operand version
 
-* CMO.VAR.<cmo-specifier> rd_and_rs1,rs2
+* CMO.VAR.<cmo_specifier> rd_and_rs1,rs2
 
 Operands:
 
@@ -55,7 +55,7 @@ Operands:
   *** RS1 (RD/RS1) contains `lwb`, the lower bound, the address at which the CMO will start
   *** RS2 contains `upb`, the upper bound of the range
  ** type of operation and caches involved
-  *** .*_<cmo-specifier>_*: i.e. specified by the encoding of the particular CMO.VAR instruction
+  *** .*_<cmo_specifier>_*: i.e. specified by the encoding of the particular CMO.VAR instruction
 * Output
  ** RD (RSD/RS1) contains `stop_address`, the memory address at which the CMO operation stopped
   *** if RD = RS2:`upb`, the operation was completed
@@ -84,19 +84,19 @@ Software using this instruction is required to wrap it in a loop to process the 
 See <<_loop_to_support_cacheline_at_a_time_implementations>>.
 
 
-=== CMO Operation Type and Caches Involved - .<cmo-specifier>
+=== CMO Operation Type and Caches Involved - .<cmo_specifier>
 
-The .<cmo-specifier> is derived from the instruction encoding.
+The .<cmo_specifier> is derived from the instruction encoding.
 This proposal asks for a total of 256, two funct7 R-format encoding groups.
 
-The .<cmo-specifier> specifies both the caches involved in the CMO - more precisely, the parts of the cache hierarchy involved - as well as the actual cache management operation.
+The .<cmo_specifier> specifies both the caches involved in the CMO - more precisely, the parts of the cache hierarchy involved - as well as the actual cache management operation.
 
 The cache management operations specified include
 
 * CLEAN (write back dirty data, leaving clean data in cache)
 * FLUSH (writeback dirty data, leaving invalid data in cache)
 and other operations, as well as the caches involved. See *_CMO (Cache Management Operation) Types_*.
-(TBD: I expect that one or more of the .<cmo-specifier> will be something like a number identifying a group of CSRs loaded with an extended CMO type specification.)
+(TBD: I expect that one or more of the .<cmo_specifier> will be something like a number identifying a group of CSRs loaded with an extended CMO type specification.)
 
 In assembly code certain CMO specifiers will be hardlined, and others may be indicated by the group number:
 
@@ -105,7 +105,7 @@ In assembly code certain CMO specifiers will be hardlined, and others may be ind
 * CMO.VAR.0
 * CMO.VAR.1
 
-TBD: full list of CMOs .<cmo-specifiers> is in a spreadsheet.
+TBD: full list of CMOs .<cmo_specifiers> is in a spreadsheet.
 TBD: include here.
 
 == DETAILS
@@ -225,7 +225,7 @@ but RD must always be set to guarantee that the loop will make eventually termin
 
 === Exceptions
 g
-* Illegal Instruction Exceptions: taken, if the CMO.VAR.<cmo-specifier> is not supported.
+* Illegal Instruction Exceptions: taken, if the CMO.VAR.<cmo_specifier> is not supported.
 * Permission Exception: for CMO not permitted
  ** Certain CMO (Cache Management Operations) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege levels such as S-mode or U-mode.
  ** TBD: exactly how this is reported. Probably like a read/write permission exception. Possibly requiring a new exception because identifier
@@ -253,7 +253,7 @@ Such machine check behavior is implementation dependent.
 
 ==== CMO.VAR: Memory address based permissions for CMOs
 
-The CMO.VAR.<cmo-specifier> instructions affect one or more memory addresses,
+The CMO.VAR.<cmo_specifier> instructions affect one or more memory addresses,
 and therefore are subject to memory access permissions.
 
 Most CMO (Cache Management Ops) require only read permission:
@@ -293,5 +293,5 @@ Therefore, even CMOs that might otherwise require only read permission
 may be "modulated" by privileged software.
 
 See section <<_privilege_for_cmos>>
-which applies to both address range CMO.VAR.<cmo-specifier> and microarchitecture entry range CMO.UR.<cmo-specifier>
+which applies to both address range CMO.VAR.<cmo_specifier> and microarchitecture entry range CMO.UR.<cmo_specifier>
 CMOs, as well as to *_Fixed Block Size CMOs_* and prefetches.

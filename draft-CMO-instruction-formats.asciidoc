@@ -32,7 +32,7 @@ This 7 bit field encodes the type of the CMO:
 The CMO types are represented in the assembly syntax as the .<cmo_specifier> field.
 
 The CMO.VAR (address range) and CMO.UR (microarchecture index range) instructions
-interpret the funct7 .cmo_specifier field in the same way, if applicable.
+interpret the funct7 .<cmo_specifier> field in the same way, if applicable.
 Some funct7 encodings are invalid for either CMO.VAR and/or CMO.UR.
 
 ==== CMO register fields in instruction encodings

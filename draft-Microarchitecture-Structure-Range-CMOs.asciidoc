@@ -18,7 +18,7 @@ include::microarchitecture-range-loop.asciidoc[]
 
 == SUMMARY: Microarchitecture Structure Range CMOs
 
-Proposed name: CMO.UR.<cmo-specifier>
+Proposed name: CMO.UR.<cmo_specifier>
 
 Encoding: R-format
 
@@ -32,11 +32,11 @@ Encoding: R-format
 
 Assembly Syntax:
 
-* CMO.UR.<cmo-specifier> rd,rs1,x0
+* CMO.UR.<cmo_specifier> rd,rs1,x0
 
 But, since register numbers in RD and RS1 are required to be the same, and RS2 is required X0, assemblers are encouraged to provide the single register operand version
 
-* CMO.UR.<cmo-specifier> rd_and_rs1
+* CMO.UR.<cmo_specifier> rd_and_rs1
 
 Operands:
 
@@ -45,7 +45,7 @@ Operands:
   *** RS1 (RD/RS1) contains `start_entry` or `index`, the *_microarchitecture entry number_* for the specified cache at which the CMO will start
    **** RS1 = zero is the first entry
  ** type of operation and caches to which it is applied
-  *** .*_<cmo-specifier>_*: i.e. specified by the encoding of the particular CMO.UR instruction
+  *** .*_<cmo_specifier>_*: i.e. specified by the encoding of the particular CMO.UR instruction
 * Output
  ** RD (RSD/RS1) contains `stop_entry`, the microarchitecture entry number at which the CMO operation stopped
   *** if RD is negative the operation has completed
@@ -60,12 +60,12 @@ Similarly, implementations may only process part of the range specified by micro
 e.g. only the 1st cache line, setting RD/RS1 to an address _within_ the next cache line.
 Software using this instruction is required to wrap it in a loop to process the entire range.
 
-The .<cmo-specifier> derived from the instruction encoding (not a general-purpose register operand) specifies operations such as
+The .<cmo_specifier> derived from the instruction encoding (not a general-purpose register operand) specifies operations such as
 
 * CLEAN (write back dirty data, leaving clean data in cache)
 * FLUSH (writeback dirty data, leaving invalid data in cache)
 and other operations, as well as the caches involved. See *_CMO (Cache Management Operation) Types_*.
-(TBD: I expect that one or more of the .<cmo-specifier> will be something like a number identifying a group of CSRs loaded with an extended CMO type specification.)
+(TBD: I expect that one or more of the .<cmo_specifier> will be something like a number identifying a group of CSRs loaded with an extended CMO type specification.)
 
 In assembly code certain CMO specifiers will be hardlined, and others may be indicated by the group number:
 
@@ -186,7 +186,7 @@ But RD must be set in such a way that the sequence beginning with zeros will eve
 
 === CMO.UR: Exceptions
 
-* Illegal Instruction Exceptions: taken, if the CMO.UR.<cmo-specifier> is not supported.
+* Illegal Instruction Exceptions: taken, if the CMO.UR.<cmo_specifier> is not supported.
 * Permission Exception: for CMO not permitted
  ** Certain CMO (Cache Management Operations) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege levels such as S-mode or U-mode.
  ** TBD: exactly how this is reported. Probably like a read/write permission exception. Possibly requiring a new exception because identifier
@@ -245,7 +245,7 @@ in order to prevent any problems that might arise
 ==== *_Permissions by CMO type_*
 
 See section *_Permissions by CMO type_*
-which applies to both address range CMO.UR.<cmo-specifier> and microarchitecture entry range CMO.VAR.<cmo-specifier>
+which applies to both address range CMO.UR.<cmo_specifier> and microarchitecture entry range CMO.VAR.<cmo_specifier>
 CMOs, as well as to *_Fixed Block Size CMOs_*.
 
 === Multiple Caches and CMO.UR
