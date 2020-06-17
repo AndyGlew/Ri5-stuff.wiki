@@ -265,7 +265,7 @@ emulate. Otherwise, restarts from scratch, which may make forward
 progress difficult if other harts can initiate CMOs while yhe first is
 preempted.
 
-Q: shoould the delegation mechanism comprehend COMPLETION_FENCE?
+Q: should the delegation mechanism comprehend COMPLETION_FENCE?
 A: yes, probably. Probably needs to be treated like an extra .<cmo_operation>.<cmo_operation> value,
 for purposes of allocating corresponding fields in the CMO delegation CSRs.
 
