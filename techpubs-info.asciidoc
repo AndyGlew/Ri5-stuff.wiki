@@ -4,9 +4,24 @@
 
 === Conventions specific to this document.
 
+
+==== GitHub wiki markdown \[[links]]` are broken
 Bold italic *_links_* indicate text that should be links to pages in the original wiki.
 The tools used to generate this document HTML and PDF from asciidoc and markdown
 do not handle these links (yet).
+
+==== Rationale using AsciiDoctor NOTE admonition
+[NOTE]
+====
+_Rationale_ and other background information is indicated by AsciiDoctor NOTE sections such as this.
+
+TBD: I would really prefer to design an explicit RATIONALE style or admonition, but I do not know how to do this in AsciiDoctor yet.
+Therefore, repurposed AsciiDoctor's existing NOTE admonition style.
+Unfortunately, this has problems such as section headers not being allowed in the note/rationale text,
+and conversely that note/rationale text does not appear in the Table of Contents (TOC).
+Therefore, section headers do not appear as these rationale/notes, even if the entire section is rationale, not normative.
+
+====
 
 === Techpubs Information
 

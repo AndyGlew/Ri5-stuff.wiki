@@ -24,6 +24,9 @@ endif::[]
 
 This document is a proposal for cache management operations for RISC-V.
 
+NOTE: Rationale and other background is distinguished by NOTE sections such as this.
+See <<Rationale using AsciiDoctor NOTE admonition>>.
+
 include::======================================TOC-spacer.asciidoc[]
 
 toc::[]
