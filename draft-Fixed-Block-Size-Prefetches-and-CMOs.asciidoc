@@ -70,7 +70,7 @@ These have been removed from the proposal, subsumed by the prefetch flavors of t
 
 * Page Fault: NOT taken for CMO.CLEAN/FLUSH
   ** again, the intent is that the CMOs defined on this page may be treated as NOPs or hints by an implementation. I.e. they are for performance only.
-  ** Note that this implies that these CMOs /may/ not be suitable for cache flushing related to software consistency or persistence.
+  ** Note that this implies that these CMOs /may/ not be suitable for cache flushing related to software coherence or persistence.
     *** Some OSs treat the hardware page tables as a cache for a larger data structure that translates virtual to physical memory address translation
     *** This means that physical addresses in the cache may be present even the translations from their virtual address those physical addresses are no longer present in the page tables. In such a situation a true guaranteed flush might require taking page faults.
     *** Obviously this is OS specific. Software with knowledge of the OS behavior may use these instructions for guaranteed flushes. However, it is not possible for the instruction set architecture to make this guarantee.

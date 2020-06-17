@@ -78,9 +78,9 @@ Certain CMOs may be equivalent.
 For example, certain of the "abstract"
 domains and levels of the memory hierarchy expressed by the
 .<cmo_specifier>.<which_cache> field may be identical in some
-implementatuions but not others. E.g. the point of coherence for instructions and data, POC(I,D) (called the Point Of Unification in ARM terminology), may also be the Point of (Inner) Consistency for all harts.
+implementatuions but not others. E.g. the point of coherence for instructions and data, POC(I,D) (called the Point Of Unification in ARM terminology), may also be the Point of (Inner) Coherence for all harts.
 E.g. there all DRAM may be battery backed up.
-E.g. there may be a single level of consistency for both non-coherent I/O and processors - typically this is also DRAM, although it may be a cache level if I/O injection is supported.
+E.g. there may be a single level of coherence for both non-coherent I/O and processors - typically this is also DRAM, although it may be a cache level if I/O injection is supported.
 
 Similarly, certain abstract CMOs may be equivalent.  E.g. ona system with writethrough caches, CLEAN and FLUSH may be treated equivalently.
 
@@ -123,16 +123,16 @@ Requirement: Sometimes there needs to be a mapping between  the CMO that a user 
 
 * e.g. For performance related CMOs, the user may only know that she wants to flush whatever caches are smaller than a particular size like 32K.  The user does not know which caches those  are on a particular system.
 * e.g. in software coherence all dirty data written by the sending process P_producer  may need to be flushed to a shared cache level so that it can be read by the consuming process P_consumer
-  *  consider if the sending process P_producer is part of a HW coherent  cache consistency domain,  but the receiving process P_consumer is  part of a different such domain
-     *  if the hardware cache  consistency domain  permits cache-to-cache  migration of dirty data, then all  caches in that  dirty domain  be flushed.
-     *  however,  if the hardware cache consistency domain does NOT permit cache-to-cache migration, then
+  *  consider if the sending process P_producer is part of a HW coherent  cache coherence domain,  but the receiving process P_consumer is  part of a different such domain
+     *  if the hardware cache  coherence domain  permits cache-to-cache  migration of dirty data, then all  caches in that  dirty domain  be flushed.
+     *  however,  if the hardware cache coherence domain does NOT permit cache-to-cache migration, then
          *  if the system software  performs thread or process migration between CPUs that do not share caches
              * without cache flushes => THEN  this SW dirty domain must be flushed
              *  but if the system software performs cache flushes  on thread migration,
                 => THEN only the local processor cache need be flushed.
          *  if the system software does not perform thread or process migration,  t
             hen only the local processor cache be flushed.
-            Other processor caches in the HW clean consistency domain do not need to be flushed.
+            Other processor caches in the HW clean coherence domain do not need to be flushed.
 
 Optionally trapping  such CMOs allows the system or runtime software to choose the most appropriate  hardware CMO for the users' need.
 
