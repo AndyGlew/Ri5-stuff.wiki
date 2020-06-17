@@ -2,7 +2,7 @@ The github wiki apparently has online macros such as TOC (Table Of Contents) dis
 
 That's okay, I've written TOCs for other wikis that operate offline.  Not yet using here.
 
-This just a baby first step: links extracted. 
+This just a baby first step: links extracted.
 
 * TBD: hand edit to logical structure.
 * TBD: delete non-TOC links
@@ -37,7 +37,7 @@ Dang, no easy crosslinking between Github wiki and issues.
   * [[Non-Address Based CMOs for Abstraction and Efficiency]]
   * [[Overview of CMO operations]]
   * [[Quick and Dirty Proposal for RISC-V CMOs]]
-  * [[STATUS: almost done?]]
+  * [[STATUS: almost done? - maybe]]
   * [[Terminology for instructions that manage microarchitecture state such as caches, prefetchers and predictors]]
   * [[Variable Address Range CMOs]]
 * [[CMOs-Not-Based-on-Memory-Address]]
@@ -49,7 +49,7 @@ Dang, no easy crosslinking between Github wiki and issues.
   * [[An even quicker and dirtier summary of proposed instruction encodings for RISC-V CMOs]]
   * [[Extended CMO Type]]
   * [[Mnemonics and Names]]
-  * [[STATUS: almost done?]]
+  * [[STATUS: almost done - maybe]]
 * [[Home]]
   * [[CMOs (Cache Management Operations)]]
   * [[Quantization, dequantization, and interpolation instructions  for DL, math, etc.]]
@@ -88,9 +88,9 @@ Dang, no easy crosslinking between Github wiki and issues.
   * [[Instantaneous Flushes of Predictor and Cache State]]
   * [[Transparent Resumeability Prefers SrcDst Register Operands]]
   * [[full memory addressing mode rs1+imm12 for prefetches and CMOs]]
-* [[STATUS:-almost-done?]]
+* [[STATUS:-almost-done - maybe]]
   * [[Proposal Status Tags]]
-  * [[STATUS: almost done?]]
+  * [[STATUS: almost done - maybe]]
 * [[Sharing-Drawings-and-Diagrams]]
 * [[Some-Page]]
 * [[Terminology-for-instructions-that-manage-microarchitecture-state-such-as-caches,-prefetchers-and-predictors]]
@@ -125,3 +125,4 @@ Dang, no easy crosslinking between Github wiki and issues.
 * [[hack-relative-URLs-in-github-project-wiki-repo]]
   * [[..]]
   * [[../../wiki]]
+g

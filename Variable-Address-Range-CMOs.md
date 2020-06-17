@@ -8,7 +8,7 @@ variable address range instructions like MEMZERO, then it would be
 nice if they used similar design principles.
 
 [[POR]]
-[[STATUS: almost done?]] - well, as much as can be done before we actually have a RISC-V working group
+[[STATUS: almost done - maybe]] - well, as much as can be done before we actually have a RISC-V working group
 
 # SUMMARY: Fixed Block Size Prefetches and CMOs
 

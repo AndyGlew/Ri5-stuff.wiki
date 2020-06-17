@@ -34,7 +34,7 @@ It is eventually necessary to converge on a single proposal. While this proposal
 ## CMO Instruction Formats
 
 * [[Fixed Block Size Prefetches and CMOs]]
-  * [[STATUS: almost done?]]
+  * [[STATUS: almost done - maybe]]
     * AW OK, most reviewers so far okay
     * Instruction encodings chosen
     * [[Instruction Name Choice]] - my suggestions, but I expect to be overruled

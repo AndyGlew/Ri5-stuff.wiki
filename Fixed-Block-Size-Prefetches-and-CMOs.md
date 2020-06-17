@@ -1,6 +1,6 @@
 # SUMMARY: Fixed Block Size Prefetches and CMOs
 
-[[STATUS: almost done?]] - not really. This refers to the technical concepts, but NOT to this wiki page. Which as of 2020-01-23_Thursday_17h01 is just random clippings from two pages where meeting notes were taken, that have not yet been organized.
+[[STATUS: almost done -maybe]] - not really. This refers to the technical concepts, but NOT to this wiki page. Which as of 2020-01-23_Thursday_17h01 is just random clippings from two pages where meeting notes were taken, that have not yet been organized.
 
 WIP: converting to actual proposal asciidoc: [[draft Fixed Block Size Prefetches and CMOs]]
 
