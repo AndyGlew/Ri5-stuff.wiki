@@ -130,8 +130,7 @@ Requirement: Sometimes there needs to be a mapping between  the CMO that a user 
              * without cache flushes => THEN  this SW dirty domain must be flushed
              *  but if the system software performs cache flushes  on thread migration,
                 => THEN only the local processor cache need be flushed.
-         *  if the system software does not perform thread or process migration,  t
-            hen only the local processor cache be flushed.
+         *  if the system software does not perform thread or process migration,  then only the local processor cache be flushed.
             Other processor caches in the HW clean coherence domain do not need to be flushed.
 
 Optionally trapping  such CMOs allows the system or runtime software to choose the most appropriate  hardware CMO for the users' need.
