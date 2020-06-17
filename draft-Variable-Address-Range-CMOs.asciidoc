@@ -224,10 +224,10 @@ The cache management operation may be dropped or ignored,
 but RD must always be set to guarantee that the loop will make eventually terminate,
 
 === Exceptions
-
+g
 * Illegal Instruction Exceptions: taken, if the CMO.VAR.<cmo-specifier> is not supported.
 * Permission Exception: for CMO not permitted
- ** Certain CMO (Cache Management Operations) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege lebels such as S-mode or U-mode.
+ ** Certain CMO (Cache Management Operations) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege levels such as S-mode or U-mode.
  ** TBD: exactly how this is reported. Probably like a read/write permission exception. Possibly requiring a new exception because identifier
 * Page Faults: taken
 * Other memory permissions exceptions (e.g. PMP violations): taken

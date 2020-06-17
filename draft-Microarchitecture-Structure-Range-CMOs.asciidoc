@@ -188,7 +188,7 @@ But RD must be set in such a way that the sequence beginning with zeros will eve
 
 * Illegal Instruction Exceptions: taken, if the CMO.UR.<cmo-specifier> is not supported.
 * Permission Exception: for CMO not permitted
- ** Certain CMO (Cache Management Operations) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege lebels such as S-mode or U-mode.
+ ** Certain CMO (Cache Management Operations) may be permitted to a high privilege level such as M-mode, but may be forbidden to lower privilege levels such as S-mode or U-mode.
  ** TBD: exactly how this is reported. Probably like a read/write permission exception. Possibly requiring a new exception because identifier
 * Page Faults:
  ** most cache hierarchies cannot receive page-faults on CMO.UR instructions, since the virtual the physical address translation has been performed before the data has been placed in the cache
