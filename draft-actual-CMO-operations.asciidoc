@@ -73,7 +73,7 @@ Traditi0nal CMOs
      *** remedies the security problems of DISCARD - safe for user mode
 * SET-LRU
   ** CMO.VAR only
-  ** most useful sp[ecial case of the class of replacement algorithm manipulation CMOs
+  ** most useful special case of the class of replacement algorithm manipulation CMOs
 
 Operations not typically considered CMOs:
 
