@@ -23,7 +23,7 @@ Proposed name: PREFETCH.64B.W [^mnemonics]
 [NOTE]
 .Obsolete
 ====
-Earlier drafts of this propiosal contained fixed block size CMOs, e.g. cache flushes.
+Earlier drafts of this proposal contained fixed block size CMOs, e.g. cache flushes.
 Like the PREFETCHes, but without the full addressing mode to save instruction encoding space.
 These have been removed from the proposal, subsumed by the prefetch flavors of the variable address range CMO.VAR instructions.
 ====
