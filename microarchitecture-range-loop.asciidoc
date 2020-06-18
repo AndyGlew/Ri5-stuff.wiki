@@ -6,7 +6,7 @@ In pseudocode:
 ----
 x11 := 0
 LOOP
-   CMO.UR.?? x11,x11
+   CMO.UR.<> x11,x11
 WHILE X11 > 0
 ----
 
@@ -14,6 +14,6 @@ In assembly code:
 
 ----
     ADDI x11,x0,x0
-L:  CMO.UR.?? x11,x11
+L:  CMO.UR.<> x11,x11
     BGEZ L
 ----
