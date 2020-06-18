@@ -7,7 +7,7 @@ See [[TOC - Table of Contents]]
 
 WIP: Jan 2020: [[CMOs (Cache Management Operations)]]
 * [[Ri5-CMOs-proposal]]
-  * See generated HTML and PDF for CMOs proposal
+  * See [[generated HTML and PDF for CMOs proposal]]
 
 Aside: [[Problems editing GitHub wiki using speech recognition]]
 
