@@ -41,7 +41,6 @@ But, since register numbers in RD and RS1 are required to be the same, and RS2 i
 Operands:
 
 * Input:
- ** memory address range:
   *** RS1 (RD/RS1) contains `start_entry` or `index`, the *_microarchitecture entry number_* for the specified cache at which the CMO will start
    **** RS1 = zero is the first entry
  ** type of operation and caches to which it is applied
@@ -49,8 +48,8 @@ Operands:
 * Output
  ** RD (RSD/RS1) contains `stop_entry`, the microarchitecture entry number at which the CMO operation stopped
   *** if RD is negative the operation has completed
-   **** IF RD=-1 (all 1s unsigned, ~0) the operation completed successfully
-   **** Other negative values of RD are reserved
+   **** IF RD=0 the operation completed successfully
+   **** Negative values of RD are reserved
 
 
 This instruction family is *_restartable after partial completion_*. E.g. on and exception such as a *_machine check error_* or a debug address breakpoint the output register RD is to the microarchitecture entry number where the exception was incurred.
@@ -83,35 +82,60 @@ include::microarchitecture-range-loop.asciidoc[]
 
 === Microarchitecture Entry Range - countdown
 
-When used in a loop such as `X11:= ~0; LOOP CMO.UR X1; UNTIL X11 < 0`
-the cache management operation is applied to a range of microarchitecture entry numbers
-for the cache specified by the .<cmo-type> field of the CMO.UR instruction.
+When used in a loop such as `X11:= 0; LOOP X11 CMO.UR X11; WHILE X11 > 0`
+the cache management operation is applied to the entire cache specified by the .<cmo-type> field of the CMO.UR instruction.
 
-For the purposes of this instruction,
-a cache has entries numbered from 0
-extending to some maximum entry number.
+For the purposes of this instruction, the CMO.UR index register operand assumes
+a sequence of positive numbers beginning at 0 and terminating at zero.
+The subsequence between the start and end
+are index values are in the range 1..XLEN/2,
+and have no repetitions.
+This subsequence may be empty - e.g. if the operation is "instantaneous", and requires no scanning,
+or if the specified caches and other microarchitecture data structures do not exist.
 
+The sequence terminates at zero as currently defined.  However, negative return values are reserved,
+and might be used in the future for extensions such as indicating errors.
+Software is therefore required to use less than or equal to zero as the exit condition for the CMO.UR loop.
+
+[NOTE]
+====
+NOTE: Unfortunately, RVC 16 bit compressed instructions only support branches equal or not equal to zero, not greater than or less than comparisons. Therefore the recommendation that a less than or equal test for use of the loop exit condition increases code size.
+
+ISSUE: Q: should we refuse possible future extensions with negative return values in order to save two bytes of code size?
+====
+
+[NOTE]
+====
 The CMO.UR instructions avoid the need for the user to know or discover the number of lines in the cache,
-by starting the iteration at the possible number (all set bits, i.e. -1 or ~0)
-and modifying the index until <0.
-The implementation is therefore required to "skip" index numbers that are not valid.
+by starting the loop at 0
+and modifying the index until 0.
 
-Typical cache entries have have (set,way) coordinates. +
+If the operation is not implemented, e.g. if it is for a cache that
+does not exist, CMO.UR and be treated as a no-op in the loop will
+terminate immediately.
+
+Typical cache entries have (set,way) coordinates.
 The microarchitecture entry number may be a simple transformation such as
-`e = set*nways+way`
-or `e = way*nsets+set`,
-and the iteration may simply decrement by one for every cache line affected until the maximum number of entries  is reached.
+`e = set*nways+way + 1`
+and the iteration may simply decrement by one for every cache line affected until 0 is reached.
+
+The offset +1 in this transformation is required so that index zero can be  use as the start and end of the sequence.
+
+Previous versions of this proposal started and ended the loop with index -1.
+This version uses zero instead, saving a few instructions  by using the X0 zero  register.
+
 
 Pseudocode for a simple CMO.UR instruction implementation might look like:
 
    CMO.UR rd,rs1  // where register numbers rd and rs1 are required to be the same
-       index := rs1 & (CACHE_ENTRIES - 1)
+       index := (rs1-1) & (CACHE_ENTRIES - 1)
        perform CMO for cache entry #index
        index := index-1
+       rd := index
 
 Other recurrences for the index are possible.
-All that is required is that the sequence begin with -1 and terminate with -1, with all intermediate values positive and no repetitions,
-so that the reference CMO.UR loop loop is guaranteed to make forward progress and eventually terminate, after visiting all of the entries in the cache,
+All that is required is that the sequence begin with 0 and terminate with 0, with all intermediate values positive and no repetitions,
+so that the reference CMO.UR loop is guaranteed to make forward progress and eventually terminate, after visiting all of the entries in the cache,
 It is not required that the index be monotonically decreasing.
 
 Indeed "twisting" the index sequence might be used to hide microarchitecture details and mitigate information leaks.
@@ -122,11 +146,12 @@ The sequence of indexes may contain values that do not map to actual cache lines
 Such implementations should not, however, "waste too much time" on invalid entries.
 
 Users should not assume or rely on a simple mapping of CMO.UR indexes to (set,way).
-E.g. users should not assume that they can invalidatean entire of a 4-way set associative cache by stepping the index by -4
+E.g. users should not assume that they can invalidate an entire way of a 4-way set associative cache
+by stepping the index by -4
 in a non-standard loop structure.
 
-See <<_cmo_ur_indexes_should_not_be_created_out_of_thin_air>>.
-
+See <<CMO.UR indexes should not be created out of thin air>>.
+====
 
 === *_Advisory vs Mandatory CMOs_*
 
@@ -180,9 +205,9 @@ The software loop around the CMO range instructions is required only to support 
 If this proposal only wanted to support hardware state machines or trap and emulate, the software loop would not be needed.
 
 Although some CMOs may be optional or advisory, that refers to their effect upon memory or cache.
-The range oriented CMOs like CMO.UR cannot simply be made into NOPs, because the loops above would never terminate.
+The range oriented CMOs like CMO.VAR and CMO.UR cannot simply be made into NOPs, because the loops above would never terminate.
 The cache management operation may be dropped or ignored,
-But RD must be set in such a way that the sequence beginning with zeros will eventually touch all cache lines necessary and terminate with -1. (TBD: link the text above.)
+But RD must be set in such a way that the sequence beginning with 0 will eventually touch all cache lines necessary and terminate with 0.
 
 === CMO.UR: Exceptions
 
@@ -312,7 +337,7 @@ Implementations may provide mechanisms to permit complete invalidation
 and flushes. E.g. performing the CMO in a no-fill cache mode.\
 However, such special cache modes are NOT included in this proposal.
 
-This consideration applues to CMO.UR operations.
+This consideration applies to CMO.UR operations.
 
 CMO.VAR implementations are, however, required to guarantee that all addresses in the range specified have been affected by the CMO.
 
@@ -322,24 +347,26 @@ CMO.VAR implementations are, however, required to guarantee that all addresses i
 
 It is expected that typical implementations of CMO.UR will iterate over a single cache level.
 Strict inclusion with backwards invalidation may provide the effect of invalidating all inner levels of of memory hierarchy.
-Whether such strict inclusion exists, or whether it is implemented by an actual cache layer, or by mechanisms such as inclusive snopp filter without data,
+Whether such strict inclusion exists, or whether it is implemented by an actual cache layer, or by mechanisms such as inclusive snoop filter without data,
 are implementation dependent.
 
 Furthermore, implementations may iterate over multiple caches and cache levels,
-by mapping several such caches into the same inded space.
-However, this must be done withing the constraints of the abstract cache model in .<cmo_specifier>.<wwhich_cache>
+by mapping several such caches into the same index space.
+However, this must be done withing the constraints of the abstract cache model in .<cmo_specifier>.<which_cache>
 
 == CMO.UR indexes should not be created out of thin air
 
 Software invoking CMO.UR should not create arbitrary CMO UR indexes "out of thin air".
 
 The index values should only be as obtained from the *_CMO.UR loop construct_*,
-except for the starting value, -1.
+except for the starting value, 0.
 
-reg_for_cmo_index := 1<<(XLEN-1) - 1   // maximum positive signed integer
+----
+   reg_for_cmo_index := 0
    LOOP
       CMO.UR RD:reg_for_cmo_index, RS1:reg_for_cmo_handle
    UNTIL reg_for_cmo_index \<= 0
+----
 
 Invoking CMO.UR with input register (RD) index values that were not as obtained from the sequence above is undefined.
 
@@ -363,8 +390,9 @@ ISSUE: should it be legal for software to save the indexes from a first traversa
 
 
 [NOTE]
-.Obsolete: Error reporting using final value of RS1.
+.Reserved: Negative final value of RD/RS1.
 ====
-Earlier versions of this proposal returned final values of RS1 other than -1 to indicate errors.
-This is no longer proposed.
+Earlier versions of this proposal returned final values of RS1 other than 0 to indicate errors.
+This is no longer proposed,
+but such negative values are reserved for possible future use.
 ====

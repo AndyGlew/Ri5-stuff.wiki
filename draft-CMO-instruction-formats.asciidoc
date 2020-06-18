@@ -53,10 +53,9 @@ CMO.UR is encoded with register numbers RD=RS1, and RS2=X0, the zero register.
 RD=RS1 is once again required to permit partial progress and restartability after exceptions.
 RS1 contains the start index.
 Software
-initializes the instruction with RS1 set to -1 (all 1s).
+initializes the instruction with RS1 set to 0.
 Instruction execution (HW or SW emulation) writes RD with the updated index.
-The enclosing software loop terminates when RD is -1 after the instruction.
-This allows CMO.UR to be a true NOP.
+The enclosing software loop terminates when RD is 0 after the instruction.
 It is not valid for RD and RS1, to be different, or to be X0, the zero register.
 
 `CMO.UR: Funct7:7.00000:5.rs1:5.10x.rd:5.010111`

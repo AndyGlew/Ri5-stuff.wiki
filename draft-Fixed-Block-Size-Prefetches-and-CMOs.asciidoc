@@ -68,12 +68,12 @@ These have been removed from the proposal, subsumed by the prefetch flavors of t
   ** The intent is that loops may access data right up to a page boundary beyond which they are not allowed, and may contain prefetches that are an arbitrary stride past the current ordinary memory access. Therefore, such address range prefetches should be ignored.
     *** => Not useful for initiating virtual memory swaps from disk, copy-on-write, and prefetches in some "Two Level Memory" systems, e.g. with NVRAM, etc., which may involve OS page table management in a deferred manner. (TBD: link to paper (CW))
 
-* Page Fault: NOT taken for CMO.CLEAN/FLUSH
-  ** again, the intent is that the CMOs defined on this page may be treated as NOPs or hints by an implementation. I.e. they are for performance only.
-  ** Note that this implies that these CMOs /may/ not be suitable for cache flushing related to software coherence or persistence.
-    *** Some OSs treat the hardware page tables as a cache for a larger data structure that translates virtual to physical memory address translation
-    *** This means that physical addresses in the cache may be present even the translations from their virtual address those physical addresses are no longer present in the page tables. In such a situation a true guaranteed flush might require taking page faults.
-    *** Obviously this is OS specific. Software with knowledge of the OS behavior may use these instructions for guaranteed flushes. However, it is not possible for the instruction set architecture to make this guarantee.
+// OBSOLETE: * Page Fault: NOT taken for CMO.CLEAN/FLUSH
+// OBSOLETE:   ** again, the intent is that the CMOs defined on this page may be treated as NOPs or hints by an implementation. I.e. they are for performance only.
+// OBSOLETE:   ** Note that this implies that these CMOs /may/ not be suitable for cache flushing related to software coherence or persistence.
+// OBSOLETE:     *** Some OSes treat the hardware page tables as a cache for a larger data structure that translates virtual to physical memory address translation
+// OBSOLETE:     *** This means that physical addresses in the cache may be present even the translations from their virtual address those physical addresses are no longer present in the page tables. In such a situation a true guaranteed flush might require taking page faults.
+// OBSOLETE:     *** Obviously this is OS specific. Software with knowledge of the OS behavior may use these instructions for guaranteed flushes. However, it is not possible for the instruction set architecture to make this guarantee.
 
 
 
@@ -84,13 +84,14 @@ Note that page table protections are sometimes used as part of a debugging strat
 
 * ECC and other machine check exceptions: taken?
   ** In the interest of finding bugs earlier.
-  ** Although this is somewhat incompatible with allowing these prefetches and CMOs to become NOPs
+  ** Although this is somewhat incompatible with allowing these prefetches to become NOPs
 
+NOTE:
 
 [NOTE]
 .Rationale: Addressing Modes
 ====
-Want full addressing mode for fixed block size prefetches, `Reg+Offset`, so that compiler can just add a prefetch stride to the offset, doesn't neeed to allocate extra registers for the prefedtch address
+Want full addressing mode for fixed block size prefetches, `Reg+Offset`, so that compiler can just add a prefetch stride to the offset, does not need to allocate extra registers for the prefetch address
 
 // CMO clean/flushes with full Offset addressing mode would be nice to have, but consumes encoding space.
 ====
@@ -116,9 +117,9 @@ with different cache line sizes.
 The fixed minimum block size (FSZ) is essentially a contract that
 tells software that it does not need to prefetch more often than that
 size.  Implementations are permitted to "round up" FSZ: e.g. on a
-machine with 256 byte cache lines, each PREFETCH.64B.[RW] and
-CMO.64B.{CLEAN,FLUSH} may apply to an entire 256 byte cache
-line. Conversely, on a machine with 32 byte cache lines, it is
+machine with 256 byte cache lines, each PREFETCH.64B.[RW]
+// and CMO.64B.{CLEAN,FLUSH} may apply to an entire 256 byte cache line.
+Conversely, on a machine with 32 byte cache lines, it is
 recommended that implementations of these instructions to address A
 apply similar operations to cache lines containing address A and
 A+32. "It is recommended" because it is permissible for all of these
@@ -140,8 +141,7 @@ A[i+15+delta] ENDLOOP`.  The prefetches are relatively more important,
 but the overhead of unrolling code to exactly match the line size is
 greatly reduced.
 
-The fixed minimum block size is an indication that the user does not
+_The fixed minimum block size is an indication that the user does not
 need to place prefetches any closer together to get the benefit of
-prefetching all of a contiguous memory region.
-
+prefetching all of a contiguous memory region._
 ====

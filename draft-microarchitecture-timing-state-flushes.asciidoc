@@ -1,5 +1,5 @@
 
-=== Flushes of Microarchiture State that Affects Timing Channels
+=== Flushes of Microarchitecture State that Affects Timing Channels
 
 Requirement: *_all_* microarchitecture state that influences timing, such as predictors, prefetchers, cache LRU bits, etc.,
 should be invalidated by the most global CMO.UR.ALL.TC instruction, i.e. with the timing_channel enabled property indicated by the  .<cmo_specifier>.

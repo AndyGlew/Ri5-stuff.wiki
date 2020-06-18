@@ -4,16 +4,16 @@
 In pseudocode:
 
 ----
-x11 := -1
+x11 := 0
 LOOP
-   CMO.UR.<> x11,x11
-UNTIL X11 < 0
+   CMO.UR.?? x11,x11
+WHILE X11 > 0
 ----
 
 In assembly code:
 
 ----
-    ADDI x11,x0,-1
-L:  CMO.UR.<> x11,x11
-    BGEZ x11,L
+    ADDI x11,x0,x0
+L:  CMO.UR.?? x11,x11
+    BGEZ L
 ----

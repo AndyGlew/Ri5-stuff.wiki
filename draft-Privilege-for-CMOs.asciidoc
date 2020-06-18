@@ -33,13 +33,18 @@ CMO_Privilege.2[J] => CMO.#J
    * the  instruction does not actually perform any cache maintenance operation.
    * but it returns a value such that the *_canonical range CMO loop_* exits
        * CMO.VAR rd:next_addr, rs1=rd:start_addr, rs2:stop_addr
-          * sets RD to stop_addr
+          * sets RD to the  value in RS2, stop_addr
        * CMO.UR rd:next_entry, rs1:start_entry
-          * sets RD to -1
+          * sets RD to 0,  the exit condition
 
+[NOTE]
+====
 I.e. CMO.VAR may _disable_, i.e. not perform, any cache management operation, but must still write a value to RD guaranteeing that the surrounding software loop wuill terminate.
 
-CMO.UR, on the other hand, may actually be a NOP, since its start and ultimate stop indexes are both -1.
+Similarly, CMO.UR cannot be a NOP, since a user violating the rule of starting with RD/RS1=0 would result in the loop not terminating,
+which would be a virtualization hole.
+====
+
 
 [NOTE]
 .TBD:
@@ -107,9 +112,11 @@ Requirement:  in some platform configurations some CMOs may *optionally* be trap
 
 Requirement: it  is highly desirable to  be able to perform CMOs in user mode.
 
-E.g. for performance. But also for security,  persistence,   since everywhere the *_Principle of Least Privilege_*   should apply:  e.g.  the cache management may be performed by a privileged user process, i.e. a process that is part of the operating system but which is running at reduced privilege.   In  such a system the operating system or hypervisor may choose to context switch the CSR_Privilege CSR, or  bitfields therein.
+NOTE: E.g. for performance. But also for security,  persistence,   since everywhere the *_Principle of Least Privilege_*   should apply:  e.g.  the cache management may be performed by a privileged user process, i.e. a process that is part of the operating system but which is running at reduced privilege.   In  such a system the operating system or hypervisor may choose to context switch the CSR_Privilege CSR, or  bitfields therein.
 
-Requirement:  even though it is highly desirable to be able to perform CMOs in user mode, in some situations allowing arbitrary user mode code to perform CMOs is a security vulnerability.  Vulnerability possibilities include:  information leaks, denial of service, and facilitating RowHammer attacks.
+Requirement:  even though it is highly desirable to be able to perform CMOs in user mode, in some situations allowing arbitrary user mode code to perform CMOs is a security vulnerability.
+
+NOTE: Vulnerability possibilities include:  information leaks, denial of service, and facilitating RowHammer attacks.
 
 Requirement: Many CMOs  should be permitted to user code, e.g. flush dirty data,  since they do nothing that  user code cannot itself do  using ordinary load and store instructions.   Such CMOs are typically advisory or performance related.   Note that doing this using ordinary load and store instructions might require detailed microarchitecture knowledge,  or might be unreliable in the presence of speculation that can affect things like LRU bits.
 
@@ -143,3 +150,7 @@ Optionally trapping  such CMOs allows the system or runtime software to choose t
 *I.e. the mapping is done by SW in the trap handler*
 
 ====
+
+
+
+//  LocalWords:  encodings
