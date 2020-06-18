@@ -1,7 +1,7 @@
 :stylesheet: skins/asciidoc-classic-ag.css
 = Ri5 CMOs proposal: Cache Management Operations
 Andy Glew <andy.glew@sifive.com>
-v0.3, June 6, 2020: Fixed Block Prefetches + CMOs, + Privilege for CMOs, + CMO.VAR and CMO.UR
+v0.4, June 18, 2020: June 11 review changes
 :toc: macro
 :toclevels: 9
 :sectnumlevels: 9
@@ -26,6 +26,26 @@ This document is a proposal for cache management operations for RISC-V.
 
 NOTE: Rationale and other background is distinguished by NOTE sections such as this.
 See <<Rationale using AsciiDoctor NOTE admonition>>.
+
+=== Document History Highlights
+
+* v0.4 June 16, 202:
+  ** WIP edits after June 11 review
+  ** TIMING_FLUSH removed, merged into loopful CMO.UR
+  ** CMO.UR index start/ends with 0
+  ** many spelling/typo errors (but by no means all).
+  ** Started distinguishing Rationale and discussion from normative specification using AsciiDoc NOTE admonition blocks
+  ** NOT FINISHED
+    *** COMPLETION_FENCE merged with existing RISC-V FENCE
+    *** .<cmo_specifier> definition
+
+* v.3. June 11, 2020:
+  ** Fixed Block Size CMOs removed
+  ** .<cmo_specifier> => .<cmo_operation>.<which_cache>
+  ** TIMING_FLUSH
+  ** COMPLETION_FENCE
+
+
 
 include::======================================TOC-spacer.asciidoc[]
 
