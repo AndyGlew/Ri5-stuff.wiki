@@ -12,7 +12,7 @@ v0.4, June 18, 2020: June 11 review changes
 
 
 See https://github.com/AndyGlew/Ri5-stuff/wiki/generated-HTML-and-PDF-for-CMOs-proposal
-For pointers to  force and HTML and PDF for a version of document.
+for pointers to  AsciiDoc source, and  generated HTML and PDF, for a version of document.
 
 See <<_techpubs_information>> section below for more details.
 ifdef::env-github[]
