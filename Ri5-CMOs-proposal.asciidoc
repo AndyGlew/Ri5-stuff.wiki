@@ -16,7 +16,7 @@ For pointers to  force and HTML and PDF for a version of document.
 
 See <<_techpubs_information>> section below for more details.
 ifdef::env-github[]
-Or, in this wiki/AsciiDoc page: [[techpubs-info]].
+Or, in this wiki/AsciiDoc page: link:techpubs-info[].
 endif::[]
 
 
