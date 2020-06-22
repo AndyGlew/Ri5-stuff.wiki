@@ -2,6 +2,9 @@
 
 Soon: RISC-V Foundation Working Group TBD
 
+[[Ri5-CMOs-proposal]]
+* See [[generated HTML and PDF for CMOs proposal]]
+
 Wednesday, May 6, 2020-05-06:
 * switching to use asciidoc for actual proposal: [[CMOs-proposal]] links to [[Ri5-CMOs-proposal]]
   * See [[generated HTML and PDF for CMOs proposal]]
