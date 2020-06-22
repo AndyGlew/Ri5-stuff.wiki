@@ -6,6 +6,8 @@ See [[TOC - Table of Contents]]
 ## RISC-V Topics actively working on or actually proposed
 
 WIP: Jan 2020: [[CMOs (Cache Management Operations)]]
+* [[Ri5-CMOs-proposal]]
+  * See [[generated HTML and PDF for CMOs proposal]]
 
 Aside: [[Problems editing GitHub wiki using speech recognition]]
 

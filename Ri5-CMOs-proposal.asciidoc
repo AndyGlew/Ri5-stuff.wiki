@@ -9,11 +9,15 @@ v0.4, June 18, 2020: June 11 review changes
 
 
 {localdatetime} - When this draft was generated. Not necessarily modified.
+
+
+See https://github.com/AndyGlew/Ri5-stuff/wiki/generated-HTML-and-PDF-for-CMOs-proposal
+for pointers to  AsciiDoc source, and  generated HTML and PDF, for a version of document.
+
 See <<_techpubs_information>> section below for more details.
-
-
 ifdef::env-github[]
-Test: this content is for GitHub only.
+Or, in this wiki/AsciiDoc page: link:techpubs-info[],
+since the AsciiDoc cross-reference <<_techpubs_information>>  does not render when viewed on the web.
 endif::[]
 
 
