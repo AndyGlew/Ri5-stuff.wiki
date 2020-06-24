@@ -205,6 +205,12 @@ include::draft-Privilege-for-CMOs.asciidoc[]
 :leveloffset: -3
 
 
+include::======================================TOC-spacer.asciidoc[]
+
+:leveloffset: +1
+include::draft-CMO-issues.asciidoc[]
+:leveloffset: -1
+
 
 include::======================================TOC-spacer.asciidoc[]
 
