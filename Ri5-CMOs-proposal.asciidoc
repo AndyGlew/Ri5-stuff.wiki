@@ -1,7 +1,7 @@
 :stylesheet: skins/asciidoc-classic-ag.css
 = Ri5 CMOs proposal: Cache Management Operations
 Andy Glew <andy.glew@sifive.com>
-v0.4, June 18, 2020: June 11 review changes
+v0.5, July 16, 2020: move to official GitHub repo in progress, review comments
 :toc: macro
 :toclevels: 9
 :sectnumlevels: 9
@@ -31,9 +31,18 @@ This document is a proposal for cache management operations for RISC-V.
 NOTE: Rationale and other background is distinguished by NOTE sections such as this.
 See <<Rationale using AsciiDoctor NOTE admonition>>.
 
-=== Document History Highlights
+=== Document History Highlights and Biggest Known Issues
 
-* v0.4 June 16, 202:
+* v0.5, July 16, 2020:
+  ** WIP: edits after reviews received, after sending links to several Ri5 working groups (security, virtual memory)
+  ** WIP: moving out of Glew personal GitHub to official RISC-V GitHub
+     *** links may break as move is accomplished.
+  ** Spreadsheet of actual operations is at https://github.com/AndyGlew/Ri5-stuff/blob/master/CMOs-proposal-spreadsheet.xlsx
+     *** TBD: move along with others
+     *** TBD: reduce operation count
+  ** ISSUE: CMO flushes when cacheability is changing (via PMAs, possibly PTEs)
+
+* v0.4 June 16, 2020:
   ** WIP edits after June 11 review
   ** TIMING_FLUSH removed, merged into loopful CMO.UR
   ** CMO.UR index start/ends with 0
