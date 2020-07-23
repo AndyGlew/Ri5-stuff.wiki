@@ -1,7 +1,7 @@
 
 Instructions I was asked to draft  proposals for:
-[[VROT - Vector Rotate]]
-[[VGREV - Vector Gebneralized Reverse]]
+* [[VROT - Vector Rotate]]
+* [[VGREV - Vector Generalized Reverse]]
 
 
 Old:
