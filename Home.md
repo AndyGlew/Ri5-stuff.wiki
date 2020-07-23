@@ -5,15 +5,21 @@ See [[TOC - Table of Contents]]
 
 ## RISC-V Topics actively working on or actually proposed
 
-WIP: Jan 2020: [[CMOs (Cache Management Operations)]]
+WIP: Jan-Jul 2020: [[CMOs (Cache Management Operations)]]
 * [[Ri5-CMOs-proposal]]
   * See [[generated HTML and PDF for CMOs proposal]]
+
+Side:
+* [[Crypto stuff]]
+   * multipart LUT4 instruction in RV32 for the crypto extension
+       * looks like this is now part of the crypto proposal
+* [[Virtual Memory]] - in particular [[Large Pages using Contiguous NAPOx PTEs]]
 
 Aside: [[Problems editing GitHub wiki using speech recognition]]
 
 
-Side: multipart LUT4 instruction in RV32 for the crypto extension
-  * looks like this is now part of the crypto proposal
+
+
 
 Supporter: 
 * [[in-band tagging pointers]] 
