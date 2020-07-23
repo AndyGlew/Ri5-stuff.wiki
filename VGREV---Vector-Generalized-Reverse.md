@@ -51,7 +51,9 @@ generalized_reverse(
 	     swap( tmp.bits[pow2i].[2*j], tmp.bits[pow2i].[2*j+1] )
     return data
 }
+~~~
 
+~~~
 swap( a, b )
 {
     tmp := a
