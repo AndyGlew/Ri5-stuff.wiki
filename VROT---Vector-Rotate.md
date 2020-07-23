@@ -10,7 +10,9 @@ Maybe: `.vv8` or `.vv16` -  where the rotate count is a fixed width, not SEW
 
 
 # vector-vector single width rotate
+~~~
 vrot.vv vd,vs2,vs1,vm
+~~~
 
 ## Functional notation
 
