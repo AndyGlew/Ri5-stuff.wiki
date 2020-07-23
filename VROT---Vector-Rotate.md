@@ -4,9 +4,9 @@
 vrot.vv vd,vs2,vs1,m
 ~~~
 
-No: .vi, .vs, .vx
+No: `.vi`, `.vs`, `.vx`
 
-Maybe: .vv8 or .vv16 -  where the rotate count is a fixed width, not SEW
+Maybe: `.vv8` or `.vv16` -  where the rotate count is a fixed width, not SEW
 
 
 # vector-vector single width rotate
