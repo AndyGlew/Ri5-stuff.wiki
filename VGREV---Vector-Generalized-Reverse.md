@@ -81,3 +81,22 @@ vgrev.vv vd,vs2,rs1,vm
 # vd[i] = generalized_reverse(sew, vs2[i], rs1) if vm[i] else ...
 vgrev.vx vd,vs2,rs1,vm
 ~~~
+
+
+# Supported Reversals
+
+Implementations/profiles are not required to support all reversal patterns
+
+Bit 0 .. Bit N ...
+
+10010...  => reverse bits in 8-bit byte vector elements
+
+0001010... => reverse byres in 32-bit vector elements
+
+0001001... => reverse bytes in 64-bit  vector elements
+
+ 
+
+
+
+# Rationale
