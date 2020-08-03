@@ -100,3 +100,34 @@ immediate Bits Hi .. Lo (0)
 
 
 # Rationale
+
+* VGREV.I only, control/mask in immediate, because that's mostly what we need
+
+* VGREV With control/mask in a register a friend, because nobody's asked for it yet, and were trying to save up code space
+
+GLEW COMMENT: minor concern should have the ability to do GREV for 128 bit vector elements?
+it's not just the crypto likes 128 bit vector elements.
+128 bit data is pretty common in graphics, e.g. 4×32 bits WXYZ or RGBA.
+128 bit is pretty much the smallest 2D tile you can have, 2 x 2. (remember my "novel" approach in AES?)
+It's also pretty common in numerical, if only because so many machines have 128 bit SIMD.
+
+on the other hand, it hardly seems worthwhile doubling the number of encoding points just to support
+1.111.000
+reverse bites in 128 bits
+using the immediate mask
+
+I suppose this is a good reason why so many systems don't provide all immediate mask combinations for generalized reversals.
+Whereas it doesn't cost anything to make a generalized reversal where the control mask is in a register look pretty.
+
+Anyway, if there's any hint that people would like reverse bites and 128 bits, I would be tempted to provide
+
+VGREV.VI with a five bit immediate mask, which gets you all the way up 32 bits, and 
+VGREV.VX with control mask in a register operand, which I suppose gets you up to 2^64 !!!
+
+GLEW COMMENT: another reason to provide VGREV with the control/mask in a register - that would allow a single binary work on both big endian and little endian systems.   You do a query, put the endian type in a register, and then use the same code. Lacking something like VGREV.VX, you would either have to use an if statement, or link with different libraries, or give up on having the same binary.
+
+(However, I have also espoused a byte reversal that says "convert data from whatever datatype I say it has (big/little) to the type of the current machine". Krste points out that corresponds to a BSD library calls like htobe32 and be32toh.)
+
+VGREV.VV is overkill, and again is not highly demanded. Although probably like the VROT.VX vs VROT.VV, the data path probably supports VGREV.VV more naturally than it supports VGREV.VX. 
+
+See [[vector-vector versus vector-scalar - VV vs VX vs VI vs VS]].
