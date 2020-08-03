@@ -87,7 +87,7 @@ vgrev.vx vd,vs2,rs1,vm
 
 Implementations/profiles are not required to support all reversal patterns
 
-Bit 0 .. Bit N ...
+immediate Bits Hi .. Lo (0)
 
 ...000111  => reverse bits in 8-bit byte vector elements
 
