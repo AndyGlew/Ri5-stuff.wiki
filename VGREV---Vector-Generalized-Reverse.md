@@ -89,11 +89,11 @@ Implementations/profiles are not required to support all reversal patterns
 
 Bit 0 .. Bit N ...
 
-10010...  => reverse bits in 8-bit byte vector elements
+...000111  => reverse bits in 8-bit byte vector elements
 
-0001010... => reverse byres in 32-bit vector elements
+...011000 => reverse byres in 32-bit vector elements
 
-0001001... => reverse bytes in 64-bit  vector elements
+...111000 => reverse bytes in 64-bit  vector elements
 
  
 
