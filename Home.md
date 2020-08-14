@@ -32,6 +32,8 @@ Supporter:
 
 * [[Quantization, dequantization, and interpolation instructions  for DL, math, etc.]]
 
+## [[RISC-V stuff]] (not by me, community)
+
 ## Wiki Administrivia
 * [[hack-relative-URLs-in-github-project-wiki-repo]]
 * [[Sharing Drawings and Diagrams]]
