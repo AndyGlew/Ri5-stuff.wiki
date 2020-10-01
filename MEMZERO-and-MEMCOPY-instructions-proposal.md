@@ -9,7 +9,7 @@ Used in loops as follows
     memzero:
         x1 := nbytes
         x2 := start_address
-    loop
+    loop:
         MEMZERO, x1,x2,x1
         BGTZ x1, loop
 
@@ -17,7 +17,7 @@ Used in loops as follows
         x1 := nbytes
         x2 := copy_from_start_address
         x3 := copy_to_start_address
-    loop
+    loop:
         MEMCOPY, x1,x2,x3
         BGTZ x1, loop
 
