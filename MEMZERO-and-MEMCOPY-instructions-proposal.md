@@ -18,7 +18,7 @@ Used in loops as follows
         x2 := copy_from_start_address
         x3 := copy_to_start_address
     loop
-        MEMZERO, x1,x2,x3
+        MEMCOPY, x1,x2,x3
         BGTZ x1, loop
 
 This uses the form suggested by Krste Asanovic, defined below.
