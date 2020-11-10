@@ -37,3 +37,4 @@ Supporter:
 ## Wiki Administrivia
 * [[hack-relative-URLs-in-github-project-wiki-repo]]
 * [[Sharing Drawings and Diagrams]]
+* how to have world edit privs to some wiki pages, but not to minutes.
